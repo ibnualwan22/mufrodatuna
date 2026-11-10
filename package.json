@@ -9,7 +9,7 @@
     "dev": "node --watch server.js",
     "speech:setup": "bash scripts/setup-qiroah-speech.sh",
     "speech": "bash scripts/start-qiroah-speech.sh",
-    "test": "node --test --test-concurrency=1 test/learning.test.js test/qiroah.test.js test/qiroah-reading.test.js test/quran.test.js",
+    "test": "node --test --test-concurrency=1 test/learning.test.js test/qiroah.test.js test/qiroah-reading.test.js test/quran.test.js test/materi.test.js",
     "test:legacy": "node test/simulate.js"
   },
   "dependencies": {

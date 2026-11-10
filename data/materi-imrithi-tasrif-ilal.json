@@ -1,0 +1,4218 @@
+{
+  "format": "materi-pembelajaran-arabic-export",
+  "schemaVersion": 1,
+  "exportedAt": "2026-11-10T00:51:36.436Z",
+  "metadata": {
+    "title": "Ekspor Materi Tasmi‘ Imrithi, Tasrif Bab I–VI, dan I‘lal",
+    "sourceProject": "tasrif-bab-1-6-preview-20261029-r3",
+    "previewUrl": "https://tasrif-bab-1-6-preview-20261029-r3.locrian-today.workers.dev/",
+    "pages": {
+      "tasmiImrithi": "/",
+      "tasrifBabIToVI": "/tasrif",
+      "ilal": "/ilal"
+    },
+    "sourceFiles": [
+      "assets/data.js",
+      "assets/tasrif-data.js",
+      "assets/ilal-data.js",
+      "assets/ilal-simulations.js"
+    ],
+    "stagingFilesMatchReleaseSources": true,
+    "tasrifHarakatOverridesEndpoint": "/api/harakat",
+    "notes": [
+      "Konten Arab dan terjemahan dipertahankan dari sumber proyek; bentuk yang ditandai uncertain tetap membawa alasan/catatan verifikasinya.",
+      "Bait Imrithi memuat arabic asli dengan pemisah *** serta arabicLines agar mudah ditampilkan sebagai dua baris.",
+      "Simulasi dan contoh I‘lal ditempelkan pada kaidah terkait; bentuk antara yang belum pasti tetap null sesuai sumber.",
+      "Koreksi harakat bersama aktif dari endpoint publik diterapkan saat ekspor; endpoint mengembalikan nol koreksi."
+    ],
+    "counts": {
+      "tasmiChapters": 7,
+      "tasmiVerses": 50,
+      "tasrifChapters": 6,
+      "tasrifMauzuns": 52,
+      "tasrifForms": 566,
+      "ilalRules": 16,
+      "ilalExamples": 29,
+      "activeTasrifHarakatOverrides": 0
+    }
+  },
+  "modules": {
+    "tasmiImrithi": {
+      "title": "Tasmi‘ Nadzom Imrithi",
+      "sourceReferences": [
+        "https://www.alkhoirot.org/2017/01/terjemah-matan-imrithi.html",
+        "https://www.alkhoirot.org/2017/01/terjemah-nazham-imrithi-2.html"
+      ],
+      "coverage": "Muqaddimah sampai Bab Alamatul Jazm, bait 1–50",
+      "chapters": [
+        {
+          "id": "muqoddimah",
+          "title": "Muqoddimah",
+          "verses": [
+            {
+              "id": "muqoddimah-1",
+              "number": 1,
+              "arabic": "الْحَمْدُ لِلَّهِ الَّذِي قَدْ وَفَّقَ *** لِلْعِلْمِ خَيْرَ خَــــــــلْقِهِ وَللِتُّقَى",
+              "translation": "Pujian bagi Allah, yang menolong makhluk dengan ilmu dan takwa.",
+              "arabicLines": [
+                "الْحَمْدُ لِلَّهِ الَّذِي قَدْ وَفَّقَ",
+                "لِلْعِلْمِ خَيْرَ خَــــــــلْقِهِ وَللِتُّقَى"
+              ]
+            },
+            {
+              "id": "muqoddimah-2",
+              "number": 2,
+              "arabic": "حَتَّى نَحَتْ قُلُـــــــوْبــُهُمْ لِنَـــحْوِهِ *** فَمِنْ عَظِيْمِ شَأْنِهِ لَمْ تَــــــحْوِهِ",
+              "translation": "Hati mereka menuju kepada-Nya, tetapi tidak mampu mencakup kebesaran-Nya.",
+              "arabicLines": [
+                "حَتَّى نَحَتْ قُلُـــــــوْبــُهُمْ لِنَـــحْوِهِ",
+                "فَمِنْ عَظِيْمِ شَأْنِهِ لَمْ تَــــــحْوِهِ"
+              ]
+            },
+            {
+              "id": "muqoddimah-3",
+              "number": 3,
+              "arabic": "فَاُشْرِبَتْ مَعْنَى ضَمِيْرِ الشَّانِ *** فَأُعْرِبَتْ فِى اْلحَانِ بِاْلاَلْحَانِ",
+              "translation": "Makna kalimat tauhid tertanam dalam hati dan membuat hati bergembira sepenuhnya.",
+              "arabicLines": [
+                "فَاُشْرِبَتْ مَعْنَى ضَمِيْرِ الشَّانِ",
+                "فَأُعْرِبَتْ فِى اْلحَانِ بِاْلاَلْحَانِ"
+              ]
+            },
+            {
+              "id": "muqoddimah-4",
+              "number": 4,
+              "arabic": "ثُمَ الــصَّلا َ ةُ مَعْ سَـــلاَمٍ لاَئِـــــقِ *** عَلَى النَّبِيِّ اَفْصَـــــــحِ اْلخَلاَئِقِ",
+              "translation": "Shalawat dan salam semoga tercurah kepada Nabi yang paling fasih di antara makhluk.",
+              "arabicLines": [
+                "ثُمَ الــصَّلا َ ةُ مَعْ سَـــلاَمٍ لاَئِـــــقِ",
+                "عَلَى النَّبِيِّ اَفْصَـــــــحِ اْلخَلاَئِقِ"
+              ]
+            },
+            {
+              "id": "muqoddimah-5",
+              "number": 5,
+              "arabic": "مُحَمَّـــدٍ وَالاَلِ وَاْلاَصْـــحَابِ *** مَــنْ َاتْقَنُوا الْقُرْاَنَ بِاْلاِعْـــــرَابِ",
+              "translation": "Semoga tercurah kepada Muhammad, keluarga, dan sahabatnya yang mendalami Al-Qur’an dengan i‘rab.",
+              "arabicLines": [
+                "مُحَمَّـــدٍ وَالاَلِ وَاْلاَصْـــحَابِ",
+                "مَــنْ َاتْقَنُوا الْقُرْاَنَ بِاْلاِعْـــــرَابِ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bab-kalam",
+          "title": "Bab Kalam",
+          "verses": [
+            {
+              "id": "bab-kalam-6",
+              "number": 6,
+              "arabic": "كَلاَمُهُمْ لَفْظٌ مُفِيْدٌ مُسْــــــنَدُ *** وَاْلكلــِمَةُ اللَّفْظُ اْلمُفِيْدُ اْلمُفْرَدُ",
+              "translation": "Dalam nahwu, kalam adalah lafaz tersusun yang memberi makna lengkap, sedangkan kalimah adalah lafaz tunggal yang memberi makna.",
+              "arabicLines": [
+                "كَلاَمُهُمْ لَفْظٌ مُفِيْدٌ مُسْــــــنَدُ",
+                "وَاْلكلــِمَةُ اللَّفْظُ اْلمُفِيْدُ اْلمُفْرَدُ"
+              ]
+            },
+            {
+              "id": "bab-kalam-7",
+              "number": 7,
+              "arabic": "لاِسْمٍ وَفِعْلٍ ثُمَّ حَرْفٍ تَنْقَسِمْ *** وَهَــــــذِهِ ثَـــــلاَثُهَا هِىَ اْلكَلِمْ",
+              "translation": "Kalimah terbagi menjadi isim, fi‘il, dan huruf; ketiganya disebut kalim.",
+              "arabicLines": [
+                "لاِسْمٍ وَفِعْلٍ ثُمَّ حَرْفٍ تَنْقَسِمْ",
+                "وَهَــــــذِهِ ثَـــــلاَثُهَا هِىَ اْلكَلِمْ"
+              ]
+            },
+            {
+              "id": "bab-kalam-8",
+              "number": 8,
+              "arabic": "وَاْلقَوْلُ لَفْظٌ قَدْ اَفَادَ مُــطْلَقَا *** كَــقُمْ وَقَـــدْ وَإِنَّ زَيْدًا ارْتَقَى",
+              "translation": "Qaul adalah lafaz yang memberi makna secara umum, seperti قُمْ, قَدْ, dan إِنَّ زَيْدًا ارْتَقَى.",
+              "arabicLines": [
+                "وَاْلقَوْلُ لَفْظٌ قَدْ اَفَادَ مُــطْلَقَا",
+                "كَــقُمْ وَقَـــدْ وَإِنَّ زَيْدًا ارْتَقَى"
+              ]
+            },
+            {
+              "id": "bab-kalam-9",
+              "number": 9,
+              "arabic": "فاَلاْسْمُ بِالتَّنْوِيْنِ وَالْخَفْضِ عُرِفْ *** وَحَرْفِ خَفْضٍ وَبِــــــلاَمٍ وَاَلِفْ",
+              "translation": "Isim dikenali dari tanwin, i‘rab jar, huruf jar, atau ال.",
+              "arabicLines": [
+                "فاَلاْسْمُ بِالتَّنْوِيْنِ وَالْخَفْضِ عُرِفْ",
+                "وَحَرْفِ خَفْضٍ وَبِــــــلاَمٍ وَاَلِفْ"
+              ]
+            },
+            {
+              "id": "bab-kalam-10",
+              "number": 10,
+              "arabic": "وَاْلفِعْلُ مَعْرُوْفٌ بِقَدْ وَالسِّيْنِ *** وَتَاِءتَأْنِيْثٍ مَعَ التَّـــسْكِــــيْنِ",
+              "translation": "Fi‘il dikenali dari قَدْ, سِين, atau ta’ ta’nits yang berharakat sukun.",
+              "arabicLines": [
+                "وَاْلفِعْلُ مَعْرُوْفٌ بِقَدْ وَالسِّيْنِ",
+                "وَتَاِءتَأْنِيْثٍ مَعَ التَّـــسْكِــــيْنِ"
+              ]
+            },
+            {
+              "id": "bab-kalam-11",
+              "number": 11,
+              "arabic": "وَتَا فَعَلْتَ مُطْلقًا كَجِئْتَ لِى *** وَالنُّوْنِ وَاْليَا فِى افْعَلَنَّ وَافْعَلِى",
+              "translation": "Ta’ pada فَعَلْتَ dapat digunakan secara umum, seperti جِئْتَ لِي; tanda lainnya ialah nun pada افْعَلَنَّ dan ya’ pada افْعَلِي.",
+              "arabicLines": [
+                "وَتَا فَعَلْتَ مُطْلقًا كَجِئْتَ لِى",
+                "وَالنُّوْنِ وَاْليَا فِى افْعَلَنَّ وَافْعَلِى"
+              ]
+            },
+            {
+              "id": "bab-kalam-12",
+              "number": 12,
+              "arabic": "وَاْلحَرْفُ لمَ ْيَصْلُحْ لَهُ عَــــلاَمَةْ *** اِلاَّ انْــــتِــفَا قُـــبُوْلِــهِ اْلـــــعَلاَمَةْ",
+              "translation": "Huruf tidak memiliki tanda khusus; tandanya ialah tidak menerima tanda isim maupun fi‘il.",
+              "arabicLines": [
+                "وَاْلحَرْفُ لمَ ْيَصْلُحْ لَهُ عَــــلاَمَةْ",
+                "اِلاَّ انْــــتِــفَا قُـــبُوْلِــهِ اْلـــــعَلاَمَةْ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bab-irab",
+          "title": "Bab I‘rab",
+          "verses": [
+            {
+              "id": "bab-irab-13",
+              "number": 13,
+              "arabic": "اِعْرَابُهُمْ تَغْيِيْرُآخِـــــــرِ اْلـكَلِمْ *** تَقْدِيْرًا اَوْلَفْظًا لِـــــــــعَامِلٍ عُلِمْ",
+              "translation": "Dalam nahwu, i‘rab adalah perubahan pada akhir kata, baik yang tampak maupun yang diperkirakan, karena amil yang diketahui.",
+              "arabicLines": [
+                "اِعْرَابُهُمْ تَغْيِيْرُآخِـــــــرِ اْلـكَلِمْ",
+                "تَقْدِيْرًا اَوْلَفْظًا لِـــــــــعَامِلٍ عُلِمْ"
+              ]
+            },
+            {
+              "id": "bab-irab-14",
+              "number": 14,
+              "arabic": "اَقْسَامُهُ اَرْبَعَةٌ فَاْلـــــتُعْتَـــــــبَرْ *** رَفْعٌ وَنَصْبٌ وَكَذَا جَزْمٌ وَجَرْ",
+              "translation": "I‘rab terbagi menjadi empat: rafa‘, nashab, jazm, dan jar.",
+              "arabicLines": [
+                "اَقْسَامُهُ اَرْبَعَةٌ فَاْلـــــتُعْتَـــــــبَرْ",
+                "رَفْعٌ وَنَصْبٌ وَكَذَا جَزْمٌ وَجَرْ"
+              ]
+            },
+            {
+              "id": "bab-irab-15",
+              "number": 15,
+              "arabic": "وَاْلكُلُّ غَيْرَ اْلجَزْمِ فِى اْلاَسْمَا يَقَعْ *** وَكُلُّهَا فِى اْلفِعْلِ وَاْلخَفْضِ امْتَنَعْ",
+              "translation": "Isim menerima semua jenis i‘rab kecuali jazm, sedangkan fi‘il menerima semua jenis i‘rab kecuali jar.",
+              "arabicLines": [
+                "وَاْلكُلُّ غَيْرَ اْلجَزْمِ فِى اْلاَسْمَا يَقَعْ",
+                "وَكُلُّهَا فِى اْلفِعْلِ وَاْلخَفْضِ امْتَنَعْ"
+              ]
+            },
+            {
+              "id": "bab-irab-16",
+              "number": 16,
+              "arabic": "وَسَائِرُ اْلاَ سْمَاءِ حَيْثُ لاَشِبَهْ *** قَرَّبَهَا مِنَ الْحُرُوْفِ مُـــعْرَبَةْ",
+              "translation": "Isim yang tidak menyerupai huruf dihukumi mu‘rab.",
+              "arabicLines": [
+                "وَسَائِرُ اْلاَ سْمَاءِ حَيْثُ لاَشِبَهْ",
+                "قَرَّبَهَا مِنَ الْحُرُوْفِ مُـــعْرَبَةْ"
+              ]
+            },
+            {
+              "id": "bab-irab-17",
+              "number": 17,
+              "arabic": "وَغَيْرُ ذِى اْلاَسْمَاءِ مَبْنِيٌّ خَلاَ *** مُضَارِعٍ مِنْ كُلِّ نُوْنٍ قَدْ خَلاَ",
+              "translation": "Isim yang menyerupai huruf dihukumi mabni; fi‘il mudhari‘ yang tidak disertai nun menjadi pengecualian.",
+              "arabicLines": [
+                "وَغَيْرُ ذِى اْلاَسْمَاءِ مَبْنِيٌّ خَلاَ",
+                "مُضَارِعٍ مِنْ كُلِّ نُوْنٍ قَدْ خَلاَ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alamat-raf",
+          "title": "Bab Alamatul Raf‘",
+          "verses": [
+            {
+              "id": "alamat-raf-18",
+              "number": 18,
+              "arabic": "لِلرَّفْعِ مِنْهَا ضَمَّـــــــةٌ وَاوٌ اَلِفْ *** كَذَاكَ نُوْنٌ ثَابِتٌ لاَمُنْحَذِفْ",
+              "translation": "Tanda rafa‘ ada empat: dhammah, wawu, alif, dan nun yang tetap.",
+              "arabicLines": [
+                "لِلرَّفْعِ مِنْهَا ضَمَّـــــــةٌ وَاوٌ اَلِفْ",
+                "كَذَاكَ نُوْنٌ ثَابِتٌ لاَمُنْحَذِفْ"
+              ]
+            },
+            {
+              "id": "alamat-raf-19",
+              "number": 19,
+              "arabic": "فَالضَّمُّ فِى اسْمٍ مُـــفْرَدٍ كَأَحْمَدُ *** وَجَمْــــعِ تَكْسَيْرٍ كَجَاءَ اْلاَعْبُدُ",
+              "translation": "Dhammah menjadi tanda rafa‘ pada isim mufrad, seperti أَحْمَدُ, dan jamak taksir, seperti جَاءَ الأَعْبُدُ.",
+              "arabicLines": [
+                "فَالضَّمُّ فِى اسْمٍ مُـــفْرَدٍ كَأَحْمَدُ",
+                "وَجَمْــــعِ تَكْسَيْرٍ كَجَاءَ اْلاَعْبُدُ"
+              ]
+            },
+            {
+              "id": "alamat-raf-20",
+              "number": 20,
+              "arabic": "وَجَمْعِ تَأْنِيْثٍ كَـــــــــــمُسْلِمَاتِ *** وَكُــــلِّ فِعْلٍ مُـــعْرَبٍ كَيَأْتِى",
+              "translation": "Dhammah juga menjadi tanda rafa‘ pada jamak muannats, seperti مُسْلِمَاتٌ, dan fi‘il mu‘rab, seperti يَأْتِي.",
+              "arabicLines": [
+                "وَجَمْعِ تَأْنِيْثٍ كَـــــــــــمُسْلِمَاتِ",
+                "وَكُــــلِّ فِعْلٍ مُـــعْرَبٍ كَيَأْتِى"
+              ]
+            },
+            {
+              "id": "alamat-raf-21",
+              "number": 21,
+              "arabic": "وَاْلوَاوُ فِى جَـــــــمْعِ الذُّكُوْرِ السَّالِمِ *** كَالصَّالِحُوْنَ هُمْ اُولُو اْلمَكَارِمِ",
+              "translation": "Wawu menjadi tanda rafa‘ pada jamak mudzakkar salim, seperti الصَّالِحُونَ هُمْ أُولُو الْمَكَارِمِ.",
+              "arabicLines": [
+                "وَاْلوَاوُ فِى جَـــــــمْعِ الذُّكُوْرِ السَّالِمِ",
+                "كَالصَّالِحُوْنَ هُمْ اُولُو اْلمَكَارِمِ"
+              ]
+            },
+            {
+              "id": "alamat-raf-22",
+              "number": 22,
+              "arabic": "كَما اَتـَتْ فِى اْلخَمْسَةِ اْلاَسْمَاءِ *** وَهْىَ الَّتِى تَأْتِى عَلَى اْلوِلاَءِ",
+              "translation": "Wawu juga menjadi tanda rafa‘ pada lima isim yang disebutkan berikutnya.",
+              "arabicLines": [
+                "كَما اَتـَتْ فِى اْلخَمْسَةِ اْلاَسْمَاءِ",
+                "وَهْىَ الَّتِى تَأْتِى عَلَى اْلوِلاَءِ"
+              ]
+            },
+            {
+              "id": "alamat-raf-23",
+              "number": 23,
+              "arabic": "اَبٌ اَخٌ حَمٌ وَفُـــــوْ وَذُو جَــــرَى *** كُلٌّ مُضَافًا مُفْرَدًا مُـــــكَبَّرًا",
+              "translation": "Lima isim itu ialah أَبٌ, أَخٌ, حَمٌ, فُو, dan ذُو, dengan syarat berupa mudhaf, mufrad, dan bukan bentuk tashghir.",
+              "arabicLines": [
+                "اَبٌ اَخٌ حَمٌ وَفُـــــوْ وَذُو جَــــرَى",
+                "كُلٌّ مُضَافًا مُفْرَدًا مُـــــكَبَّرًا"
+              ]
+            },
+            {
+              "id": "alamat-raf-24",
+              "number": 24,
+              "arabic": "وَفِى اْلمُثَنَّى نَـــحـْوُ زَيْدَا نِ اْلاَلِفْ *** وَالنُّوْنُ فِى اْلمُضَارِعِ الَّذِى عُرِفْ",
+              "translation": "Alif menjadi tanda rafa‘ pada isim mutsanna, seperti زَيْدَانِ, sedangkan nun yang tetap menjadi tanda rafa‘ pada fi‘il mudhari‘ tertentu.",
+              "arabicLines": [
+                "وَفِى اْلمُثَنَّى نَـــحـْوُ زَيْدَا نِ اْلاَلِفْ",
+                "وَالنُّوْنُ فِى اْلمُضَارِعِ الَّذِى عُرِفْ"
+              ]
+            },
+            {
+              "id": "alamat-raf-25",
+              "number": 25,
+              "arabic": "بِيَفْعَلاَنِ تَفْــــــعَـــلاَنِ اَنـْـتُــمَـا *** وَيَفْعَلُوْنَ تَــفـْــــعَـلُوْنَ مَعْــــــهُمَا",
+              "translation": "Contoh fi‘il tersebut ialah يَفْعَلاَنِ, تَفْعَلاَنِ, يَفْعَلُونَ, dan تَفْعَلُونَ.",
+              "arabicLines": [
+                "بِيَفْعَلاَنِ تَفْــــــعَـــلاَنِ اَنـْـتُــمَـا",
+                "وَيَفْعَلُوْنَ تَــفـْــــعَـلُوْنَ مَعْــــــهُمَا"
+              ]
+            },
+            {
+              "id": "alamat-raf-26",
+              "number": 26,
+              "arabic": "وَتَفْعَلِيْنَ تَرْحَــــــــمِيْن حَالِى *** وَاشْتَهَرَتْ بِالْخَمْسَةِ اْلاَفْعَالِ",
+              "translation": "Contoh lainnya ialah تَفْعَلِينَ dan تَرْحَمِينَ حَالِي; semuanya termasuk Af‘alul Khamsah.",
+              "arabicLines": [
+                "وَتَفْعَلِيْنَ تَرْحَــــــــمِيْن حَالِى",
+                "وَاشْتَهَرَتْ بِالْخَمْسَةِ اْلاَفْعَالِ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alamat-nashab",
+          "title": "Bab Alamatun Nashab",
+          "verses": [
+            {
+              "id": "alamat-nashab-27",
+              "number": 27,
+              "arabic": "للنَّصْبِ خَمْسٌ وَهْيَ فَتْحَةٌ اَلِـــــفْ *** كَسْرٌ وَياَءٌ ثُمَّ نُوْنٌ تَـنْحَذِفْ",
+              "translation": "Tanda nashab ada lima: fathah, alif, kasrah, ya’, dan nun yang dibuang.",
+              "arabicLines": [
+                "للنَّصْبِ خَمْسٌ وَهْيَ فَتْحَةٌ اَلِـــــفْ",
+                "كَسْرٌ وَياَءٌ ثُمَّ نُوْنٌ تَـنْحَذِفْ"
+              ]
+            },
+            {
+              "id": "alamat-nashab-28",
+              "number": 28,
+              "arabic": "فَانْصِبْ بِفَتْحٍ مَا بِــــضَمٍّ قَدْ رُفِــعْ *** إِلَّا كَــــهِنْدَاتِ فَفَتْحُهُ مُنِعْ",
+              "translation": "Fathah menjadi tanda nashab pada kata yang rafa‘nya bertanda dhammah, kecuali bentuk seperti هِنْدَاتٍ yang tidak dinashabkan dengan fathah.",
+              "arabicLines": [
+                "فَانْصِبْ بِفَتْحٍ مَا بِــــضَمٍّ قَدْ رُفِــعْ",
+                "إِلَّا كَــــهِنْدَاتِ فَفَتْحُهُ مُنِعْ"
+              ]
+            },
+            {
+              "id": "alamat-nashab-29",
+              "number": 29,
+              "arabic": "وَاجْـــعَلْ لِنَصْبِ الْخَمْسَــــةِ اْلاَسْمَاءَ اَلِفْ *** وَانْصِبْ بِكَسْرٍ جَمْعَ تَأْنِيْثٍ عُرِفْ",
+              "translation": "Alif menjadi tanda nashab pada Asma’ul Khamsah, sedangkan jamak muannats salim dinashabkan dengan kasrah.",
+              "arabicLines": [
+                "وَاجْـــعَلْ لِنَصْبِ الْخَمْسَــــةِ اْلاَسْمَاءَ اَلِفْ",
+                "وَانْصِبْ بِكَسْرٍ جَمْعَ تَأْنِيْثٍ عُرِفْ"
+              ]
+            },
+            {
+              "id": "alamat-nashab-30",
+              "number": 30,
+              "arabic": "والنَصْبُ فِى الاِسْمِ الذِى قَدْ ثُنِيَا *** وَجَمْعِ تَذْكِيْرٍ مُصَحَحٍ بِيَا",
+              "translation": "Isim mutsanna dan jamak mudzakkar salim dinashabkan dengan ya’.",
+              "arabicLines": [
+                "والنَصْبُ فِى الاِسْمِ الذِى قَدْ ثُنِيَا",
+                "وَجَمْعِ تَذْكِيْرٍ مُصَحَحٍ بِيَا"
+              ]
+            },
+            {
+              "id": "alamat-nashab-31",
+              "number": 31,
+              "arabic": "وَاْلخَمْسَةُ اْلاَفْعَالِ حَيْثُ تَنْتَصِبْ *** فَحَذْفُ نُوْنِ الرَّفْعِ مُطْلَقًا يَجِبْ",
+              "translation": "Saat Af‘alul Khamsah dinashabkan, nun rafa‘nya dibuang.",
+              "arabicLines": [
+                "وَاْلخَمْسَةُ اْلاَفْعَالِ حَيْثُ تَنْتَصِبْ",
+                "فَحَذْفُ نُوْنِ الرَّفْعِ مُطْلَقًا يَجِبْ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alamat-khafdh",
+          "title": "Bab Alamatul Khafdh",
+          "verses": [
+            {
+              "id": "alamat-khafdh-32",
+              "number": 32,
+              "arabic": "عَلاَمَةُ الْخَفْضِ الَّتِى بِهَا انْضَبَطْ *** كَسْرٌ وَ يَاءٌ ثُمَّ فَتْحَةٌ اَلِفْ",
+              "translation": "Tanda jar ada tiga: kasrah, ya’, dan fathah.",
+              "arabicLines": [
+                "عَلاَمَةُ الْخَفْضِ الَّتِى بِهَا انْضَبَطْ",
+                "كَسْرٌ وَ يَاءٌ ثُمَّ فَتْحَةٌ اَلِفْ"
+              ]
+            },
+            {
+              "id": "alamat-khafdh-33",
+              "number": 33,
+              "arabic": "فَاخْفِضْ بِكَسْرٍ مَا مِنَ الأَسْمَاءِ عُرِفْ *** فِى رَفْعِهِ بِالضَّمِّ حَيْثُ يَنْصَرِفْ",
+              "translation": "Kasrah menjadi tanda jar pada isim yang rafa‘nya bertanda dhammah, selama isim itu munsharif.",
+              "arabicLines": [
+                "فَاخْفِضْ بِكَسْرٍ مَا مِنَ الأَسْمَاءِ عُرِفْ",
+                "فِى رَفْعِهِ بِالضَّمِّ حَيْثُ يَنْصَرِفْ"
+              ]
+            },
+            {
+              "id": "alamat-khafdh-34",
+              "number": 34,
+              "arabic": "وَاخْفِضْ بِيَاءٍ كُلَّ مَا بِهَانُصِبْ *** وَالْخَمْسَةُ اْلاَسمَا بِشَرْطِهَا تُصِبْ",
+              "translation": "Ya’ menjadi tanda jar pada isim yang nashabnya bertanda ya’, serta pada Asma’ul Khamsah jika memenuhi syaratnya.",
+              "arabicLines": [
+                "وَاخْفِضْ بِيَاءٍ كُلَّ مَا بِهَانُصِبْ",
+                "وَالْخَمْسَةُ اْلاَسمَا بِشَرْطِهَا تُصِبْ"
+              ]
+            },
+            {
+              "id": "alamat-khafdh-35",
+              "number": 35,
+              "arabic": "وَاخْفِضْ بِفَتْحٍ كُلَّ مَا لَا يَنْصَرِفْ *** مِمَّا بِوَصْفِ الْفِعْلِ صَارَ يَتَّصِفْ",
+              "translation": "Fathah menjadi tanda jar pada isim yang tidak munsharif, yaitu isim yang memiliki sifat seperti fi‘il.",
+              "arabicLines": [
+                "وَاخْفِضْ بِفَتْحٍ كُلَّ مَا لَا يَنْصَرِفْ",
+                "مِمَّا بِوَصْفِ الْفِعْلِ صَارَ يَتَّصِفْ"
+              ]
+            },
+            {
+              "id": "alamat-khafdh-36",
+              "number": 36,
+              "arabic": "بِاَنْ يَــحـُــــوْزَ اْلاِسْــمُ عِــلَّــتَيْنِ *** اَوْ عِـــلَّـةً تُــــغْنِى عَنِ اثْنَتَيْنِ",
+              "translation": "Isim tidak munsharif memiliki dua alasan, atau satu alasan yang cukup mewakili dua alasan.",
+              "arabicLines": [
+                "بِاَنْ يَــحـُــــوْزَ اْلاِسْــمُ عِــلَّــتَيْنِ",
+                "اَوْ عِـــلَّـةً تُــــغْنِى عَنِ اثْنَتَيْنِ"
+              ]
+            },
+            {
+              "id": "alamat-khafdh-37",
+              "number": 37,
+              "arabic": "فَأَلِفُ التَّاءْنِيْثِ اَغْنَتْ وَحْـــدَهَا *** وَصِيْغَةُ اْلجَمْعِ اَّلذِى قَدِ اْنتَهَى",
+              "translation": "Alif ta’nits menjadi satu alasan yang cukup, demikian pula bentuk jamak muntahal.",
+              "arabicLines": [
+                "فَأَلِفُ التَّاءْنِيْثِ اَغْنَتْ وَحْـــدَهَا",
+                "وَصِيْغَةُ اْلجَمْعِ اَّلذِى قَدِ اْنتَهَى"
+              ]
+            },
+            {
+              "id": "alamat-khafdh-38",
+              "number": 38,
+              "arabic": "وَاْلعِلَّتَانِ اْلوَصْفُ مَعْ عَدْلٍ عُرِفْ *** اَوْ وَزْنِ فِعْلٍ اَوْبِنُوْنٍ وَاَلِفْ",
+              "translation": "Dua alasan itu dapat berupa sifat bersama ‘adl, wazan fi‘il, atau tambahan nun dan alif.",
+              "arabicLines": [
+                "وَاْلعِلَّتَانِ اْلوَصْفُ مَعْ عَدْلٍ عُرِفْ",
+                "اَوْ وَزْنِ فِعْلٍ اَوْبِنُوْنٍ وَاَلِفْ"
+              ]
+            },
+            {
+              "id": "alamat-khafdh-39",
+              "number": 39,
+              "arabic": "وَهَــــذِهِ الثَّـــلاَثُ تَمْنَـــعُ اْلــعَلَمْ *** وَزَادَ تَرْكِيْبًا وَاَسْمَاءَ اْلعَجَمْ",
+              "translation": "Tiga alasan tersebut juga menjadi pertimbangan pada isim ‘alam; alasan lainnya ialah tarkib dan nama asing.",
+              "arabicLines": [
+                "وَهَــــذِهِ الثَّـــلاَثُ تَمْنَـــعُ اْلــعَلَمْ",
+                "وَزَادَ تَرْكِيْبًا وَاَسْمَاءَ اْلعَجَمْ"
+              ]
+            },
+            {
+              "id": "alamat-khafdh-40",
+              "number": 40,
+              "arabic": "كَذَاكَ تَأْنِيْثٌ بِمــَا عَـدَا اْلاَلِفْ *** فَاِنْ يُضَفْ اَوْ يَأْتِى بَعْدَ اَلْ صُرِفْ",
+              "translation": "Ta’nits selain dengan alif juga menjadi alasan; jika isim dimudhafkan atau didahului ال, isim itu kembali munsharif.",
+              "arabicLines": [
+                "كَذَاكَ تَأْنِيْثٌ بِمــَا عَـدَا اْلاَلِفْ",
+                "فَاِنْ يُضَفْ اَوْ يَأْتِى بَعْدَ اَلْ صُرِفْ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alamat-jazm",
+          "title": "Bab Alamatul Jazm",
+          "verses": [
+            {
+              "id": "alamat-jazm-41",
+              "number": 41,
+              "arabic": "وَالْجَزْمُ فِى اْلاَفْعَالِ بِالسُّكُوْنِ *** اَوْحَذْفِ حَرْفِ عِلَّةٍ اَوْنُوْنِ",
+              "translation": "Tanda jazm pada fi‘il ialah sukun, membuang huruf ‘illat, atau membuang nun.",
+              "arabicLines": [
+                "وَالْجَزْمُ فِى اْلاَفْعَالِ بِالسُّكُوْنِ",
+                "اَوْحَذْفِ حَرْفِ عِلَّةٍ اَوْنُوْنِ"
+              ]
+            },
+            {
+              "id": "alamat-jazm-42",
+              "number": 42,
+              "arabic": "فَحَذْفُ نُوْنِ الرَّفْعِ قَــــطْعًا يَلْزَمُ *** فِى الْخَمْسَةِ اْلاَفْعَالِ حَيْثُ تُجْزَمُ",
+              "translation": "Saat Af‘alul Khamsah dijazmkan, nun rafa‘nya dibuang.",
+              "arabicLines": [
+                "فَحَذْفُ نُوْنِ الرَّفْعِ قَــــطْعًا يَلْزَمُ",
+                "فِى الْخَمْسَةِ اْلاَفْعَالِ حَيْثُ تُجْزَمُ"
+              ]
+            },
+            {
+              "id": "alamat-jazm-43",
+              "number": 43,
+              "arabic": "وَبِالسُّكُوْنِ اجْزِمْ مُضَارِعًا سَلِمْ *** مِنْ كَوْنِهِ بِحَرْفِ عِلَّةٍ خُتِمْ",
+              "translation": "Sukun menjadi tanda jazm pada fi‘il mudhari‘ yang huruf akhirnya bukan huruf ‘illat.",
+              "arabicLines": [
+                "وَبِالسُّكُوْنِ اجْزِمْ مُضَارِعًا سَلِمْ",
+                "مِنْ كَوْنِهِ بِحَرْفِ عِلَّةٍ خُتِمْ"
+              ]
+            },
+            {
+              "id": "alamat-jazm-44",
+              "number": 44,
+              "arabic": "اِمَّــــا بِــــوَاوٍ اَوْبِـــــيَاءٍ اَوْ اَلـِـــفْ *** وَجَزْمُ مُعْتَلٍ بِهَا اَنْ تَنْحَذِفْ",
+              "translation": "Huruf ‘illat ialah wawu, ya’, atau alif; fi‘il mu‘tal dijazmkan dengan membuang huruf ‘illat tersebut.",
+              "arabicLines": [
+                "اِمَّــــا بِــــوَاوٍ اَوْبِـــــيَاءٍ اَوْ اَلـِـــفْ",
+                "وَجَزْمُ مُعْتَلٍ بِهَا اَنْ تَنْحَذِفْ"
+              ]
+            },
+            {
+              "id": "alamat-jazm-45",
+              "number": 45,
+              "arabic": "وَنَصْبُ ذِى وَاوٍ وَيَاءٍ يَــــظْـــهـَرُ *** وَمَا سِــــوَاهُ فِى الثَّلاَثِ قَدَّرُ",
+              "translation": "Fathah nashab pada fi‘il mu‘tal yang berakhir dengan wawu atau ya’ tampak, sedangkan pada jenis yang lain diperkirakan.",
+              "arabicLines": [
+                "وَنَصْبُ ذِى وَاوٍ وَيَاءٍ يَــــظْـــهـَرُ",
+                "وَمَا سِــــوَاهُ فِى الثَّلاَثِ قَدَّرُ"
+              ]
+            },
+            {
+              "id": "alamat-jazm-46",
+              "number": 46,
+              "arabic": "فَنَحْوُ يَغْزُو يَهْتَدِى يَخْشَى خُتِمْ *** بِعِلَّةٍ وَغَيْرُهُ مِنْهَا سَلِمْ",
+              "translation": "Contohnya ialah يَغْزُو, يَهْتَدِي, dan يَخْشَى yang berakhir dengan huruf ‘illat; fi‘il lainnya tidak berakhir dengan huruf itu.",
+              "arabicLines": [
+                "فَنَحْوُ يَغْزُو يَهْتَدِى يَخْشَى خُتِمْ",
+                "بِعِلَّةٍ وَغَيْرُهُ مِنْهَا سَلِمْ"
+              ]
+            },
+            {
+              "id": "alamat-jazm-47",
+              "number": 47,
+              "arabic": "وَعِلَّةُ الأَسْمَاءِ يَاءٌ وَأَلِفْ *** فَنَحْوُ قَاضٍ وَالْفَتَى بِهَا عُرِفْ",
+              "translation": "Huruf ‘illat pada isim ialah ya’ dan alif, seperti قَاضٍ dan الْفَتَى.",
+              "arabicLines": [
+                "وَعِلَّةُ الأَسْمَاءِ يَاءٌ وَأَلِفْ",
+                "فَنَحْوُ قَاضٍ وَالْفَتَى بِهَا عُرِفْ"
+              ]
+            },
+            {
+              "id": "alamat-jazm-48",
+              "number": 48,
+              "arabic": "اِعْرَابُ كُلٍّ مِنْهُمَا مُقَـــــــــدَّرُ *** فِيْهَا وَلَكِنْ نَصْبُ قَاضٍ يَظْهَرُ",
+              "translation": "I‘rab pada kedua isim itu diperkirakan, kecuali nashab pada قَاضٍ yang tampak.",
+              "arabicLines": [
+                "اِعْرَابُ كُلٍّ مِنْهُمَا مُقَـــــــــدَّرُ",
+                "فِيْهَا وَلَكِنْ نَصْبُ قَاضٍ يَظْهَرُ"
+              ]
+            },
+            {
+              "id": "alamat-jazm-49",
+              "number": 49,
+              "arabic": "وَقَدَّرُوْا ثَـــلاَثَةَ اْلاَ قْـــــــــسَامِ *** فِى اْلمِيْمِ قَبْلَ اْليَاءِ مِنْ غُلاَمِى",
+              "translation": "Tiga keadaan i‘rab pada mim sebelum ya’ dalam lafaz غُلَامِي diperkirakan.",
+              "arabicLines": [
+                "وَقَدَّرُوْا ثَـــلاَثَةَ اْلاَ قْـــــــــسَامِ",
+                "فِى اْلمِيْمِ قَبْلَ اْليَاءِ مِنْ غُلاَمِى"
+              ]
+            },
+            {
+              "id": "alamat-jazm-50",
+              "number": 50,
+              "arabic": "وَاْلوَاوُ فِى كَمُسْلِمِيَّ اُضْمِرَتْ *** وَالنُّــــوْنُ فِى لَتُبْـــلَوُنَّ قُدِّرَتْ",
+              "translation": "Wawu pada lafaz seperti مُسْلِمِيَّ tidak tampak, sedangkan i‘rab pada nun dalam لَتُبْلَوُنَّ diperkirakan.",
+              "arabicLines": [
+                "وَاْلوَاوُ فِى كَمُسْلِمِيَّ اُضْمِرَتْ",
+                "وَالنُّــــوْنُ فِى لَتُبْـــلَوُنَّ قُدِّرَتْ"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "tasrifBabIToVI": {
+      "title": "Tasrif Istilahi Bab I–VI",
+      "coverage": "Seluruh tabel Bab I–VI sesuai foto rujukan yang ditranskripsikan di sumber proyek",
+      "chapters": [
+        {
+          "id": "bab-1",
+          "number": 1,
+          "title": "Bab I",
+          "pattern": "فَعَلَ يَفْعُلُ",
+          "representative": "نَصَرَ يَنْصُرُ",
+          "source": "Foto rujukan Bab I",
+          "shighat": [
+            "madhi",
+            "mudhari",
+            "masdar",
+            "masdarMimi",
+            "dhamir",
+            "fail",
+            "isyarah",
+            "maful",
+            "amr",
+            "nahi",
+            "extra1",
+            "extra2"
+          ],
+          "columnHeaders": [
+            {
+              "id": "madhi",
+              "name": "Fi‘il māḍī",
+              "arabic": "فَعَلَ"
+            },
+            {
+              "id": "mudhari",
+              "name": "Fi‘il muḍāri‘",
+              "arabic": "يَفْعُلُ"
+            },
+            {
+              "id": "masdar",
+              "name": "Maṣdar",
+              "arabic": "فَعْلًا"
+            },
+            {
+              "id": "masdarMimi",
+              "name": "Pola tambahan",
+              "arabic": "وَمَفْعَلًا"
+            },
+            {
+              "id": "dhamir",
+              "name": "Isim ḍamīr",
+              "arabic": "فَهُوَ"
+            },
+            {
+              "id": "fail",
+              "name": "Isim fā‘il",
+              "arabic": "فَاعِلٌ"
+            },
+            {
+              "id": "isyarah",
+              "name": "Isim isyārah",
+              "arabic": "وَذَاكَ"
+            },
+            {
+              "id": "maful",
+              "name": "Isim maf‘ūl",
+              "arabic": "مَفْعُولٌ"
+            },
+            {
+              "id": "amr",
+              "name": "Fi‘il amr",
+              "arabic": "اُفْعُلْ"
+            },
+            {
+              "id": "nahi",
+              "name": "Fi‘il nahy",
+              "arabic": "لَا تَفْعَلْ"
+            },
+            {
+              "id": "extra1",
+              "name": "Pola tambahan 1",
+              "arabic": "مَفْعَلٌ ٢"
+            },
+            {
+              "id": "extra2",
+              "name": "Pola tambahan 2",
+              "arabic": "مِفْعَلٌ"
+            }
+          ],
+          "mauzuns": [
+            {
+              "id": "bab-1-m01",
+              "title": "صحيح",
+              "base": "نَصَرَ يَنْصُرُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "نَصَرَ"
+                },
+                "mudhari": {
+                  "arabic": "يَنْصُرُ"
+                },
+                "masdar": {
+                  "arabic": "نَصْرًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَنْصَرًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "نَاصِرٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَنْصُورٌ"
+                },
+                "amr": {
+                  "arabic": "اُنْصُرْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَنْصُرْ"
+                },
+                "extra1": {
+                  "arabic": "مَنْصَرٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِنْصَرٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-1-m02",
+              "title": "مضاعف",
+              "base": "مَدَّ يَمُدُّ",
+              "forms": {
+                "madhi": {
+                  "arabic": "مَدَّ"
+                },
+                "mudhari": {
+                  "arabic": "يَمُدُّ"
+                },
+                "masdar": {
+                  "arabic": "مَدًّا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَدًّا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "مَادٌّ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَمْدُودٌ"
+                },
+                "amr": {
+                  "arabic": "مُدَّ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَمُدَّ"
+                },
+                "extra1": {
+                  "arabic": "مَمَدٌّ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِمَدٌّ"
+                }
+              }
+            },
+            {
+              "id": "bab-1-m03",
+              "title": "أجوف واوي",
+              "base": "صَانَ يَصُونُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "صَانَ"
+                },
+                "mudhari": {
+                  "arabic": "يَصُونُ"
+                },
+                "masdar": {
+                  "arabic": "صَوْنًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَصَانًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "صَائِنٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَصُونٌ"
+                },
+                "amr": {
+                  "arabic": "صُنْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَصُنْ"
+                },
+                "extra1": {
+                  "arabic": "مَصَانٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِصْوَنٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-1-m04",
+              "title": "ناقص واوي",
+              "base": "غَزَا يَغْزُو",
+              "forms": {
+                "madhi": {
+                  "arabic": "غَزَا"
+                },
+                "mudhari": {
+                  "arabic": "يَغْزُو"
+                },
+                "masdar": {
+                  "arabic": "غَزْوًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَغْزًى"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "غَازٍ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَغْزُوٌّ"
+                },
+                "amr": {
+                  "arabic": "اِغْزُ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَغْزُ"
+                },
+                "extra1": {
+                  "arabic": "مَغْزًى ٢"
+                },
+                "extra2": {
+                  "arabic": "مِغْزًى"
+                }
+              }
+            },
+            {
+              "id": "bab-1-m05",
+              "title": "مهموز فاء",
+              "base": "أَمَلَ يَأْمُلُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "أَمَلَ"
+                },
+                "mudhari": {
+                  "arabic": "يَأْمُلُ"
+                },
+                "masdar": {
+                  "arabic": "أَمَلًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَأْمَلًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "آمِلٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَأْمُولٌ"
+                },
+                "amr": {
+                  "arabic": "أَوْمُلْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَأْمُلْ"
+                },
+                "extra1": {
+                  "arabic": "مَأْمَلٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِئْمَلٌ"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bab-2",
+          "number": 2,
+          "title": "Bab II",
+          "pattern": "فَعَلَ يَفْعِلُ",
+          "representative": "ضَرَبَ يَضْرِبُ",
+          "source": "Foto rujukan Bab II",
+          "shighat": [
+            "madhi",
+            "mudhari",
+            "masdar",
+            "masdarMimi",
+            "dhamir",
+            "fail",
+            "isyarah",
+            "maful",
+            "amr",
+            "nahi",
+            "extra1",
+            "extra2"
+          ],
+          "columnHeaders": [
+            {
+              "id": "madhi",
+              "name": "Fi‘il māḍī",
+              "arabic": "فَعَلَ"
+            },
+            {
+              "id": "mudhari",
+              "name": "Fi‘il muḍāri‘",
+              "arabic": "يَفْعِلُ"
+            },
+            {
+              "id": "masdar",
+              "name": "Maṣdar",
+              "arabic": "فَعْلًا"
+            },
+            {
+              "id": "masdarMimi",
+              "name": "Pola tambahan",
+              "arabic": "وَمَفْعِلًا"
+            },
+            {
+              "id": "dhamir",
+              "name": "Isim ḍamīr",
+              "arabic": "فَهُوَ"
+            },
+            {
+              "id": "fail",
+              "name": "Isim fā‘il",
+              "arabic": "فَاعِلٌ"
+            },
+            {
+              "id": "isyarah",
+              "name": "Isim isyārah",
+              "arabic": "وَذَاكَ"
+            },
+            {
+              "id": "maful",
+              "name": "Isim maf‘ūl",
+              "arabic": "مَفْعُولٌ"
+            },
+            {
+              "id": "amr",
+              "name": "Fi‘il amr",
+              "arabic": "اِفْعِلْ"
+            },
+            {
+              "id": "nahi",
+              "name": "Fi‘il nahy",
+              "arabic": "لَا تَفْعَلْ"
+            },
+            {
+              "id": "extra1",
+              "name": "Pola tambahan 1",
+              "arabic": "مَفْعِلٌ ٢"
+            },
+            {
+              "id": "extra2",
+              "name": "Pola tambahan 2",
+              "arabic": "مِفْعَلٌ"
+            }
+          ],
+          "mauzuns": [
+            {
+              "id": "bab-2-m01",
+              "title": "صحيح",
+              "base": "ضَرَبَ يَضْرِبُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "ضَرَبَ"
+                },
+                "mudhari": {
+                  "arabic": "يَضْرِبُ"
+                },
+                "masdar": {
+                  "arabic": "ضَرْبًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَضْرَبًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "ضَارِبٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَضْرُوبٌ"
+                },
+                "amr": {
+                  "arabic": "اِضْرِبْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَضْرِبْ"
+                },
+                "extra1": {
+                  "arabic": "مَضْرِبٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِضْرَبٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-2-m02",
+              "title": "مضاعف",
+              "base": "فَرَّ يَفِرُّ",
+              "forms": {
+                "madhi": {
+                  "arabic": "فَرَّ"
+                },
+                "mudhari": {
+                  "arabic": "يَفِرُّ"
+                },
+                "masdar": {
+                  "arabic": "فِرًّا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَفَرًّا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "فَارٌّ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَفْرُورٌ"
+                },
+                "amr": {
+                  "arabic": "فِرَّ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَفِرَّ"
+                },
+                "extra1": {
+                  "arabic": "مَفَرٌّ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِفَرٌّ"
+                }
+              }
+            },
+            {
+              "id": "bab-2-m03",
+              "title": "مثال واوي",
+              "base": "وَعَدَ يَعِدُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "وَعَدَ"
+                },
+                "mudhari": {
+                  "arabic": "يَعِدُ"
+                },
+                "masdar": {
+                  "arabic": "عِدَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَوْعِدًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "وَاعِدٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَوْعُودٌ"
+                },
+                "amr": {
+                  "arabic": "عِدْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَعِدْ"
+                },
+                "extra1": {
+                  "arabic": "مَوْعِدٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِيعَادٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-2-m04",
+              "title": "مثال يائي",
+              "base": "يَسَرَ يَيْسِرُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "يَسَرَ"
+                },
+                "mudhari": {
+                  "arabic": "يَيْسِرُ"
+                },
+                "masdar": {
+                  "arabic": "يَسْرًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَيْسَرًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "يَاسِرٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَيْسُورٌ"
+                },
+                "amr": {
+                  "arabic": "اِيْسِرْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَيْسِرْ"
+                },
+                "extra1": {
+                  "arabic": "مَيْسِرٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مَيْسَرٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-2-m05",
+              "title": "أجوف يائي",
+              "base": "سَارَ يَسِيرُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "سَارَ"
+                },
+                "mudhari": {
+                  "arabic": "يَسِيرُ"
+                },
+                "masdar": {
+                  "arabic": "سَيْرًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَسِيرًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "سَائِرٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَسِيرٌ"
+                },
+                "amr": {
+                  "arabic": "سِرْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَسِرْ"
+                },
+                "extra1": {
+                  "arabic": "مَسِيرٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِسْيَرٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-2-m06",
+              "title": "ناقص يائي",
+              "base": "سَرَى يَسْرِي",
+              "forms": {
+                "madhi": {
+                  "arabic": "سَرَى"
+                },
+                "mudhari": {
+                  "arabic": "يَسْرِي"
+                },
+                "masdar": {
+                  "arabic": "سِرَايَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَسْرًى"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "سَارٍ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَسْرِيٌّ"
+                },
+                "amr": {
+                  "arabic": "اِسْرِ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَسْرِ"
+                },
+                "extra1": {
+                  "arabic": "مَسْرًى ٢"
+                },
+                "extra2": {
+                  "arabic": "مِسْرًى"
+                }
+              }
+            },
+            {
+              "id": "bab-2-m07",
+              "title": "لفيف مفروق",
+              "base": "وَقَى يَقِي",
+              "forms": {
+                "madhi": {
+                  "arabic": "وَقَى"
+                },
+                "mudhari": {
+                  "arabic": "يَقِي"
+                },
+                "masdar": {
+                  "arabic": "وِقَايَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَوْقًى"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "وَاقٍ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَوْقًى",
+                  "uncertain": true,
+                  "reason": "Harakat kata turunan dari وَقَى kurang tegas pada foto; bentuk huruf dicocokkan dengan scan rujukan."
+                },
+                "amr": {
+                  "arabic": "قِ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَقِ"
+                },
+                "extra1": {
+                  "arabic": "مَوْقًى ٢",
+                  "uncertain": true,
+                  "reason": "Bacaan pola tambahan untuk وَقَى tidak setegas baris lain; pertahankan tanpa menebak harakat."
+                },
+                "extra2": {
+                  "arabic": "مِقْيٌ",
+                  "uncertain": true,
+                  "reason": "Bacaan pola tambahan untuk وَقَى tidak setegas baris lain; pertahankan tanpa menebak harakat."
+                }
+              }
+            },
+            {
+              "id": "bab-2-m08",
+              "title": "لفيف مقرون",
+              "base": "شَوَى يَشْوِي",
+              "forms": {
+                "madhi": {
+                  "arabic": "شَوَى"
+                },
+                "mudhari": {
+                  "arabic": "يَشْوِي"
+                },
+                "masdar": {
+                  "arabic": "شَيًّا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَشْوًى"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "شَاوٍ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَشْوِيٌّ"
+                },
+                "amr": {
+                  "arabic": "اِشْوِ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَشْوِ"
+                },
+                "extra1": {
+                  "arabic": "مَشْوًى ٢"
+                },
+                "extra2": {
+                  "arabic": "مِشْوًى"
+                }
+              }
+            },
+            {
+              "id": "bab-2-m09",
+              "title": "مهموز فاء",
+              "base": "أَدَمَ يَأْدِمُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "أَدَمَ"
+                },
+                "mudhari": {
+                  "arabic": "يَأْدِمُ"
+                },
+                "masdar": {
+                  "arabic": "أَدَمًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَأْدَمًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "آدِمٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَأْدُومٌ"
+                },
+                "amr": {
+                  "arabic": "اِئْدِمْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَأْدِمْ"
+                },
+                "extra1": {
+                  "arabic": "مَأْدَمٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِئْدَمٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-2-m10",
+              "title": "مهموز عين",
+              "base": "وَأَدَ يَئِدُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "وَأَدَ"
+                },
+                "mudhari": {
+                  "arabic": "يَئِدُ"
+                },
+                "masdar": {
+                  "arabic": "وَأْدًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَوْئِدًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "وَائِدٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَوْءُودٌ"
+                },
+                "amr": {
+                  "arabic": "اِئِدْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَئِدْ"
+                },
+                "extra1": {
+                  "arabic": "مَوْئِدٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِيَادٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-2-m11",
+              "title": "مهموز لام",
+              "base": "فَاءَ يَفِيءُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "فَاءَ"
+                },
+                "mudhari": {
+                  "arabic": "يَفِيءُ"
+                },
+                "masdar": {
+                  "arabic": "فَيْئَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَفِيئًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "فَاءٍ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَفِيءٌ"
+                },
+                "amr": {
+                  "arabic": "فِئْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَفِئْ"
+                },
+                "extra1": {
+                  "arabic": "مَفِيءٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِفَاءٌ"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bab-3",
+          "number": 3,
+          "title": "Bab III",
+          "pattern": "فَعَلَ يَفْعَلُ",
+          "representative": "فَتَحَ يَفْتَحُ",
+          "source": "Foto rujukan Bab III",
+          "shighat": [
+            "madhi",
+            "mudhari",
+            "masdar",
+            "masdarMimi",
+            "dhamir",
+            "fail",
+            "isyarah",
+            "maful",
+            "amr",
+            "nahi",
+            "extra1",
+            "extra2"
+          ],
+          "columnHeaders": [
+            {
+              "id": "madhi",
+              "name": "Fi‘il māḍī",
+              "arabic": "فَعَلَ"
+            },
+            {
+              "id": "mudhari",
+              "name": "Fi‘il muḍāri‘",
+              "arabic": "يَفْعَلُ"
+            },
+            {
+              "id": "masdar",
+              "name": "Maṣdar",
+              "arabic": "فَعْلًا"
+            },
+            {
+              "id": "masdarMimi",
+              "name": "Pola tambahan",
+              "arabic": "وَمَفْعَلًا"
+            },
+            {
+              "id": "dhamir",
+              "name": "Isim ḍamīr",
+              "arabic": "فَهُوَ"
+            },
+            {
+              "id": "fail",
+              "name": "Isim fā‘il",
+              "arabic": "فَاعِلٌ"
+            },
+            {
+              "id": "isyarah",
+              "name": "Isim isyārah",
+              "arabic": "وَذَاكَ"
+            },
+            {
+              "id": "maful",
+              "name": "Isim maf‘ūl",
+              "arabic": "مَفْعُولٌ"
+            },
+            {
+              "id": "amr",
+              "name": "Fi‘il amr",
+              "arabic": "اِفْعَلْ"
+            },
+            {
+              "id": "nahi",
+              "name": "Fi‘il nahy",
+              "arabic": "لَا تَفْعَلْ"
+            },
+            {
+              "id": "extra1",
+              "name": "Pola tambahan 1",
+              "arabic": "مَفْعَلٌ ٢"
+            },
+            {
+              "id": "extra2",
+              "name": "Pola tambahan 2",
+              "arabic": "مِفْعَالٌ"
+            }
+          ],
+          "mauzuns": [
+            {
+              "id": "bab-3-m01",
+              "title": "صحيح",
+              "base": "فَتَحَ يَفْتَحُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "فَتَحَ"
+                },
+                "mudhari": {
+                  "arabic": "يَفْتَحُ"
+                },
+                "masdar": {
+                  "arabic": "فَتْحًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَفْتَحًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "فَاتِحٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَفْتُوحٌ"
+                },
+                "amr": {
+                  "arabic": "اِفْتَحْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَفْتَحْ"
+                },
+                "extra1": {
+                  "arabic": "مَفْتَحٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِفْتَاحٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-3-m02",
+              "title": "مثال واوي",
+              "base": "وَضَعَ يَضَعُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "وَضَعَ"
+                },
+                "mudhari": {
+                  "arabic": "يَضَعُ"
+                },
+                "masdar": {
+                  "arabic": "وَضْعًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَوْضِعًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "وَاضِعٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَوْضُوعٌ"
+                },
+                "amr": {
+                  "arabic": "ضَعْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَضَعْ"
+                },
+                "extra1": {
+                  "arabic": "مَوْضِعٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِيضَاعٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-3-m03",
+              "title": "مثال يائي",
+              "base": "يَفَعَ يَيْفَعُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "يَفَعَ"
+                },
+                "mudhari": {
+                  "arabic": "يَيْفَعُ"
+                },
+                "masdar": {
+                  "arabic": "يَفْعًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَيْفَعًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "يَافِعٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَيْفُوعٌ"
+                },
+                "amr": {
+                  "arabic": "أَيْفَعْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَيْفَعْ"
+                },
+                "extra1": {
+                  "arabic": "مَيْفَعٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِيفَاعٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-3-m04",
+              "title": "مهموز عين ناقص يائي",
+              "base": "نَأَى يَنْأَى",
+              "forms": {
+                "madhi": {
+                  "arabic": "نَأَى"
+                },
+                "mudhari": {
+                  "arabic": "يَنْأَى"
+                },
+                "masdar": {
+                  "arabic": "نَأْيًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَنْأًى"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "نَاءٍ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَنْؤُوءٌ"
+                },
+                "amr": {
+                  "arabic": "أَنْأَ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَنْأَ"
+                },
+                "extra1": {
+                  "arabic": "مَنْأًى ٢"
+                },
+                "extra2": {
+                  "arabic": "مِنَاءٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-3-m05",
+              "title": "مهموز لام",
+              "base": "نَشَأَ يَنْشَأُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "نَشَأَ"
+                },
+                "mudhari": {
+                  "arabic": "يَنْشَأُ"
+                },
+                "masdar": {
+                  "arabic": "نَشْأَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَنْشَأً"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "نَاشِئٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَنْشُوءٌ"
+                },
+                "amr": {
+                  "arabic": "اِنْشَأْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَنْشَأْ"
+                },
+                "extra1": {
+                  "arabic": "مَنْشَأٌ ٢"
+                },
+                "extra2": {
+                  "arabic": "مِنْشَاءٌ"
+                }
+              }
+            },
+            {
+              "id": "bab-3-m06",
+              "title": "مهموز عين ناقص يائي",
+              "base": "رَأَى يَرَى",
+              "forms": {
+                "madhi": {
+                  "arabic": "رَأَى"
+                },
+                "mudhari": {
+                  "arabic": "يَرَى"
+                },
+                "masdar": {
+                  "arabic": "رُؤْيَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَرْأًى"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "رَاءٍ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَرْئِيٌّ"
+                },
+                "amr": {
+                  "arabic": "رَ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَرَ"
+                },
+                "extra1": {
+                  "arabic": "مَرْأًى ٢"
+                },
+                "extra2": {
+                  "arabic": "مِرْآةٌ"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bab-4",
+          "number": 4,
+          "title": "Bab IV",
+          "pattern": "فَعِلَ يَفْعَلُ",
+          "representative": "عَلِمَ يَعْلَمُ",
+          "source": "Foto rujukan Bab IV",
+          "shighat": [
+            "madhi",
+            "mudhari",
+            "masdar",
+            "masdarMimi",
+            "dhamir",
+            "fail",
+            "isyarah",
+            "maful",
+            "amr",
+            "nahi",
+            "extra1"
+          ],
+          "columnHeaders": [
+            {
+              "id": "madhi",
+              "name": "Fi‘il māḍī",
+              "arabic": "فَعِلَ"
+            },
+            {
+              "id": "mudhari",
+              "name": "Fi‘il muḍāri‘",
+              "arabic": "يَفْعَلُ"
+            },
+            {
+              "id": "masdar",
+              "name": "Maṣdar",
+              "arabic": "فِعْلًا"
+            },
+            {
+              "id": "masdarMimi",
+              "name": "Pola tambahan",
+              "arabic": "وَمَفْعَلًا"
+            },
+            {
+              "id": "dhamir",
+              "name": "Isim ḍamīr",
+              "arabic": "فَهُوَ"
+            },
+            {
+              "id": "fail",
+              "name": "Isim fā‘il",
+              "arabic": "فَاعِلٌ"
+            },
+            {
+              "id": "isyarah",
+              "name": "Isim isyārah",
+              "arabic": "وَذَاكَ"
+            },
+            {
+              "id": "maful",
+              "name": "Isim maf‘ūl",
+              "arabic": "مَفْعُولٌ"
+            },
+            {
+              "id": "amr",
+              "name": "Fi‘il amr",
+              "arabic": "اِفْعَلْ"
+            },
+            {
+              "id": "nahi",
+              "name": "Fi‘il nahy",
+              "arabic": "لَا تَفْعَلْ"
+            },
+            {
+              "id": "extra1",
+              "name": "Pola tambahan",
+              "arabic": "مَفْعَلٌ ٢"
+            }
+          ],
+          "mauzuns": [
+            {
+              "id": "bab-4-m01",
+              "title": "صحيح",
+              "base": "عَلِمَ يَعْلَمُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "عَلِمَ"
+                },
+                "mudhari": {
+                  "arabic": "يَعْلَمُ"
+                },
+                "masdar": {
+                  "arabic": "عِلْمًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَعْلَمًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "عَالِمٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَعْلُومٌ"
+                },
+                "amr": {
+                  "arabic": "اِعْلَمْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَعْلَمْ"
+                },
+                "extra1": {
+                  "arabic": "مَعْلَمٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m02",
+              "title": "مضاعف",
+              "base": "عَضَّ يَعَضُّ",
+              "forms": {
+                "madhi": {
+                  "arabic": "عَضَّ"
+                },
+                "mudhari": {
+                  "arabic": "يَعَضُّ"
+                },
+                "masdar": {
+                  "arabic": "عَضًّا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَعَضًّا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "عَاضٌّ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَعْضُوضٌ"
+                },
+                "amr": {
+                  "arabic": "عَضَّ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَعَضَّ"
+                },
+                "extra1": {
+                  "arabic": "مَعَضٌّ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m03",
+              "title": "مثال واوي",
+              "base": "وَجِلَ يَوْجَلُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "وَجِلَ"
+                },
+                "mudhari": {
+                  "arabic": "يَوْجَلُ"
+                },
+                "masdar": {
+                  "arabic": "وَجَلًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَوْجَلًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "وَجِلٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَوْجُولٌ"
+                },
+                "amr": {
+                  "arabic": "اِجِلْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَوْجَلْ"
+                },
+                "extra1": {
+                  "arabic": "مَوْجَلٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m04",
+              "title": "مثال يائي",
+              "base": "يَبِسَ يَيْبَسُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "يَبِسَ"
+                },
+                "mudhari": {
+                  "arabic": "يَيْبَسُ"
+                },
+                "masdar": {
+                  "arabic": "يَبَسًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَيْبَسًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "يَابِسٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَيْبُوسٌ"
+                },
+                "amr": {
+                  "arabic": "اِيْبَسْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَيْبَسْ"
+                },
+                "extra1": {
+                  "arabic": "مَيْبَسٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m05",
+              "title": "أجوف واوي",
+              "base": "خَافَ يَخَافُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "خَافَ"
+                },
+                "mudhari": {
+                  "arabic": "يَخَافُ"
+                },
+                "masdar": {
+                  "arabic": "خَوْفًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَخَافَةً"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "خَائِفٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَخُوفٌ"
+                },
+                "amr": {
+                  "arabic": "خَفْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَخَفْ"
+                },
+                "extra1": {
+                  "arabic": "مَخَافٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m06",
+              "title": "أجوف يائي",
+              "base": "هَابَ يَهَابُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "هَابَ"
+                },
+                "mudhari": {
+                  "arabic": "يَهَابُ"
+                },
+                "masdar": {
+                  "arabic": "هَيْبَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَهَابَةً"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "هَائِبٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَهِيبٌ"
+                },
+                "amr": {
+                  "arabic": "هَبْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَهَبْ"
+                },
+                "extra1": {
+                  "arabic": "مَهَابٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m07",
+              "title": "ناقص يائي",
+              "base": "رَضِيَ يَرْضَى",
+              "forms": {
+                "madhi": {
+                  "arabic": "رَضِيَ"
+                },
+                "mudhari": {
+                  "arabic": "يَرْضَى"
+                },
+                "masdar": {
+                  "arabic": "رِضًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَرْضَاةً"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "رَاضٍ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَرْضِيٌّ"
+                },
+                "amr": {
+                  "arabic": "اِرْضَ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَرْضَ"
+                },
+                "extra1": {
+                  "arabic": "مَرْضَى ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m08",
+              "title": "ناقص يائي",
+              "base": "خَشِيَ يَخْشَى",
+              "forms": {
+                "madhi": {
+                  "arabic": "خَشِيَ"
+                },
+                "mudhari": {
+                  "arabic": "يَخْشَى"
+                },
+                "masdar": {
+                  "arabic": "خَشْيَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَخَشَاةً"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "خَاشٍ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَخْشِيٌّ"
+                },
+                "amr": {
+                  "arabic": "اِخْشَ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَخْشَ"
+                },
+                "extra1": {
+                  "arabic": "مَخْشَى ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m09",
+              "title": "لفيف مفروق",
+              "base": "وَجَى يُوجَى",
+              "forms": {
+                "madhi": {
+                  "arabic": "وَجَى"
+                },
+                "mudhari": {
+                  "arabic": "يُوجَى"
+                },
+                "masdar": {
+                  "arabic": "وَجْيًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَوْجًى"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "وَاجٍ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَوْجِيٌّ"
+                },
+                "amr": {
+                  "arabic": "ايج",
+                  "uncertain": true,
+                  "reason": "Bentuk huruf amr terbaca sebagai «ايج» pada foto dan scan, tetapi harakatnya belum dapat dipastikan."
+                },
+                "nahi": {
+                  "arabic": "لَا تَوْجَ"
+                },
+                "extra1": {
+                  "arabic": "مَوْجَى ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m10",
+              "title": "لفيف مقرون",
+              "base": "قَوِيَ يَقْوَى",
+              "forms": {
+                "madhi": {
+                  "arabic": "قَوِيَ"
+                },
+                "mudhari": {
+                  "arabic": "يَقْوَى"
+                },
+                "masdar": {
+                  "arabic": "قُوَّةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَقْوًى"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "قَوِيٌّ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَقْوِيٌّ"
+                },
+                "amr": {
+                  "arabic": "اِقْوَ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَقْوَ"
+                },
+                "extra1": {
+                  "arabic": "مَقْوَى ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m11",
+              "title": "لفيف مقرون",
+              "base": "رَوِيَ يَرْوَى",
+              "forms": {
+                "madhi": {
+                  "arabic": "رَوِيَ"
+                },
+                "mudhari": {
+                  "arabic": "يَرْوَى"
+                },
+                "masdar": {
+                  "arabic": "رَيًّا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَرْوًى"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "رَيَّانٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَرْوِيٌّ"
+                },
+                "amr": {
+                  "arabic": "اِرْوَ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَرْوَ"
+                },
+                "extra1": {
+                  "arabic": "مَرْوَى ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m12",
+              "title": "مهموز فاء",
+              "base": "أَثِمَ يَأْثَمُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "أَثِمَ"
+                },
+                "mudhari": {
+                  "arabic": "يَأْثَمُ"
+                },
+                "masdar": {
+                  "arabic": "إِثْمًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَأْثَمًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "آثِمٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَأْثُومٌ"
+                },
+                "amr": {
+                  "arabic": "اِئْثَمْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَأْثَمْ"
+                },
+                "extra1": {
+                  "arabic": "مَأْثَمٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m13",
+              "title": "مهموز عين",
+              "base": "بَئِسَ يَبْأَسُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "بَئِسَ"
+                },
+                "mudhari": {
+                  "arabic": "يَبْأَسُ"
+                },
+                "masdar": {
+                  "arabic": "بُؤْسًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَبْأَسًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "بَائِسٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَبْؤُوسٌ"
+                },
+                "amr": {
+                  "arabic": "اِبْأَسْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَبْأَسْ"
+                },
+                "extra1": {
+                  "arabic": "مَبْأَسٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-4-m14",
+              "title": "مهموز لام",
+              "base": "بَرِئَ يَبْرَأُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "بَرِئَ"
+                },
+                "mudhari": {
+                  "arabic": "يَبْرَأُ"
+                },
+                "masdar": {
+                  "arabic": "بَرَاءَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَبْرَأً"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "بَرِيءٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَبْرُوءٌ"
+                },
+                "amr": {
+                  "arabic": "اِبْرَأْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَبْرَأْ"
+                },
+                "extra1": {
+                  "arabic": "مَبْرَأٌ ٢"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bab-5",
+          "number": 5,
+          "title": "Bab V",
+          "pattern": "فَعُلَ يَفْعُلُ",
+          "representative": "حَسُنَ يَحْسُنُ",
+          "source": "Foto rujukan Bab V",
+          "shighat": [
+            "madhi",
+            "mudhari",
+            "masdar",
+            "masdarMimi",
+            "dhamir",
+            "sifah",
+            "amr",
+            "nahi",
+            "extra1"
+          ],
+          "columnHeaders": [
+            {
+              "id": "madhi",
+              "name": "Fi‘il māḍī",
+              "arabic": "فَعُلَ"
+            },
+            {
+              "id": "mudhari",
+              "name": "Fi‘il muḍāri‘",
+              "arabic": "يَفْعُلُ"
+            },
+            {
+              "id": "masdar",
+              "name": "Maṣdar",
+              "arabic": "فُعْلًا"
+            },
+            {
+              "id": "masdarMimi",
+              "name": "Pola tambahan",
+              "arabic": "وَمَفْعَلًا"
+            },
+            {
+              "id": "dhamir",
+              "name": "Isim ḍamīr",
+              "arabic": "فَهُوَ"
+            },
+            {
+              "id": "sifah",
+              "name": "Ṣifah / sifat",
+              "arabic": "فَعَلٌ"
+            },
+            {
+              "id": "amr",
+              "name": "Fi‘il amr",
+              "arabic": "اُفْعُلْ"
+            },
+            {
+              "id": "nahi",
+              "name": "Fi‘il nahy",
+              "arabic": "لَا تَفْعُلْ"
+            },
+            {
+              "id": "extra1",
+              "name": "Pola tambahan",
+              "arabic": "مَفْعَلٌ ٢"
+            }
+          ],
+          "mauzuns": [
+            {
+              "id": "bab-5-m01",
+              "title": "صحيح",
+              "base": "حَسُنَ يَحْسُنُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "حَسُنَ"
+                },
+                "mudhari": {
+                  "arabic": "يَحْسُنُ"
+                },
+                "masdar": {
+                  "arabic": "حُسْنًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَحْسَنًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "حَسَنٌ"
+                },
+                "amr": {
+                  "arabic": "اُحْسُنْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَحْسُنْ"
+                },
+                "extra1": {
+                  "arabic": "مَحْسَنٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m02",
+              "title": "صحيح",
+              "base": "ضَخُمَ يَضْخُمُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "ضَخُمَ"
+                },
+                "mudhari": {
+                  "arabic": "يَضْخُمُ"
+                },
+                "masdar": {
+                  "arabic": "ضَخَامَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَضْخَمًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "ضَخْمٌ"
+                },
+                "amr": {
+                  "arabic": "اُضْخُمْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَضْخُمْ"
+                },
+                "extra1": {
+                  "arabic": "مُضَخَّمٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m03",
+              "title": "صحيح",
+              "base": "جَنُبَ يَجْنُبُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "جَنُبَ"
+                },
+                "mudhari": {
+                  "arabic": "يَجْنُبُ"
+                },
+                "masdar": {
+                  "arabic": "جَنَابَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَجْنَبًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "جُنُبٌ"
+                },
+                "amr": {
+                  "arabic": "اُجْنُبْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَجْنُبْ"
+                },
+                "extra1": {
+                  "arabic": "مَجْنَبٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m04",
+              "title": "صحيح",
+              "base": "شَجُعَ يَشْجُعُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "شَجُعَ"
+                },
+                "mudhari": {
+                  "arabic": "يَشْجُعُ"
+                },
+                "masdar": {
+                  "arabic": "شَجَاعَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَشْجَعًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "شُجَاعٌ"
+                },
+                "amr": {
+                  "arabic": "اُشْجُعْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَشْجُعْ"
+                },
+                "extra1": {
+                  "arabic": "مَشْجَعٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m05",
+              "title": "صحيح",
+              "base": "جَبُنَ يَجْبُنُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "جَبُنَ"
+                },
+                "mudhari": {
+                  "arabic": "يَجْبُنُ"
+                },
+                "masdar": {
+                  "arabic": "جَبَانَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَجْبَنًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "جَبَانٌ"
+                },
+                "amr": {
+                  "arabic": "اُجْبُنْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَجْبُنْ"
+                },
+                "extra1": {
+                  "arabic": "مَجْبَنٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m06",
+              "title": "مثال واوي",
+              "base": "وَجُهَ يَوْجُهُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "وَجُهَ"
+                },
+                "mudhari": {
+                  "arabic": "يَوْجُهُ"
+                },
+                "masdar": {
+                  "arabic": "وَجَاهَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَوْجَهًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "وَجِيهٌ"
+                },
+                "amr": {
+                  "arabic": "اُوْجُهْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَوْجُهْ"
+                },
+                "extra1": {
+                  "arabic": "مَوْجَهٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m07",
+              "title": "مثال يائي",
+              "base": "يَمُنَ يَيْمُنُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "يَمُنَ"
+                },
+                "mudhari": {
+                  "arabic": "يَيْمُنُ"
+                },
+                "masdar": {
+                  "arabic": "يَمْنًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَيْمَنًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "مَيْمُونٌ"
+                },
+                "amr": {
+                  "arabic": "اَيْمِنْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَيْمَنْ"
+                },
+                "extra1": {
+                  "arabic": "مَيْمَنٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m08",
+              "title": "أجوف واوي",
+              "base": "طَالَ يَطُولُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "طَالَ"
+                },
+                "mudhari": {
+                  "arabic": "يَطُولُ"
+                },
+                "masdar": {
+                  "arabic": "طُولًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَطَالًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "طَوِيلٌ"
+                },
+                "amr": {
+                  "arabic": "طُلْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَطُلْ"
+                },
+                "extra1": {
+                  "arabic": "مَطَالٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m09",
+              "title": "ناقص واوي",
+              "base": "سَرُوَ يَسْرُو",
+              "forms": {
+                "madhi": {
+                  "arabic": "سَرُوَ"
+                },
+                "mudhari": {
+                  "arabic": "يَسْرُو"
+                },
+                "masdar": {
+                  "arabic": "سَرْوَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَسْرًى"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "سَرِيٌّ"
+                },
+                "amr": {
+                  "arabic": "اِسْرُ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَسْرُ"
+                },
+                "extra1": {
+                  "arabic": "مَسْرًى ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m10",
+              "title": "مهموز فاء",
+              "base": "أَدُبَ يَأْدُبُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "أَدُبَ"
+                },
+                "mudhari": {
+                  "arabic": "يَأْدُبُ"
+                },
+                "masdar": {
+                  "arabic": "أَدَبًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَأْدَبًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "أَدِيبٌ"
+                },
+                "amr": {
+                  "arabic": "اُودُبْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَأْدُبْ"
+                },
+                "extra1": {
+                  "arabic": "مَأْدَبٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m11",
+              "title": "مهموز عين",
+              "base": "لَؤُمَ يَلْؤُمُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "لَؤُمَ"
+                },
+                "mudhari": {
+                  "arabic": "يَلْؤُمُ"
+                },
+                "masdar": {
+                  "arabic": "لُؤْمًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَلْؤَمًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "لَئِيمٌ"
+                },
+                "amr": {
+                  "arabic": "اُلْؤُمْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَلْؤُمْ"
+                },
+                "extra1": {
+                  "arabic": "مَلْأَمٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m12",
+              "title": "مهموز لام",
+              "base": "بَطُؤَ يَبْطُؤُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "بَطُؤَ"
+                },
+                "mudhari": {
+                  "arabic": "يَبْطُؤُ"
+                },
+                "masdar": {
+                  "arabic": "بُطْئًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَبْطَأً"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "بَطِيءٌ"
+                },
+                "amr": {
+                  "arabic": "اِبْطَؤْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَبْطَأْ"
+                },
+                "extra1": {
+                  "arabic": "مَبْطَأٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m13",
+              "title": "مثال واوي",
+              "base": "وَقُرَ يَوْقُرُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "وَقُرَ"
+                },
+                "mudhari": {
+                  "arabic": "يَوْقُرُ"
+                },
+                "masdar": {
+                  "arabic": "وَقَارًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَوْقِرًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "وَقُورٌ"
+                },
+                "amr": {
+                  "arabic": "اِوْقُرْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَوْقُرْ"
+                },
+                "extra1": {
+                  "arabic": "مَوْقِرٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-5-m14",
+              "title": "صحيح",
+              "base": "نَجُسَ يَنْجُسُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "نَجُسَ"
+                },
+                "mudhari": {
+                  "arabic": "يَنْجُسُ"
+                },
+                "masdar": {
+                  "arabic": "نَجَاسَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَنْجَسًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "sifah": {
+                  "arabic": "نَجِسٌ"
+                },
+                "amr": {
+                  "arabic": "اُنْجُسْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَنْجُسْ"
+                },
+                "extra1": {
+                  "arabic": "مَنْجَسٌ ٢"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bab-6",
+          "number": 6,
+          "title": "Bab VI",
+          "pattern": "فَعِلَ يَفْعِلُ",
+          "representative": "حَسِبَ يَحْسِبُ",
+          "source": "Foto rujukan Bab VI",
+          "shighat": [
+            "madhi",
+            "mudhari",
+            "masdar",
+            "masdarMimi",
+            "dhamir",
+            "fail",
+            "isyarah",
+            "maful",
+            "amr",
+            "nahi",
+            "extra1"
+          ],
+          "columnHeaders": [
+            {
+              "id": "madhi",
+              "name": "Fi‘il māḍī",
+              "arabic": "فَعِلَ"
+            },
+            {
+              "id": "mudhari",
+              "name": "Fi‘il muḍāri‘",
+              "arabic": "يَفْعِلُ"
+            },
+            {
+              "id": "masdar",
+              "name": "Maṣdar",
+              "arabic": "فِعْلًا"
+            },
+            {
+              "id": "masdarMimi",
+              "name": "Pola tambahan",
+              "arabic": "وَمَفْعَلًا"
+            },
+            {
+              "id": "dhamir",
+              "name": "Isim ḍamīr",
+              "arabic": "فَهُوَ"
+            },
+            {
+              "id": "fail",
+              "name": "Isim fā‘il",
+              "arabic": "فَاعِلٌ"
+            },
+            {
+              "id": "isyarah",
+              "name": "Isim isyārah",
+              "arabic": "وَذَاكَ"
+            },
+            {
+              "id": "maful",
+              "name": "Isim maf‘ūl",
+              "arabic": "مَفْعُولٌ"
+            },
+            {
+              "id": "amr",
+              "name": "Fi‘il amr",
+              "arabic": "اِفْعِلْ"
+            },
+            {
+              "id": "nahi",
+              "name": "Fi‘il nahy",
+              "arabic": "لَا تَفْعِلْ"
+            },
+            {
+              "id": "extra1",
+              "name": "Pola tambahan",
+              "arabic": "مَفْعِلٌ ٢"
+            }
+          ],
+          "mauzuns": [
+            {
+              "id": "bab-6-m01",
+              "title": "صحيح",
+              "base": "حَسِبَ يَحْسِبُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "حَسِبَ"
+                },
+                "mudhari": {
+                  "arabic": "يَحْسِبُ"
+                },
+                "masdar": {
+                  "arabic": "حِسْبَانًا"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَحْسَبًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "حَاسِبٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَحْسُوبٌ"
+                },
+                "amr": {
+                  "arabic": "اِحْسِبْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَحْسِبْ"
+                },
+                "extra1": {
+                  "arabic": "مَحْسِبٌ ٢"
+                }
+              }
+            },
+            {
+              "id": "bab-6-m02",
+              "title": "مثال واوي",
+              "base": "وَمِقَ يَمِقُ",
+              "forms": {
+                "madhi": {
+                  "arabic": "وَمِقَ"
+                },
+                "mudhari": {
+                  "arabic": "يَمِقُ"
+                },
+                "masdar": {
+                  "arabic": "مِقَةً"
+                },
+                "masdarMimi": {
+                  "arabic": "وَمَوْقًا"
+                },
+                "dhamir": {
+                  "arabic": "فَهُوَ"
+                },
+                "fail": {
+                  "arabic": "وَامِقٌ"
+                },
+                "isyarah": {
+                  "arabic": "وَذَاكَ"
+                },
+                "maful": {
+                  "arabic": "مَوْمُوقٌ"
+                },
+                "amr": {
+                  "arabic": "مِقْ"
+                },
+                "nahi": {
+                  "arabic": "لَا تَمِقْ"
+                },
+                "extra1": {
+                  "arabic": "مَوْمِقٌ ٢"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ilal": {
+      "title": "Qawaidul I‘lal",
+      "draftStatus": "Materi diturunkan dari draf pengguna; belum merupakan naskah final.",
+      "groups": [
+        {
+          "id": "huruf-illat",
+          "title": "Huruf ‘illat & harakat",
+          "range": "Kaidah 01–09",
+          "description": "Perubahan karena harakat, posisi, dan kemudahan pengucapan."
+        },
+        {
+          "id": "hamzah-hadhf",
+          "title": "Hamzah & pembuangan",
+          "range": "Kaidah 10–11",
+          "description": "Perubahan hamzah dan penghilangan salah satu huruf ‘illat."
+        },
+        {
+          "id": "idgham-ifti-al",
+          "title": "Idgham & pola ifti‘āl",
+          "range": "Kaidah 12–14",
+          "description": "Huruf sejenis dan perubahan pada pola ifti‘āl."
+        },
+        {
+          "id": "akhir-kata",
+          "title": "Huruf akhir isim/sifat",
+          "range": "Kaidah 15–16",
+          "description": "Perubahan huruf akhir pada pola isim dan sifat."
+        }
+      ],
+      "rules": [
+        {
+          "id": 1,
+          "group": "huruf-illat",
+          "title": "Wāw/yā’ menjadi alif",
+          "summary": "Wāw atau yā’ berharakat, yang didahului huruf berharakat fatḥah, berubah menjadi alif.",
+          "condition": "Wāw atau yā’ berharakat, dan huruf sebelumnya berharakat fatḥah.",
+          "change": "Wāw/yā’ diganti dengan alif.",
+          "outcome": "Huruf ‘illat pada posisi itu menjadi alif.",
+          "process": [
+            "qalb"
+          ],
+          "diagram": {
+            "from": "و / ي",
+            "fromLabel": "wāw atau yā’",
+            "to": "ا",
+            "toLabel": "alif"
+          },
+          "notes": [
+            "Sebagian harakat kecil pada contoh halaman 115 perlu verifikasi; bentuk yang belum pasti tidak diberi harakat dalam simulasi."
+          ],
+          "sourcePages": [
+            115
+          ],
+          "simulation": {
+            "arabic": "قُلِبَتِ الْوَاوُ أَوِ الْيَاءُ أَلِفًا لِتَحَرُّكِهَا وَانْفِتَاحِ مَا قَبْلَهَا",
+            "indonesian": "Wāw atau yā’ pada contoh diganti alif karena berharakat dan didahului huruf berfatḥah.",
+            "examples": [
+              {
+                "label": "سَيَرَ → سَارَ",
+                "page": 115,
+                "kind": "steps",
+                "text": "سَارَ أَصْلُهُ سَيَرَ",
+                "steps": [
+                  {
+                    "before": "سَيَرَ",
+                    "after": "سَارَ",
+                    "arabic": "قُلِبَتِ الْيَاءُ أَلِفًا لِتَحَرُّكِهَا وَانْفِتَاحِ مَا قَبْلَهَا",
+                    "indonesian": "Yā’ diganti alif karena berharakat dan huruf sebelumnya berfatḥah."
+                  }
+                ],
+                "note": "Bentuk berharakat disalin dari foto halaman 115."
+              },
+              {
+                "label": "صَوَنَ → صَانَ",
+                "page": 115,
+                "kind": "steps",
+                "text": "صَانَ أَصْلُهُ صَوَنَ",
+                "steps": [
+                  {
+                    "before": "صَوَنَ",
+                    "after": "صَانَ",
+                    "arabic": "قُلِبَتِ الْوَاوُ أَلِفًا لِتَحَرُّكِهَا وَانْفِتَاحِ مَا قَبْلَهَا",
+                    "indonesian": "Wāw diganti alif karena berharakat dan huruf sebelumnya berfatḥah."
+                  }
+                ],
+                "note": "Bentuk berharakat disalin dari foto halaman 115."
+              }
+            ]
+          }
+        },
+        {
+          "id": 2,
+          "group": "huruf-illat",
+          "title": "Pemindahan harakat (naql)",
+          "summary": "Wāw atau yā’ berharakat yang didahului huruf ṣaḥīḥ bersukun: harakatnya dipindahkan ke huruf ṣaḥīḥ sebelumnya.",
+          "condition": "Wāw/yā’ berharakat dan sebelumnya ada huruf ṣaḥīḥ yang bersukun.",
+          "change": "Harakat pada wāw/yā’ dipindahkan ke huruf ṣaḥīḥ sebelumnya.",
+          "outcome": "Harakat kini berada pada huruf ṣaḥīḥ sebelumnya.",
+          "process": [
+            "naql"
+          ],
+          "diagram": {
+            "from": "و / ي",
+            "fromLabel": "harakat pada wāw/yā’",
+            "to": "huruf ṣaḥīḥ",
+            "toLabel": "harakat dipindahkan ke huruf sebelumnya"
+          },
+          "notes": [],
+          "sourcePages": [
+            116
+          ],
+          "simulation": {
+            "arabic": "نُقِلَتْ حَرَكَةُ الْوَاوِ أَوِ الْيَاءِ إِلَى مَا قَبْلَهَا",
+            "indonesian": "Harakat wāw/yā’ dipindahkan ke huruf ṣaḥīḥ yang berada sebelumnya.",
+            "examples": [
+              {
+                "label": "يَصُونُ — contoh naql wāw",
+                "page": 116,
+                "kind": "steps",
+                "text": "يَصُونُ، أَصْلُهُ يَصْوُنُ",
+                "steps": [
+                  {
+                    "before": "يَصْوُنُ",
+                    "after": "يَصُونُ",
+                    "arabic": "نُقِلَتْ حَرَكَةُ الْوَاوِ إِلَى مَا قَبْلَهَا",
+                    "indonesian": "Harakat wāw dipindahkan ke huruf ṣaḥīḥ yang sebelumnya."
+                  }
+                ],
+                "note": "Bentuk asal dan hasil tahap disalin dari foto halaman 116."
+              },
+              {
+                "label": "يَسِيرُ — contoh naql yā’",
+                "page": 116,
+                "kind": "steps",
+                "text": "يَسِيرُ، أَصْلُهُ يَسْيِرُ",
+                "steps": [
+                  {
+                    "before": "يَسْيِرُ",
+                    "after": "يَسِيرُ",
+                    "arabic": "نُقِلَتْ حَرَكَةُ الْيَاءِ إِلَى مَا قَبْلَهَا",
+                    "indonesian": "Harakat yā’ dipindahkan ke huruf ṣaḥīḥ yang sebelumnya."
+                  }
+                ],
+                "note": "Bentuk asal dan hasil tahap disalin dari foto halaman 116."
+              }
+            ]
+          }
+        },
+        {
+          "id": 3,
+          "group": "huruf-illat",
+          "title": "Wāw/yā’ menjadi hamzah",
+          "summary": "Wāw/yā’ setelah alif tambahan dalam isim fā‘il berubah menjadi hamzah apabila huruf ‘illat itu mengalami i‘lāl pada fi‘il asalnya.",
+          "condition": "Wāw/yā’ berada setelah alif zā’idah pada isim fā‘il dan huruf ‘illat mengalami i‘lāl pada fi‘il asal.",
+          "change": "Wāw/yā’ diganti dengan hamzah.",
+          "outcome": "Pada bentuk yang memenuhi syarat, huruf itu menjadi hamzah.",
+          "process": [
+            "qalb"
+          ],
+          "diagram": {
+            "from": "و / ي",
+            "fromLabel": "setelah alif zā’idah pada isim fā‘il",
+            "to": "ء",
+            "toLabel": "hamzah"
+          },
+          "notes": [
+            "Pengecualian pada sumber: bila huruf ‘illat pada fi‘il asal tidak mengalami i‘lāl, penggantian menjadi hamzah tidak dilakukan."
+          ],
+          "sourcePages": [
+            117
+          ],
+          "simulation": {
+            "arabic": "قُلِبَتِ الْوَاوُ هَمْزَةً لِوُقُوعِهَا بَعْدَ أَلِفٍ زَائِدَةٍ فِي اسْمِ الْفَاعِلِ",
+            "indonesian": "Wāw/yā’ pada contoh isim fā‘il diganti hamzah karena berada setelah alif tambahan.",
+            "examples": [
+              {
+                "label": "صَاوِنٌ → صَائِنٌ",
+                "page": 117,
+                "kind": "steps",
+                "text": "صَائِنٌ أَصْلُهُ صَاوِنٌ",
+                "steps": [
+                  {
+                    "before": "صَاوِنٌ",
+                    "after": "صَائِنٌ",
+                    "arabic": "قُلِبَتِ الْوَاوُ هَمْزَةً لِوُقُوعِهَا بَعْدَ أَلِفٍ زَائِدَةٍ فِي اسْمِ الْفَاعِلِ",
+                    "indonesian": "Wāw diganti hamzah karena berada setelah alif tambahan pada isim fā‘il."
+                  }
+                ],
+                "note": "Bentuk dan harakat contoh disalin dari foto halaman 117."
+              },
+              {
+                "label": "سَايِرٌ → سَائِرٌ",
+                "page": 117,
+                "kind": "steps",
+                "text": "سَائِرٌ أَصْلُهُ سَايِرٌ",
+                "steps": [
+                  {
+                    "before": "سَايِرٌ",
+                    "after": "سَائِرٌ",
+                    "arabic": "قُلِبَتِ الْيَاءُ هَمْزَةً لِوُقُوعِهَا بَعْدَ أَلِفٍ زَائِدَةٍ فِي اسْمِ الْفَاعِلِ",
+                    "indonesian": "Yā’ diganti hamzah karena berada setelah alif tambahan pada isim fā‘il."
+                  }
+                ],
+                "note": "Bentuk dan harakat contoh disalin dari foto halaman 117."
+              }
+            ]
+          }
+        },
+        {
+          "id": 4,
+          "group": "huruf-illat",
+          "title": "Wāw/yā’ akhir disukunkan",
+          "summary": "Wāw/yā’ berharakat ḍammah atau kasrah di akhir kata dapat disukunkan bila huruf sebelumnya bukan berharakat fatḥah; sumber menyebutnya untuk memudahkan pengucapan.",
+          "condition": "Wāw/yā’ berharakat ḍammah atau kasrah di akhir kata; huruf sebelumnya tidak berharakat fatḥah.",
+          "change": "Wāw/yā’ tersebut disukunkan.",
+          "outcome": "Huruf akhir menjadi sukun; alasan yang tertulis ialah kemudahan pengucapan.",
+          "process": [
+            "taskin"
+          ],
+          "diagram": {
+            "from": "و / ي",
+            "fromLabel": "berharakat ḍammah/kasrah di akhir",
+            "to": "SUKUN",
+            "toLabel": "disukunkan"
+          },
+          "notes": [],
+          "sourcePages": [
+            118
+          ],
+          "simulation": {
+            "arabic": "أُسْكِنَتِ الْوَاوُ لِاسْتِثْقَالِ الضَّمَّةِ عَلَيْهَا، وَأُسْكِنَتِ الْيَاءُ لِاسْتِثْقَالِ الضَّمَّةِ أَوِ الْكَسْرَةِ عَلَيْهَا",
+            "indonesian": "Pada contoh yang disebut, wāw/yā’ disukunkan karena ḍammah atau kasrah di atasnya terasa berat; rincian tiap lafaz ada pada tahapnya.",
+            "examples": [
+              {
+                "label": "يَغْزُو، يَرْمِي، الْقَاضِي",
+                "page": 118,
+                "kind": "steps",
+                "text": "يَغْزُو، يَرْمِي، الْقَاضِي",
+                "steps": [
+                  {
+                    "before": "يَغْزُو",
+                    "after": "يَغْزُو",
+                    "arabic": "أُسْكِنَتِ الْوَاوُ لِاسْتِثْقَالِ الضَّمَّةِ عَلَيْهَا",
+                    "indonesian": "Wāw disukunkan karena ḍammah di atasnya terasa berat."
+                  },
+                  {
+                    "before": "يَرْمِي",
+                    "after": "يَرْمِي",
+                    "arabic": "أُسْكِنَتِ الْيَاءُ لِاسْتِثْقَالِ الضَّمَّةِ عَلَيْهَا",
+                    "indonesian": "Pada contoh yang disebut sumber, yā’ disukunkan karena beratnya ḍammah."
+                  },
+                  {
+                    "before": "الْقَاضِي",
+                    "after": "الْقَاضِي",
+                    "arabic": "أُسْكِنَتِ الْيَاءِ لِاسْتِثْقَالِ الْكَسْرَةِ عَلَيْهَا",
+                    "indonesian": "Yā’ disukunkan karena kasrah di atasnya terasa berat."
+                  }
+                ],
+                "note": "Sumber menuliskan bentuk sebelum dan sesudah dengan ejaan yang sama; perubahan harakat tahap tidak dibedakan secara grafis."
+              }
+            ]
+          }
+        },
+        {
+          "id": 5,
+          "group": "huruf-illat",
+          "title": "Wāw akhir menjadi yā’",
+          "summary": "Wāw yang berada pada urutan keempat atau sesudahnya di akhir kata, dan huruf sebelumnya tidak berharakat ḍammah, diganti menjadi yā’.",
+          "condition": "Wāw berada pada urutan keempat atau sesudahnya di akhir kata; huruf sebelumnya tidak berharakat ḍammah.",
+          "change": "Wāw diganti dengan yā’.",
+          "outcome": "Huruf akhir pada kondisi tersebut menjadi yā’. ",
+          "process": [
+            "qalb"
+          ],
+          "diagram": {
+            "from": "و",
+            "fromLabel": "wāw di akhir kata",
+            "to": "ي",
+            "toLabel": "yā’"
+          },
+          "notes": [],
+          "sourcePages": [
+            119
+          ],
+          "simulation": {
+            "arabic": "قُلِبَتِ الْوَاوُ يَاءً لِوُقُوعِهَا رَابِعَةً فِي الطَّرَفِ",
+            "indonesian": "Wāw diganti yā’ karena berada di posisi keempat di akhir kata; tahap berikutnya pada contoh mengubah yā’ menjadi alif.",
+            "examples": [
+              {
+                "label": "يَرْضَوُ → يَرْضِي → يَرْضَى",
+                "page": 119,
+                "kind": "steps",
+                "text": "يَرْضَى أَصْلُهُ يَرْضَوُ",
+                "steps": [
+                  {
+                    "before": "يَرْضَوُ",
+                    "after": "يَرْضِي",
+                    "arabic": "قُلِبَتِ الْوَاوُ يَاءً لِوُقُوعِهَا رَابِعَةً فِي الطَّرَفِ وَلَمْ يَكُنْ مَا قَبْلَهَا مَضْمُومًا",
+                    "indonesian": "Wāw diganti yā’ karena berada pada urutan keempat di akhir kata, sementara huruf sebelumnya bukan ber-ḍammah."
+                  },
+                  {
+                    "before": "يَرْضِي",
+                    "after": "يَرْضَى",
+                    "arabic": "قُلِبَتِ الْيَاءُ أَلِفًا لِتَحَرُّكِهَا وَانْفِتَاحِ مَا قَبْلَهَا",
+                    "indonesian": "Yā’ pada tahap berikutnya diganti alif karena berharakat dan didahului fatḥah."
+                  }
+                ],
+                "note": "Bentuk dan urutan proses disalin dari foto halaman 119."
+              }
+            ]
+          }
+        },
+        {
+          "id": 6,
+          "group": "huruf-illat",
+          "title": "Wāw dibuang pada posisi tertentu",
+          "summary": "Wāw berada di antara fatḥah dan kasrah, serta huruf sebelumnya merupakan huruf mudāra‘ah: wāw dibuang. Catatan juga menyebut maṣdar tertentu dan beberapa bentuk syādh pada halaman berikutnya.",
+          "condition": "Wāw berada di antara fatḥah dan kasrah; huruf sebelumnya merupakan huruf mudāra‘ah.",
+          "change": "Wāw dibuang.",
+          "outcome": "Wāw tidak muncul pada bentuk hasil dalam kondisi yang disebutkan.",
+          "process": [
+            "hadhf"
+          ],
+          "diagram": {
+            "from": "و",
+            "fromLabel": "wāw pada posisi yang memenuhi syarat",
+            "to": "∅",
+            "toLabel": "wāw dibuang"
+          },
+          "notes": [
+            "Sumber menyatakan pola pembuangan ini juga berlaku pada maṣdar tertentu; halaman 121 menyebut beberapa bentuk yang dinilai syādh/keluar dari kaidah umum."
+          ],
+          "sourcePages": [
+            120,
+            121
+          ],
+          "simulation": {
+            "arabic": "حُذِفَتِ الْوَاوُ لِوُقُوعِهَا بَيْنَ الْفَتْحَةِ وَالْكَسْرَةِ وَمَا قَبْلَهَا حَرْفُ الْمُضَارَعَةِ",
+            "indonesian": "Wāw dibuang karena berada di antara fatḥah dan kasrah, dan huruf sebelumnya adalah huruf mudāra‘ah.",
+            "examples": [
+              {
+                "label": "يَوْعِدُ → يَعِدُ",
+                "page": 120,
+                "kind": "steps",
+                "text": "يَعِدُ أَصْلُهُ يَوْعِدُ",
+                "steps": [
+                  {
+                    "before": "يَوْعِدُ",
+                    "after": "يَعِدُ",
+                    "arabic": "حُذِفَتِ الْوَاوُ لِوُقُوعِهَا بَيْنَ الْفَتْحَةِ وَالْكَسْرَةِ وَمَا قَبْلَهَا حَرْفُ الْمُضَارَعَةِ",
+                    "indonesian": "Wāw dihapus karena berada di antara fatḥah dan kasrah, didahului huruf mudāra‘ah."
+                  }
+                ],
+                "note": "Bentuk berharakat disalin dari foto halaman 120."
+              }
+            ]
+          }
+        },
+        {
+          "id": 7,
+          "group": "huruf-illat",
+          "title": "Wāw akhir menjadi yā’ setelah kasrah",
+          "summary": "Wāw di akhir isim atau fi‘il yang didahului huruf berharakat kasrah diganti menjadi yā’. Halaman berikutnya memberi ketentuan tambahan untuk wāw pada pola maṣdar tertentu.",
+          "condition": "Wāw berada di akhir isim/fi‘il dan huruf sebelumnya berharakat kasrah.",
+          "change": "Wāw diganti dengan yā’. ",
+          "outcome": "Huruf akhir menjadi yā’ dalam kondisi yang diterangkan.",
+          "process": [
+            "qalb"
+          ],
+          "diagram": {
+            "from": "و",
+            "fromLabel": "wāw di akhir kata setelah kasrah",
+            "to": "ي",
+            "toLabel": "yā’"
+          },
+          "notes": [
+            "Ada ketentuan tambahan pada halaman 123 untuk wāw pada pola maṣdar tertentu."
+          ],
+          "sourcePages": [
+            122,
+            123
+          ],
+          "simulation": {
+            "arabic": "قُلِبَتِ الْوَاوُ يَاءً لِوُقُوعِهَا لَامَ الْفِعْلِ بَعْدَ كَسْرَةٍ، أَوْ رَابِعَةً فِي الطَّرَفِ بَعْدَ كَسْرَةٍ، أَوْ بَيْنَ الْكَسْرَةِ وَالْأَلِفِ فِي الْمَصْدَرِ",
+            "indonesian": "Contoh halaman 122–123 menunjukkan beberapa lingkungan perubahan wāw menjadi yā’: setelah kasrah, pada posisi keempat di akhir, dan di antara kasrah serta alif pada maṣdar.",
+            "examples": [
+              {
+                "label": "رَضِوَ → رَضِيَ",
+                "page": 122,
+                "kind": "steps",
+                "text": "رَضِيَ أَصْلُهُ رَضِوَ",
+                "steps": [
+                  {
+                    "before": "رَضِوَ",
+                    "after": "رَضِيَ",
+                    "arabic": "قُلِبَتِ الْوَاوُ يَاءً لِوُقُوعِهَا لَامَ الْفِعْلِ بَعْدَ كَسْرَةٍ",
+                    "indonesian": "Wāw diganti yā’ karena menjadi lām fi‘il setelah kasrah."
+                  }
+                ],
+                "note": "Bentuk dan harakat contoh disalin dari foto halaman 122–123."
+              },
+              {
+                "label": "الْغَازِوُ → الْغَازِي → غَازٍ",
+                "page": "122–123",
+                "kind": "steps",
+                "text": "الْغَازِي أَصْلُهُ الْغَازِوُ؛ فَصَارَ غَازٍ",
+                "steps": [
+                  {
+                    "before": "الْغَازِوُ",
+                    "after": "الْغَازِي",
+                    "arabic": "قُلِبَتِ الْوَاوُ يَاءً لِوُقُوعِهَا رَابِعَةً فِي الطَّرَفِ بَعْدَ كَسْرَةٍ",
+                    "indonesian": "Wāw diganti yā’ karena berada pada posisi keempat di akhir kata setelah kasrah."
+                  },
+                  {
+                    "before": "الْغَازِي",
+                    "after": "الْغَازِي",
+                    "arabic": "أُسْكِنَتِ الْيَاءُ لِاسْتِثْقَالِ الضَّمَّةِ عَلَيْهَا",
+                    "indonesian": "Yā’ disukunkan karena ḍammah di atasnya terasa berat; bentuk harakat pada tahap ini tidak ditampilkan."
+                  },
+                  {
+                    "before": "الْغَازِي",
+                    "after": "غَازٍ",
+                    "arabic": "حُذِفَتِ الْيَاءُ",
+                    "indonesian": "Yā’ kemudian dihapus; hasil akhir غازٍ terbaca pada sumber."
+                  }
+                ],
+                "note": "Sumber menuliskan ejaan yang sama untuk bentuk sebelum dan sesudah taskīn; hasil غَازٍ disalin dari halaman 123."
+              },
+              {
+                "label": "صِوَامٌ → صِيَامٌ",
+                "page": 123,
+                "kind": "steps",
+                "text": "صِيَامٌ أَصْلُهُ صِوَامٌ",
+                "steps": [
+                  {
+                    "before": "صِوَامٌ",
+                    "after": "صِيَامٌ",
+                    "arabic": "قُلِبَتِ الْوَاوُ يَاءً لِوُقُوعِهَا بَيْنَ الْكَسْرَةِ وَالْأَلِفِ فِي الْمَصْدَرِ",
+                    "indonesian": "Wāw diganti yā’ karena berada di antara kasrah dan alif pada maṣdar."
+                  }
+                ],
+                "note": "Bentuk berharakat disalin dari foto halaman 123."
+              }
+            ]
+          }
+        },
+        {
+          "id": 8,
+          "group": "huruf-illat",
+          "title": "Membuang huruf ‘illat untuk menghindari dua sukun",
+          "summary": "Wāw/yā’ bersukun bertemu huruf bersukun; huruf ‘illat dibuang untuk menghindari pertemuan dua sukun.",
+          "condition": "Wāw/yā’ bersukun bertemu dengan huruf bersukun.",
+          "change": "Huruf ‘illat dibuang.",
+          "outcome": "Pembuangan menghindari pertemuan dua sukun.",
+          "process": [
+            "hadhf"
+          ],
+          "diagram": {
+            "from": "و / ي",
+            "fromLabel": "huruf ‘illat bersukun",
+            "to": "∅",
+            "toLabel": "dibuang saat bertemu huruf bersukun"
+          },
+          "notes": [],
+          "sourcePages": [
+            124
+          ],
+          "simulation": {
+            "arabic": "نُقِلَتْ حَرَكَةُ الْوَاوِ أَوِ الْيَاءِ إِلَى مَا قَبْلَهَا، وَحُذِفَتِ الْوَاوُ دَفْعًا لِلْتِقَاءِ السَّاكِنَيْنِ، ثُمَّ حُذِفَتْ هَمْزَةُ الْوَصْلِ لِعَدَمِ الِاحْتِيَاجِ إِلَيْهَا",
+            "indonesian": "Harakat wāw dipindahkan ke huruf sebelumnya, wāw dihapus untuk menghindari dua sukun, lalu hamzat al-waṣl dibuang karena tidak diperlukan.",
+            "examples": [
+              {
+                "label": "صُنْ — contoh penghapusan wāw",
+                "page": 124,
+                "kind": "steps",
+                "text": "صُنْ، أَصْلُهُ أَصْوُنَ",
+                "steps": [
+                  {
+                    "before": "أَصْوُنَ",
+                    "after": "أَصُوْنَ",
+                    "arabic": "نُقِلَتْ حَرَكَةُ الْوَاوِ إِلَى مَا قَبْلَهَا",
+                    "indonesian": "Harakat wāw dipindahkan ke huruf sebelumnya."
+                  },
+                  {
+                    "before": "أَصُوْنَ",
+                    "after": "أَصُنْ",
+                    "arabic": "حُذِفَتِ الْوَاوُ دَفْعًا لِلْتِقَاءِ السَّاكِنَيْنِ",
+                    "indonesian": "Wāw dihapus untuk mencegah pertemuan dua sukun."
+                  },
+                  {
+                    "before": "أَصُنْ",
+                    "after": "صُنْ",
+                    "arabic": "حُذِفَتْ هَمْزَةُ الْوَصْلِ لِعَدَمِ الِاحْتِيَاجِ إِلَيْهَا",
+                    "indonesian": "Hamzat al-waṣl dihapus karena sudah tidak diperlukan."
+                  }
+                ],
+                "note": "Harakat bentuk asal dan tahap pada foto halaman 124 kecil; bagian yang belum pasti tetap perlu verifikasi."
+              },
+              {
+                "label": "بِعْ — contoh penghapusan yā’",
+                "page": 124,
+                "kind": "steps",
+                "text": "بِعْ، أَصْلُهُ اِبْيِعْ",
+                "steps": [
+                  {
+                    "before": "اِبْيِعْ",
+                    "after": "اِبِيْعْ",
+                    "arabic": "نُقِلَتْ حَرَكَةُ الْيَاءِ إِلَى مَا قَبْلَهَا",
+                    "indonesian": "Harakat yā’ dipindahkan ke huruf sebelumnya."
+                  },
+                  {
+                    "before": "اِبِيْعْ",
+                    "after": "اِبِعْ",
+                    "arabic": "حُذِفَتِ الْيَاءُ دَفْعًا لِلْتِقَاءِ السَّاكِنَيْنِ",
+                    "indonesian": "Yā’ dihapus untuk mencegah pertemuan dua sukun."
+                  },
+                  {
+                    "before": "اِبِعْ",
+                    "after": "بِعْ",
+                    "arabic": "حُذِفَتْ هَمْزَةُ الْوَصْلِ لِعَدَمِ الِاحْتِيَاجِ إِلَيْهَا",
+                    "indonesian": "Hamzat al-waṣl dihapus karena sudah tidak diperlukan."
+                  }
+                ],
+                "note": "Harakat bentuk asal dan tahap pada foto halaman 124 kecil; bagian yang belum pasti tetap perlu verifikasi."
+              }
+            ]
+          }
+        },
+        {
+          "id": 9,
+          "group": "huruf-illat",
+          "title": "Huruf ‘illat menjadi alif setelah naql",
+          "summary": "Wāw/yā’ yang menjadi sukun baru setelah pemindahan harakat, sementara huruf sebelumnya menjadi berharakat fatḥah, diganti menjadi alif.",
+          "condition": "Setelah pemindahan harakat, wāw/yā’ menjadi sukun baru dan huruf sebelumnya berharakat fatḥah.",
+          "change": "Wāw/yā’ diganti dengan alif.",
+          "outcome": "Bentuk ini memuat pemindahan harakat lalu penggantian huruf menjadi alif.",
+          "process": [
+            "naql",
+            "qalb"
+          ],
+          "diagram": {
+            "from": "و / ي",
+            "fromLabel": "sukun baru setelah naql",
+            "to": "ا",
+            "toLabel": "alif"
+          },
+          "notes": [],
+          "sourcePages": [
+            126
+          ],
+          "simulation": {
+            "arabic": "نُقِلَتْ حَرَكَةُ الْوَاوِ أَوِ الْيَاءِ إِلَى مَا قَبْلَهَا، ثُمَّ قُلِبَتْ أَلِفًا لِتَحَرُّكِهَا فِي الْأَصْلِ وَانْفِتَاحِ مَا قَبْلَهَا الْآنَ",
+            "indonesian": "Harakat dipindahkan lebih dahulu; kemudian wāw/yā’ diganti alif sesuai keadaan yang dijelaskan sumber.",
+            "examples": [
+              {
+                "label": "أَجْوَبَ → أَجُوْبَ → أَجَابَ",
+                "page": 126,
+                "kind": "steps",
+                "text": "أَجَابَ أَصْلُهُ أَجْوَبَ",
+                "steps": [
+                  {
+                    "before": "أَجْوَبَ",
+                    "after": "أَجُوْبَ",
+                    "arabic": "نُقِلَتْ حَرَكَةُ الْوَاوِ إِلَى مَا قَبْلَهَا",
+                    "indonesian": "Harakat wāw dipindahkan ke huruf sebelumnya; bentuk berharakat setelah tahap ini perlu verifikasi."
+                  },
+                  {
+                    "before": "أَجُوْبَ",
+                    "after": "أَجَابَ",
+                    "arabic": "قُلِبَتِ الْوَاوُ أَلِفًا لِتَحَرُّكِهَا فِي الْأَصْلِ وَانْفِتَاحِ مَا قَبْلَهَا الْآنَ",
+                    "indonesian": "Wāw diganti alif karena pada asalnya berharakat dan kini didahului fatḥah."
+                  }
+                ],
+                "note": "Bentuk antara contoh أبان tidak ditambahkan karena harakatnya kurang terbaca; sumber juga menulis الواو meski bentuk asalnya memakai ياء."
+              },
+              {
+                "label": "أَبْيَنَ → tahap antara perlu verifikasi → أَبَانَ",
+                "page": 126,
+                "kind": "steps",
+                "text": "أَبَانَ أَصْلُهُ أَبْيَنَ",
+                "steps": [
+                  {
+                    "before": "أَبْيَنَ",
+                    "after": null,
+                    "arabic": "نُقِلَتْ حَرَكَةُ الْيَاءِ إِلَى مَا قَبْلَهَا",
+                    "indonesian": "Harakat yā’ dipindahkan ke huruf sebelumnya; bentuk berharakat setelah tahap ini perlu verifikasi."
+                  },
+                  {
+                    "before": null,
+                    "after": "أَبَانَ",
+                    "arabic": "قُلِبَتِ الْوَاوُ أَلِفًا لِتَحَرُّكِهَا فِي الْأَصْلِ وَانْفِتَاحِ مَا قَبْلَهَا الْآنَ",
+                    "indonesian": "Teks cetak menyebut wāw diganti alif; ini dipertahankan apa adanya meski lafaz asal tercetak أبين."
+                  }
+                ],
+                "note": "Bentuk antara tidak ditampilkan karena harakatnya perlu verifikasi. Foto mencetak الواو pada uraian contoh أبين; kemungkinan salah cetak sumber belum dikoreksi."
+              }
+            ]
+          }
+        },
+        {
+          "id": 10,
+          "group": "hamzah-hadhf",
+          "title": "Hamzah kedua menjadi huruf mad",
+          "summary": "Dua hamzah berkumpul dalam satu kata; hamzah pertama berharakat dan hamzah kedua sukun. Hamzah kedua diganti huruf mad yang sesuai dengan harakat hamzah pertama.",
+          "condition": "Dalam satu kata terdapat dua hamzah: yang pertama berharakat, yang kedua sukun.",
+          "change": "Hamzah kedua diganti dengan huruf mad yang sesuai dengan harakat hamzah pertama.",
+          "outcome": "Jenis huruf mad mengikuti harakat hamzah pertama, sesuai kaidah sumber.",
+          "process": [
+            "qalb"
+          ],
+          "diagram": {
+            "from": "hamzah ke-2",
+            "fromLabel": "sukun",
+            "to": "huruf mad",
+            "toLabel": "sesuai harakat hamzah pertama"
+          },
+          "notes": [
+            "Catatan tulisan tangan di pinggir halaman 128 pada draf belum terbaca pasti dan tidak dimasukkan sebagai materi."
+          ],
+          "sourcePages": [
+            128
+          ],
+          "simulation": {
+            "arabic": "قُلِبَتِ الْهَمْزَةُ الثَّانِيَةُ أَلِفًا أَوْ وَاوًا أَوْ يَاءً",
+            "indonesian": "Hamzah kedua diganti huruf mad yang sesuai karena dua hamzah berkumpul dalam satu kata dan hamzah kedua sukun.",
+            "examples": [
+              {
+                "label": "أَأْمَنَ → آمَنَ",
+                "page": 128,
+                "kind": "steps",
+                "text": "آمَنَ أَصْلُهُ أَأْمَنَ",
+                "steps": [
+                  {
+                    "before": "أَأْمَنَ",
+                    "after": "آمَنَ",
+                    "arabic": "قُلِبَتِ الْهَمْزَةُ الثَّانِيَةُ أَلِفًا",
+                    "indonesian": "Hamzah kedua diganti alif pada contoh ini."
+                  }
+                ],
+                "note": "Bentuk dan harakat contoh disalin dari foto halaman 128."
+              },
+              {
+                "label": "أُؤْمِنُ → أُومِنُ",
+                "page": 128,
+                "kind": "steps",
+                "text": "أُومِنُ أَصْلُهُ أُؤْمِنُ",
+                "steps": [
+                  {
+                    "before": "أُؤْمِنُ",
+                    "after": "أُومِنُ",
+                    "arabic": "قُلِبَتِ الْهَمْزَةُ الثَّانِيَةُ وَاوًا",
+                    "indonesian": "Hamzah kedua diganti wāw pada contoh ini."
+                  }
+                ],
+                "note": "Bentuk mengikuti ejaan hamzah pada wāw yang tercetak di sumber; harakat tidak ditampilkan."
+              },
+              {
+                "label": "إِئْمَانًا → إِيمَانًا",
+                "page": 128,
+                "kind": "steps",
+                "text": "إِيمَانًا أَصْلُهُ إِئْمَانًا",
+                "steps": [
+                  {
+                    "before": "إِئْمَانًا",
+                    "after": "إِيمَانًا",
+                    "arabic": "قُلِبَتِ الْهَمْزَةُ الثَّانِيَةُ يَاءً",
+                    "indonesian": "Hamzah kedua diganti yā’ pada contoh ini."
+                  }
+                ],
+                "note": "Bentuk dan harakat contoh disalin dari foto halaman 128."
+              }
+            ]
+          }
+        },
+        {
+          "id": 11,
+          "group": "hamzah-hadhf",
+          "title": "Satu dari dua huruf ‘illat dibuang",
+          "summary": "Pada isim maf‘ūl dari bina’ ajwaf terdapat dua huruf ‘illat bersukun; salah satunya dibuang.",
+          "condition": "Isim maf‘ūl dari bina’ ajwaf memiliki dua huruf ‘illat bersukun.",
+          "change": "Salah satu huruf ‘illat dibuang.",
+          "outcome": "Sumber mencatat dua pendapat berbeda tentang huruf mana yang dibuang.",
+          "process": [
+            "hadhf"
+          ],
+          "diagram": {
+            "from": "‘illat 1 + ‘illat 2",
+            "fromLabel": "keduanya bersukun",
+            "to": "salah satu dibuang",
+            "toLabel": "pilihan berbeda menurut pendapat"
+          },
+          "notes": [
+            "Imam Akhfash: membuang huruf ‘illat pertama. Imam Sibawaih: membuang huruf ‘illat kedua. Prototipe mempertahankan kedua pendapat sebagaimana ringkasan sumber."
+          ],
+          "sourcePages": [
+            129,
+            130
+          ],
+          "simulation": {
+            "arabic": "نُقِلَتْ حَرَكَةُ الْوَاوِ أَوِ الْيَاءِ إِلَى مَا قَبْلَهَا",
+            "indonesian": "Harakat wāw/yā’ dipindahkan lebih dahulu; sumber lalu mencatat perbedaan pendapat tentang huruf ‘illat yang dihapus.",
+            "verification": "Jalur penghapusan berbeda menurut al-Akhfash dan Sibawaih; tahap yang bergantung pada pendapat tersebut belum divisualkan dengan bentuk antara.",
+            "examples": [
+              {
+                "label": "مَصْوُونٌ → bentuk antara perlu verifikasi → مَصُونٌ",
+                "page": 129,
+                "kind": "steps",
+                "text": "مَصُونٌ أَصْلُهُ مَصْوُونٌ",
+                "steps": [
+                  {
+                    "before": "مَصْوُونٌ",
+                    "after": null,
+                    "arabic": "نُقِلَتْ حَرَكَةُ الْوَاوِ إِلَى مَا قَبْلَهَا",
+                    "indonesian": "Harakat wāw dipindahkan ke huruf sebelumnya; tanda harakat tahap ini perlu verifikasi."
+                  },
+                  {
+                    "before": null,
+                    "after": "مَصُونٌ",
+                    "arabic": "حَذَفَ الْأَخْفَشُ الْوَاوَ الْأُولَى، وَحَذَفَ سِيبَوَيْهِ الْوَاوَ الثَّانِيَةَ دَفْعًا لِلْتِقَاءِ السَّاكِنَيْنِ",
+                    "indonesian": "Al-Akhfash menghapus wāw pertama, sedangkan Sibawaih menghapus wāw kedua untuk menghindari dua sukun."
+                  }
+                ],
+                "note": "Perbedaan harakat dua waw pada tahap naql belum terbaca cukup pasti; perlu verifikasi."
+              },
+              {
+                "label": "مَبْيُوعٌ → مَبِيعٌ",
+                "page": 130,
+                "kind": "steps",
+                "text": "مَبِيعٌ أَصْلُهُ مَبْيُوعٌ",
+                "steps": [
+                  {
+                    "before": "مَبْيُوعٌ",
+                    "after": null,
+                    "arabic": "نُقِلَتْ حَرَكَةُ الْيَاءِ إِلَى مَا قَبْلَهَا",
+                    "indonesian": "Harakat yā’ dipindahkan ke huruf sebelumnya."
+                  },
+                  {
+                    "before": "مَبْيُوعٌ",
+                    "after": "مَبِيعٌ",
+                    "arabic": "حُذِفَتِ الْيَاءُ الْأُولَى عِنْدَ الْأَخْفَشِ، وَحُذِفَتِ الْوَاوُ عِنْدَ سِيبَوَيْهِ",
+                    "indonesian": "Menurut al-Akhfash yā’ pertama dihapus; menurut Sibawaih wāw dihapus. Harakat bā’ mengikuti uraian sumber."
+                  }
+                ],
+                "note": "Bentuk dan pendapat al-Akhfash/Sibawaih disalin dari halaman 129–130; harakat tahap antara perlu verifikasi."
+              }
+            ]
+          }
+        },
+        {
+          "id": 12,
+          "group": "idgham-ifti-al",
+          "title": "Dua huruf sejenis diidghamkan",
+          "summary": "Dua huruf sejenis berada dalam satu kata. Huruf pertama diidghamkan ke huruf kedua, baik langsung maupun setelah proses sukun/pemindahan.",
+          "condition": "Dua huruf sejenis berkumpul dalam satu kata.",
+          "change": "Huruf pertama diidghamkan ke huruf kedua.",
+          "outcome": "Idghām dapat terjadi langsung atau setelah proses sukun/pemindahan yang disebutkan sumber.",
+          "process": [
+            "idgham"
+          ],
+          "diagram": {
+            "from": "huruf sejenis 1 + 2",
+            "fromLabel": "dalam satu kata",
+            "to": "idghām",
+            "toLabel": "huruf pertama masuk ke huruf kedua"
+          },
+          "notes": [],
+          "sourcePages": [
+            131,
+            132
+          ],
+          "simulation": {
+            "arabic": "أُسْكِنَتِ الدَّالُ الْأُولَى لِأَجْلِ شَرْطِ الْإِدْغَامِ، ثُمَّ أُدْغِمَتِ الدَّالُ الْأُولَى فِي الثَّانِيَةِ",
+            "indonesian": "Dāl pertama disukunkan sebagai syarat idghām, lalu diidghamkan ke dāl kedua.",
+            "examples": [
+              {
+                "label": "مَدَدَ → مَدْدَ → مَدَّ",
+                "page": 131,
+                "kind": "steps",
+                "text": "مَدَّ أَصْلُهُ مَدَدَ",
+                "steps": [
+                  {
+                    "before": "مَدَدَ",
+                    "after": "مَدْدَ",
+                    "arabic": "أُسْكِنَتِ الدَّالُ الْأُولَى لِأَجْلِ شَرْطِ الْإِدْغَامِ",
+                    "indonesian": "Dāl pertama disukunkan sebagai syarat idghām."
+                  },
+                  {
+                    "before": "مَدْدَ",
+                    "after": "مَدَّ",
+                    "arabic": "أُدْغِمَتِ الدَّالُ الْأُولَى فِي الثَّانِيَةِ",
+                    "indonesian": "Dāl pertama diidghamkan ke dāl kedua."
+                  }
+                ],
+                "note": "Bentuk asal, sukun, dan idghām disalin dari halaman 131."
+              },
+              {
+                "label": "يَمْدُدُ → يَمُدْدُ → يَمُدُّ",
+                "page": 131,
+                "kind": "steps",
+                "text": "يَمُدُّ أَصْلُهُ يَمْدُدُ",
+                "steps": [
+                  {
+                    "before": "يَمْدُدُ",
+                    "after": "يَمُدْدُ",
+                    "arabic": "نُقِلَتْ حَرَكَةُ الدَّالِ الْأُولَى إِلَى مَا قَبْلَهَا لِأَجْلِ شَرْطِ الْإِدْغَامِ",
+                    "indonesian": "Harakat dāl pertama dipindahkan ke huruf sebelumnya sebagai syarat idghām; bentuk antara berharakat tidak ditampilkan."
+                  },
+                  {
+                    "before": "يَمُدْدُ",
+                    "after": "يَمُدُّ",
+                    "arabic": "أُدْغِمَتِ الدَّالُ الْأُولَى فِي الثَّانِيَةِ لِلْمُجَانَسَةِ",
+                    "indonesian": "Dāl pertama diidghamkan ke dāl kedua karena kesesuaian bunyi."
+                  }
+                ],
+                "note": "Bentuk naql dan idghām disalin dari halaman 131–132."
+              }
+            ]
+          }
+        },
+        {
+          "id": 13,
+          "group": "idgham-ifti-al",
+          "title": "Tā’ pada ifti‘āl menjadi ṭā’",
+          "summary": "Jika fā’ wazan pola ifti‘āl adalah salah satu huruf iṭbāq—ṣād, ḍād, ṭā’, atau ẓā’—tā’ pada pola tersebut berubah menjadi ṭā’. Halaman lanjutan juga memberi bentuk alternatif pada contoh tertentu.",
+          "condition": "Fā’ wazan ifti‘āl adalah ṣād, ḍād, ṭā’, atau ẓā’.",
+          "change": "Tā’ pada pola tersebut berubah menjadi ṭā’. ",
+          "outcome": "Bentuk alternatif untuk contoh tertentu juga dicatat pada halaman 134.",
+          "process": [
+            "qalb"
+          ],
+          "diagram": {
+            "from": "ت",
+            "fromLabel": "tā’ pada pola ifti‘āl",
+            "to": "ط",
+            "toLabel": "ṭā’"
+          },
+          "notes": [
+            "Jangan menganggap hanya satu bentuk untuk semua contoh: halaman 134 mencatat bentuk alternatif pada contoh tertentu."
+          ],
+          "sourcePages": [
+            133,
+            134
+          ],
+          "simulation": {
+            "arabic": "قُلِبَتِ التَّاءُ طَاءً فِرَارًا مِنْ ثِقْلِ اجْتِمَاعِ التَّاءِ مَعَ الصَّادِ لِمَا بَيْنَهُمَا مِنْ مُقَارَبَةِ الْمَخْرَجِ وَتَبَايُنِ الصِّفَةِ",
+            "indonesian": "Tā’ diganti ṭā’ untuk menghindari beratnya pertemuan tā’ dan ṣād; sumber menyebut makhraj yang berdekatan dan sifat yang berbeda.",
+            "examples": [
+              {
+                "label": "اِصْتَبَرَ → اِصْطَبَرَ",
+                "page": 134,
+                "kind": "steps",
+                "text": "اِصْطَبَرَ أَصْلُهُ اِصْتَبَرَ",
+                "steps": [
+                  {
+                    "before": "اِصْتَبَرَ",
+                    "after": "اِصْطَبَرَ",
+                    "arabic": "قُلِبَتِ التَّاءُ طَاءً فِرَارًا مِنْ ثِقْلِ اجْتِمَاعِ التَّاءِ مَعَ الصَّادِ لِمَا بَيْنَهُمَا مِنْ مُقَارَبَةِ الْمَخْرَجِ وَتَبَايُنِ الصِّفَةِ",
+                    "indonesian": "Tā’ diganti ṭā’ untuk menghindari beratnya pertemuan tā’ dan ṣād; sumber menyebut makhraj yang berdekatan dan sifat yang berbeda."
+                  }
+                ],
+                "note": "Bentuk berharakat disalin dari halaman 134; bentuk alternatif lain tidak dimasukkan."
+              }
+            ]
+          }
+        },
+        {
+          "id": 14,
+          "group": "idgham-ifti-al",
+          "title": "Fā’ ifti‘āl berubah, lalu idghām",
+          "summary": "Jika fā’ pada pola ifti‘āl berupa wāw, yā’, atau tā’, huruf tersebut berubah menjadi tā’ karena kesulitan pengucapan tā’ sukun yang diikuti wāw/yā’ (atau pertemuan tā’); kemudian terjadi idghām.",
+          "condition": "Fā’ pada pola ifti‘āl berupa wāw, yā’, atau tā’.",
+          "change": "Huruf tersebut berubah menjadi tā’, lalu terjadi idghām.",
+          "outcome": "Sumber mengaitkan perubahan ini dengan kesulitan pengucapan rangkaian huruf yang disebutkan.",
+          "process": [
+            "qalb",
+            "idgham"
+          ],
+          "diagram": {
+            "from": "و / ي / ت",
+            "fromLabel": "fā’ pada pola ifti‘āl",
+            "to": "ت → idghām",
+            "toLabel": "perubahan lalu peleburan"
+          },
+          "notes": [],
+          "sourcePages": [
+            135,
+            136
+          ],
+          "simulation": {
+            "arabic": "قُلِبَتِ الْوَاوُ تَاءً لِعُسْرِ النُّطْقِ بِحَرْفِ اللِّينِ السَّاكِنِ مَعَ التَّاءِ، فَأُدْغِمَتِ التَّاءُ الْأُولَى فِي الثَّانِيَةِ لِلْمُجَانَسَةِ",
+            "indonesian": "Wāw diganti tā’ karena sulit mengucapkan huruf līn sukun bersama tā’; kemudian tā’ pertama diidghamkan ke tā’ kedua.",
+            "examples": [
+              {
+                "label": "اِوْتَصَلَ → اِتْتَصَلَ → اِتَّصَلَ",
+                "page": 135,
+                "kind": "steps",
+                "text": "اِتَّصَلَ أَصْلُهُ اِوْتَصَلَ",
+                "steps": [
+                  {
+                    "before": "اِوْتَصَلَ",
+                    "after": "اِتْتَصَلَ",
+                    "arabic": "قُلِبَتِ الْوَاوُ تَاءً لِعُسْرِ النُّطْقِ بِحَرْفِ اللِّينِ السَّاكِنِ مَعَ التَّاءِ",
+                    "indonesian": "Wāw diganti tā’ karena sulit mengucapkan huruf līn sukun bersama tā’."
+                  },
+                  {
+                    "before": "اِتْتَصَلَ",
+                    "after": "اِتَّصَلَ",
+                    "arabic": "فَأُدْغِمَتِ التَّاءُ الْأُولَى فِي الثَّانِيَةِ لِلْمُجَانَسَةِ",
+                    "indonesian": "Tā’ pertama lalu diidghamkan ke tā’ kedua."
+                  }
+                ],
+                "note": "Tahap antara اِتْتَصَلَ dan hasil disalin dari halaman 135."
+              }
+            ]
+          }
+        },
+        {
+          "id": 15,
+          "group": "akhir-kata",
+          "title": "Yā’ pada akhir isim menjadi wāw",
+          "summary": "Pada contoh halaman 137, yā’ sebagai lām isim diganti menjadi wāw. Penulisan wazan pada syarat dan uraian contoh berbeda, sehingga perlu verifikasi.",
+          "condition": "Yā’ menjadi lām pada isim; penulisan wazan pada syarat dan uraian contoh berbeda.",
+          "change": "Pada umumnya yā’ diganti menjadi wāw.",
+          "outcome": "Sumber menyebut pengecualian دَعْوَى dan yā’ pada sifat seperti خَزْيَا.",
+          "process": [
+            "qalb"
+          ],
+          "diagram": {
+            "from": "ي",
+            "fromLabel": "yā’ sebagai lām isim",
+            "to": "و",
+            "toLabel": "wāw (kaidah umum)"
+          },
+          "notes": [
+            "Pada foto halaman 137, baris syarat terbaca فُعْلَى, sedangkan uraian contoh terbaca فَعْلَى; perbedaan dipertahankan dan perlu diverifikasi sebelum materi final.",
+            "Pengecualian yang disebut dalam draf sumber: دَعْوَى dan yā’ pada sifat seperti خَزْيَا."
+          ],
+          "sourcePages": [
+            137
+          ],
+          "simulation": {
+            "arabic": "قُلِبَتِ الْيَاءُ وَاوًا لِوُقُوعِهَا لَامَ الِاسْمِ؛ سَطْرُ الشَّرْطِ: فُعْلَى، وَمِثَالُ الشَّرْحِ: فَعْلَى",
+            "indonesian": "Yā’ pada contoh diganti wāw karena menjadi lām isim. Sumber mencetak dua wazan berbeda: فُعْلَى pada syarat dan فَعْلَى pada uraian contoh.",
+            "verification": "Perbedaan harakat wazan dipertahankan sesuai letaknya pada foto; perlu peninjauan sebelum materi difinalkan.",
+            "examples": [
+              {
+                "label": "فَتْيَا → فَتْوَى",
+                "page": 137,
+                "kind": "steps",
+                "text": "فَتْوَى أَصْلُهَا فَتْيَا",
+                "steps": [
+                  {
+                    "before": "فَتْيَا",
+                    "after": "فَتْوَى",
+                    "arabic": "قُلِبَتِ الْيَاءُ وَاوًا لِوُقُوعِهَا لَامَ الِاسْمِ عَلَى وَزْنِ فَعْلَى",
+                    "indonesian": "Yā’ diganti wāw karena menjadi lām isim pada wazan فَعْلَى yang tercetak dalam uraian contoh."
+                  }
+                ],
+                "note": "Bentuk lafaz disalin dari halaman 137. Baris syarat mencetak فُعْلَى, sedangkan uraian contoh mencetak فَعْلَى; perbedaan dipertahankan untuk verifikasi."
+              },
+              {
+                "label": "تَقْيَا → تَقْوَى",
+                "page": 137,
+                "kind": "steps",
+                "text": "تَقْوَى أَصْلُهَا تَقْيَا",
+                "steps": [
+                  {
+                    "before": "تَقْيَا",
+                    "after": "تَقْوَى",
+                    "arabic": "قُلِبَتِ الْيَاءُ وَاوًا لِوُقُوعِهَا لَامَ الِاسْمِ عَلَى وَزْنِ فَعْلَى",
+                    "indonesian": "Yā’ diganti wāw karena menjadi lām isim pada wazan فَعْلَى yang tercetak dalam uraian contoh."
+                  }
+                ],
+                "note": "Bentuk lafaz disalin dari halaman 137. Baris syarat mencetak فُعْلَى, sedangkan uraian contoh mencetak فَعْلَى; perbedaan dipertahankan untuk verifikasi."
+              }
+            ]
+          }
+        },
+        {
+          "id": 16,
+          "group": "akhir-kata",
+          "title": "Wāw pada akhir sifat pola فُعْلَى",
+          "summary": "Wāw menjadi lām sifat pada wazan فُعْلَى; wāw diganti menjadi yā’. Catatan mengecualikan wāw pada isim, dengan contoh خُزْوَى.",
+          "condition": "Wāw menjadi lām sifat pada wazan فُعْلَى.",
+          "change": "Wāw diganti menjadi yā’. ",
+          "outcome": "Sumber mengecualikan wāw pada isim dan memberi contoh خُزْوَى.",
+          "process": [
+            "qalb"
+          ],
+          "diagram": {
+            "from": "و",
+            "fromLabel": "wāw sebagai lām sifat pada فُعْلَى",
+            "to": "ي",
+            "toLabel": "yā’"
+          },
+          "notes": [
+            "Pengecualian pada sumber: wāw pada isim, dengan contoh خُزْوَى."
+          ],
+          "sourcePages": [
+            138
+          ],
+          "simulation": {
+            "arabic": "قُلِبَتِ الْوَاوُ يَاءً لِوُقُوعِهَا لَامَ الصِّفَةِ عَلَى وَزْنِ فُعْلَى",
+            "indonesian": "Wāw diganti yā’ karena menjadi lām sifat pada wazan فعلى.",
+            "examples": [
+              {
+                "label": "عَلْوَى → عُلْيَا",
+                "page": 138,
+                "kind": "steps",
+                "text": "عُلْيَا أَصْلُهَا عَلْوَى",
+                "steps": [
+                  {
+                    "before": "عَلْوَى",
+                    "after": "عُلْيَا",
+                    "arabic": "قُلِبَتِ الْوَاوُ يَاءً لِوُقُوعِهَا لَامَ الصِّفَةِ عَلَى وَزْنِ فُعْلَى",
+                    "indonesian": "Wāw diganti yā’ karena menjadi lām sifat pada wazan فعلى."
+                  }
+                ],
+                "note": "Bentuk dan wazan berharakat disalin dari foto halaman 138."
+              },
+              {
+                "label": "دُنْوَى → دُنْيَا",
+                "page": 138,
+                "kind": "steps",
+                "text": "دُنْيَا أَصْلُهَا دُنْوَى",
+                "steps": [
+                  {
+                    "before": "دُنْوَى",
+                    "after": "دُنْيَا",
+                    "arabic": "قُلِبَتِ الْوَاوُ يَاءً لِوُقُوعِهَا لَامَ الصِّفَةِ عَلَى وَزْنِ فُعْلَى",
+                    "indonesian": "Wāw diganti yā’ karena menjadi lām sifat pada wazan فعلى."
+                  }
+                ],
+                "note": "Bentuk dan wazan berharakat disalin dari foto halaman 138."
+              }
+            ]
+          }
+        }
+      ],
+      "processLabels": {
+        "qalb": {
+          "name": "Bil-qalb",
+          "gloss": "penggantian huruf"
+        },
+        "naql": {
+          "name": "Bin-naql",
+          "gloss": "pemindahan harakat"
+        },
+        "hadhf": {
+          "name": "Bil-ḥadhf",
+          "gloss": "pembuangan"
+        },
+        "taskin": {
+          "name": "Iskān",
+          "gloss": "menjadikan sukun"
+        },
+        "idgham": {
+          "name": "Idghām",
+          "gloss": "melebur huruf sejenis"
+        }
+      },
+      "practiceNote": "Draf sumber mencatat latihan pada halaman 115–125, 126–128, 132, 134, dan 136. Prompt Arab belum ditranskripsikan di prototipe karena sebagian harakat/huruf perlu dicek lagi pada foto."
+    }
+  }
+}

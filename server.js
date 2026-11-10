@@ -433,6 +433,26 @@ io.on("connection", (socket) => {
   publicQiroah('qiroah:get', ({ id }) => ({ text: db.getQiroahText(id) }));
   publicQiroah('qiroah:readingGet', ({ id }) => ({ reading: db.getQiroahReading(id) }));
 
+  /* ---------- materi baru: Nadzom, Shorof, Ilal (publik: baca saja) ---------- */
+  const publicMateri = (event, fn) => socket.on(event, (args, cb) => {
+    if (typeof cb !== 'function') return;
+    try { qiroah.object(args); cb({ ok: true, ...fn(args) }); }
+    catch (error) { cb({ error: error.message }); }
+  });
+  publicMateri('materi:nadzomList', () => ({ chapters: db.listNadzomChapters() }));
+  publicMateri('materi:nadzomGet', ({ chapterId }) => ({ chapter: db.getNadzomChapter(chapterId) }));
+  publicMateri('materi:shorofList', () => ({ chapters: db.listShorofChapters() }));
+  publicMateri('materi:shorofGet', ({ chapterId }) => ({ chapter: db.getShorofChapter(chapterId) }));
+  publicMateri('materi:ilalList', () => ({ groups: db.listIlalGroups(), rules: db.listIlalRules() }));
+  publicMateri('materi:ilalGet', ({ id }) => ({ rule: db.getIlalRule(id) }));
+
+  admin('admin:materiNadzomSave', args => ({ verse: db.saveNadzomVerse(args) }));
+  admin('admin:materiNadzomDelete', ({ id }) => ({ deleted: db.deleteNadzomVerse(id) }));
+  admin('admin:materiShorofSave', args => ({ mauzun: db.saveShorofMauzun(args) }));
+  admin('admin:materiShorofDelete', ({ id }) => ({ deleted: db.deleteShorofMauzun(id) }));
+  admin('admin:materiIlalSave', args => ({ rule: db.saveIlalRule(args) }));
+  admin('admin:materiIlalDelete', ({ id }) => ({ deleted: db.deleteIlalRule(id) }));
+
   const readingEvent=(name,fn)=>socket.on(name,async(args={},cb)=>{
     if(typeof cb!=='function')return;
     try{qiroah.object(args);cb({ok:true,...await fn(args)});}catch(error){cb({error:error.message});}

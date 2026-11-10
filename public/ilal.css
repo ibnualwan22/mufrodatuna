@@ -1,0 +1,109 @@
+/* Ilal: jejak perubahan huruf. Memakai ulang class learn.css (button, section-heading,
+   game-card, result-layout, state-panel, text-button, muted) dan pola qiroah.css. */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+.ilal { --il-bg:#FAF8F4; --il-surface:#FFFFFF; --il-lilac-100:#F3EDF8; --il-lilac-400:#B9A6CE; --il-lilac-500:#9A7FB8; --il-ink:#181510; --il-border:#DCD4C4; --il-ease:cubic-bezier(0.34,1.45,0.64,1); background:var(--il-bg); color:var(--il-ink); font-family:'Cairo',sans-serif; border:1.5px solid var(--il-border); border-bottom-width:4px; border-radius:22px; padding:clamp(16px,3vw,28px); margin:32px 0; }
+.ilal [hidden] { display:none !important; }
+.ilal p { margin:12px 0; }
+.ilal label { display:block; margin-top:16px; font-weight:700; }
+.ilal input,.ilal textarea,.ilal select { width:100%; background:var(--il-surface); color:var(--il-ink); border:1.5px solid var(--il-border); border-radius:12px; padding:12px; font:inherit; }
+.ilal textarea[lang=ar],.ilal input[lang=ar] { font-family:'Cairo',sans-serif; font-size:22px; }
+.ilal button { font-family:inherit; }
+.ilal .button { margin:6px 6px 6px 0; white-space:normal; }
+.ilal :focus-visible { outline:3px solid #6B4F8A; outline-offset:4px; }
+
+/* Hero halaman Ilal (pola .qiroah-hero, warna lilac sesuai kartu katalog). */
+.ilal-hero{position:relative;overflow:hidden;min-height:220px;padding:clamp(24px,5vw,48px);background:#f3edf8;border:1.5px solid #d8cbe8;border-bottom-width:4px;border-radius:26px}
+.ilal-hero h1{margin:10px 0;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.04em}
+.ilal-hero h1 span{color:#6b4f8a}
+.ilal-hero p{max-width:430px;color:#5b5470}
+.ilal-hero-art{position:absolute;right:7%;top:14px;width:190px;height:215px;pointer-events:none}
+.ilal-hero-art .mascot{width:100%;height:100%}
+
+/* Pemilih kaidah (pola .q-chapter / .q-reading-card). */
+.il-group{margin:24px 0}
+.il-group-title{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.il-group-number{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:var(--il-lilac-100);color:#6b4f8a;font-size:13px;font-weight:900}
+.il-group-title small{font-size:10px;letter-spacing:.1em;color:#8b805f;font-weight:900}
+.il-group-title h2{margin:1px 0;font-size:20px}
+.il-group-title p{margin:2px 0;font-size:13px}
+.il-rule-list{display:grid;gap:8px}
+.il-rule-card{display:flex;align-items:center;gap:14px;width:100%;padding:12px 15px;text-align:left;border:1px solid #e2ddd2;border-radius:15px;background:#fff;color:#27241e;cursor:pointer;font:inherit}
+.il-rule-card:hover{background:#fbf7fd;border-color:var(--il-lilac-400)}
+.il-rule-card>span:nth-child(2){display:grid;gap:3px;flex:1}
+.il-rule-card small{font-size:11px;color:#81734f}
+.il-rule-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#f4f0e5;color:#6b4f8a;font:700 25px Amiri,serif}
+.il-rule-arrow{color:#9c8fb5}
+.il-rule-arrow svg{width:18px;height:18px}
+
+/* Arena permainan. */
+.il-game-top{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.il-process{color:#6b4f8a;font-weight:800}
+.il-progress,.il-score{color:#716d62;font-size:13px}
+.il-example{margin:20px 0;padding:16px;border-radius:14px;background:#fff;border:1px solid #e2ddd2}
+.il-example-label{font-size:clamp(28px,4vw,38px);line-height:1.9;margin:0}
+.il-example-text{font-size:clamp(22px,3vw,28px);line-height:1.9;margin:6px 0 0}
+.il-example-note{margin:8px 0 0}
+.il-sequence{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px;counter-reset:il-step}
+.il-seq-empty{padding:14px;border:1.5px dashed #cfc4a9;border-radius:12px;color:#716d62;text-align:center}
+.il-seq-item{counter-increment:il-step;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #cfd8c0;border-bottom-width:3px;border-radius:13px;background:#eef6e9}
+.il-seq-item::before{content:counter(il-step);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#4f8053;color:#fff;font:900 13px 'Nunito',sans-serif;flex:none}
+.il-step-form{font:700 26px/1.7 Amiri,'Cairo',serif;white-space:nowrap}
+.il-step-form i{font:700 18px 'Nunito',sans-serif;color:#9a8fb5;margin:0 4px}
+.il-step-explain{display:grid;gap:2px;flex:1;min-width:200px}
+.il-step-explain span:first-child{font:700 20px/1.6 Amiri,'Cairo',serif;text-align:right}
+.il-step-explain span:last-child{font-size:13px;color:#5f6b52}
+.il-verify{display:block;font-size:11px;font-weight:800;color:#9c634c}
+.il-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.il-step-card{min-height:64px;padding:12px 14px;border:1.5px solid #ded8ca;border-bottom-width:3px;border-radius:13px;background:#fff;color:#252116;cursor:pointer;font:inherit;text-align:center;transition:transform 140ms var(--il-ease),background 140ms ease,border-color 140ms ease}
+.il-step-card:hover:not(:disabled){background:#fbf7fd;border-color:var(--il-lilac-400)}
+.il-step-card:active:not(:disabled){transform:scale(.97)}
+.il-step-card.is-placed{background:#eef6e9;border-color:#8aaf71;color:#456c3d;opacity:.75}
+.il-step-card.is-placed::after{content:' ✓';font-weight:900}
+.il-step-card.is-dead{background:#fff2ea;border-color:#d19982;color:#a24d35;opacity:.6}
+.il-step-card.is-wrong{border-color:#d19982;background:#fff2ea}
+.il-step-card.shake{animation:il-shake 400ms ease}
+@keyframes il-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.il-feedback-row{display:flex;align-items:flex-start;gap:12px;margin:16px 0}
+.il-feedback-row #il-mascot{width:64px;height:74px;flex:none}
+.il-feedback-row #il-mascot .mascot{width:100%;height:100%}
+.il-feedback-row p{flex:1;margin:0;padding-top:8px}
+.il-summary{margin:20px 0;padding:clamp(16px,3vw,24px);border:1.5px solid #ddd4bd;border-bottom-width:4px;border-radius:20px;background:#fff}
+.il-summary h3{margin:0 0 6px}
+.il-diagram{font-size:30px;text-align:center;margin:10px 0}
+#il-result-mascot{height:220px;width:220px;margin:auto}
+#il-result-mascot .mascot{width:100%;height:100%}
+
+/* Admin Ilal (pola .q-row / .q-admin-relations). */
+.il-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--il-border);overflow-wrap:anywhere}
+.il-row>div{flex:1;min-width:150px}
+.il-row small{display:block;color:#716d62}
+.il-admin-group{margin:18px 0}
+.il-admin-group h3{color:#6b4f8a}
+.il-process-field{margin-top:16px;padding:12px;border:1.5px solid var(--il-border);border-radius:12px}
+.il-process-field legend{font-weight:800;padding:0 6px}
+.il-process-field label{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:600}
+.il-process-field input{width:auto;accent-color:#6b4f8a}
+.il-examples-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 8px}
+.il-examples-heading h4{margin:0}
+.il-example-editor{margin:14px 0;padding:16px;border:1.5px solid #e1d9c7;border-radius:16px;background:#fffdf8}
+.il-example-head{display:flex;justify-content:space-between;align-items:center}
+.il-steps{display:grid;gap:10px;margin-top:8px}
+.il-step-editor{padding:12px;border:1px dashed #b9aa84;border-radius:12px;background:#fff}
+.il-step-editor b{display:block;margin-bottom:4px}
+.ilal #il-examples input{margin-top:4px}
+
+@media(max-width:600px){
+  .il-cards{grid-template-columns:1fr}
+  .ilal-hero{padding-bottom:140px}
+  .ilal-hero-art{width:110px;height:132px;right:18px;top:auto;bottom:0}
+  .il-feedback-row #il-mascot{width:52px;height:60px}
+  #il-result-mascot{height:190px}
+}
+/* Lebar tablet (641–1000px): maskot mengecil ke pojok bawah agar tidak menutupi judul/paragraf hero. */
+@media(max-width:1000px) and (min-width:641px){
+  .ilal-hero-art{width:140px;height:158px;right:18px;top:auto;bottom:10px}
+  .ilal-hero h1{font-size:30px}
+  .ilal-hero h1,.ilal-hero p{max-width:calc(100% - 170px)}
+}
+@media(prefers-reduced-motion:reduce){.il-step-card,.il-step-card.shake{animation:none;transition:none}.il-step-card:active{transform:none}}
+.reduce-motion .il-step-card,.reduce-motion .il-step-card.shake{animation:none;transition:none}
