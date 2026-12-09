@@ -10,12 +10,12 @@ export const processLabels = {
 };
 
 export const ilalGames = {
-  langkah: {name:'Urutkan Langkah', tag:'SUSUN DARI AWAL', description:'Susun langkah-langkah i‘lal dari bentuk asal sampai bentuk akhir, satu demi satu.', bg:'#f3edf8', ink:'#a08bb6'},
+  langkah: {name:'Urutkan Langkah', tag:'SUSUN DARI AWAL', description:'Susun langkah-langkah i‘lal dari bentuk asal sampai bentuk akhir, satu demi satu.', bg:'#f5e8c4', ink:'#806313'},
 };
 
 // Illustrations use the same paper tiles, soft colors and outline weight as the other games.
 function illustration(mode) {
-  if (mode==='langkah') return '<div class="q-card-sentence" lang="ar" dir="rtl"><span>قَوَلَ</span><span class="q-card-active">→</span><span>قَالَ</span></div><span class="q-card-connector"></span><span class="q-card-label">i‘lal</span>';
+  if (mode==='langkah') return '<div class="q-card-sentence" lang="ar" dir="rtl"><span>قَوَلَ</span><span class="q-card-active">←</span><span>قَالَ</span></div><span class="q-card-connector"></span><span class="q-card-label">i‘lal</span>';
   return '';
 }
 

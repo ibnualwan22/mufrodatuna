@@ -3,6 +3,7 @@ import {qiroahCards} from './qiroah-catalog.js';
 import {nadzomCards} from './nadzom-catalog.js';
 import {shorofCards} from './shorof-catalog.js';
 import {ilalCards} from './ilal-catalog.js';
+import {tahfidzCards} from './sambung-catalog.js';
 
 const games = {
  choice:{name:'Pilih Makna',tag:'KENALI KATA',description:'Satu kata, satu makna. Seberapa banyak yang kamu tahu?',bg:'#fff6db',ink:'#a18736',art:'choice'},
@@ -12,7 +13,7 @@ const games = {
  dialogue:{name:'Sambung Percakapan',tag:'COBA UNGKAPKAN',description:'Ada cerita kecil. Apa yang akan kamu ucapkan?',bg:'#fbefeb',ink:'#b78c7c',art:'dialogue'},
  cloze:{name:'Lengkapi Pola',tag:'TEMUKAN POLANYA',description:'Isi bagian yang hilang dan buat kalimatmu sendiri.',bg:'#edf3ed',ink:'#819b80',art:'cloze'},
 };
-const categoryNames={mufrodat:'Mufrodat',tabirot:'Ta’birot',uslub:'Uslub',qiroah:'Qiroah',nadzom:'Nadzom',shorof:'Shorof',ilal:'Ilal'};
+const categoryNames={mufrodat:'Mufrodat',tabirot:'Ta’birot',uslub:'Uslub',qiroah:'Qiroah',tahfidz:'Tahfidz',nadzom:'Nadzom',shorof:'Shorof',ilal:'Ilal'};
 const requestedCategory=new URLSearchParams(location.search).get('category');
 let catalog=null, category=Object.hasOwn(categoryNames,requestedCategory)?requestedCategory:'mufrodat', session=null, selected=null, picked=[], pairSelection={left:null,right:null};
 let epoch=0, busy=false, view='home', modeForDialog='choice';
@@ -36,10 +37,11 @@ function art(type){
 function renderCatalog(){
  document.querySelectorAll('[data-category]').forEach(b=>{const active=b.dataset.category===category;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  const isQiroah=category==='qiroah';
- const isMateri=category==='nadzom'||category==='shorof'||category==='ilal';
+ const isMateri=category==='nadzom'||category==='shorof'||category==='ilal'||category==='tahfidz';
  document.querySelector('.theme-heading').hidden=isQiroah||isMateri;
  $('themes').hidden=isQiroah||isMateri;
  if(isQiroah){$('games').innerHTML=qiroahCards();$('catalog-status').hidden=true;return;}
+ if(category==='tahfidz'){$('games').innerHTML=tahfidzCards();$('catalog-status').hidden=true;return;}
  if(category==='nadzom'){$('games').innerHTML=nadzomCards();$('catalog-status').hidden=true;return;}
  if(category==='shorof'){$('games').innerHTML=shorofCards();$('catalog-status').hidden=true;return;}
  if(category==='ilal'){$('games').innerHTML=ilalCards();$('catalog-status').hidden=true;return;}
@@ -54,7 +56,7 @@ function renderCatalog(){
  $('catalog-status').hidden=chapters.length>0;
  if(!chapters.length)$('catalog-status').textContent='Materi kategori ini sedang disiapkan. Coba kategori lainnya.';
 }
-async function loadCatalog(){try{catalog=await api('/catalog');renderCatalog();}catch(e){if(category==='qiroah'||category==='nadzom'||category==='shorof'||category==='ilal')return;$('catalog-status').hidden=false;$('catalog-status').innerHTML=`<p>${esc(e.message)}</p><button id="retry-catalog" class="button subtle">Coba lagi</button>`;$('retry-catalog').onclick=loadCatalog;}}
+async function loadCatalog(){try{catalog=await api('/catalog');renderCatalog();}catch(e){if(category==='qiroah'||category==='tahfidz'||category==='nadzom'||category==='shorof'||category==='ilal')return;$('catalog-status').hidden=false;$('catalog-status').innerHTML=`<p>${esc(e.message)}</p><button id="retry-catalog" class="button subtle">Coba lagi</button>`;$('retry-catalog').onclick=loadCatalog;}}
 function themeCard(c,mode){const count=c.modes[mode];return `<button class="theme-card" data-start="${c.id}" ${count?'':'disabled'}><span class="theme-icon">${icon('book')}</span><span><strong>${esc(c.title)}</strong><small>${count?`${Math.min(count,8)} materi · ${esc(c.description)}`:'Materi untuk mode ini belum cukup.'}</small></span><span class="arrow-icon">${icon('arrow')}</span></button>`;}
 function chooseTheme(mode,chapterId){if(!catalog)return;audio.effect('tap');modeForDialog=mode;clearError('start-error');$('theme-dialog-title').textContent=games[mode].name;$('theme-dialog-copy').textContent=`Pilih tema ${categoryNames[category]} yang ingin kamu latih.`;
  const chapters=catalog.chapters.filter(c=>c.category===category && (!chapterId || c.id===chapterId));
@@ -140,11 +142,11 @@ function renderHistory(){const rows=history();$('history').innerHTML=rows.length
 function settingsUI(){for(const key of ['sfx','speech','motion'])$(`setting-${key}`).checked=!!preferences[key];$('quick-sound').innerHTML=icon(preferences.sfx?'volume':'mute');$('quick-sound').setAttribute('aria-pressed',String(!preferences.sfx));$('quick-sound').setAttribute('aria-label',preferences.sfx?'Matikan efek suara':'Aktifkan efek suara');}
 fillIcons();$('welcome-mascot').innerHTML=mascot('welcome');updateTotals();updateResume();settingsUI();renderCatalog();loadCatalog();
 const sprite=new Image();sprite.src='assets/mascot-poses.png';sprite.decode?.().catch(()=>{});
-document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;const url=new URL(location.href);url.searchParams.set('category',category);window.history.replaceState(null,'',url);audio.effect('tap');renderCatalog();if(!catalog&&!['qiroah','nadzom','shorof','ilal'].includes(category))loadCatalog();});
+document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;const url=new URL(location.href);url.searchParams.set('category',category);window.history.replaceState(null,'',url);audio.effect('tap');renderCatalog();if(!catalog&&!['qiroah','tahfidz','nadzom','shorof','ilal'].includes(category))loadCatalog();});
 $('games').onclick=e=>{const b=e.target.closest('[data-game]');if(b)chooseTheme(b.dataset.game);};
 $('themes').onclick=e=>{const b=e.target.closest('[data-theme]');if(b)chooseTheme('choice',Number(b.dataset.theme));};
 $('theme-options').onclick=e=>{const b=e.target.closest('[data-start]');if(b)start(Number(b.dataset.start),modeForDialog);};
-$('recommended').onclick=()=>{const go={qiroah:'qiroah.html?mode=explore',nadzom:'nadzom.html?mode=lanjutkan',shorof:'shorof.html?mode=tabel',ilal:'ilal.html?mode=langkah'}[category];if(go)location.assign(go);else chooseTheme('choice');};$('resume').onclick=resume;
+$('recommended').onclick=()=>{const go={qiroah:'qiroah.html?mode=explore',tahfidz:'sambung-ayat.html?mode=surah',nadzom:'nadzom.html?mode=lanjutkan',shorof:'shorof.html?mode=tabel',ilal:'ilal.html?mode=langkah'}[category];if(go)location.assign(go);else chooseTheme('choice');};$('resume').onclick=resume;
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>switchView(b.dataset.nav));
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 $('theme-dialog').addEventListener('close',()=>{if(busy&&view!=='lesson'){epoch++;busy=false;}});

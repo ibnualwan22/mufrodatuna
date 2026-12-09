@@ -118,4 +118,30 @@
 .qt-ok-tag{color:#785a08!important}
 .qt-summary-actions{margin-top:16px}
 .qt-bab-start{margin:0!important;min-height:40px;font-size:13px;white-space:nowrap}
-@media(max-width:600px){.q-chapter-title{flex-wrap:wrap}.qt-bab-start{width:100%}.qt-options{grid-template-columns:repeat(2,minmax(0,1fr))}.qt-harakat-btn{min-height:80px;padding:10px 8px}}
+@media(max-width:600px){.q-chapter-title{flex-wrap:wrap}.qt-bab-start{width:100%}.qt-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}.qt-harakat-btn{min-height:54px;padding:6px 3px;gap:1px;border-radius:10px}.qt-mark{font-size:24px;line-height:1}.qt-harakat-btn strong{font-size:11px}.qt-harakat-btn small{font-size:9px;line-height:1.1}}
+@media(max-width:700px){
+  body.is-playing .sidebar,body.is-playing .topbar,body.is-playing .qiroah-hero,body.is-playing .q-back-to-games{display:none}
+  body.is-playing main{padding:8px 12px 14px}
+  body.is-playing .qiroah{margin-top:0}
+  body.is-playing #q-arena{padding:12px;border-radius:14px}
+  body.is-playing .q-arena-top{margin-bottom:4px;font-size:12px}
+  body.is-playing #q-title{font-size:17px;margin:2px 0}
+  body.is-playing #q-help,body.is-playing #q-version{display:none}
+  body.is-playing .q-ar{margin:6px 0;padding:10px 12px;min-height:0;font-size:clamp(21px,5.8vw,27px);line-height:1.85;max-height:24dvh;overflow-y:auto}
+  body.is-playing .q-progress{font-size:11px;margin:4px 0 6px}
+  body.is-playing .qr-shell{margin-top:6px;padding:10px;border-radius:14px}
+  body.is-playing .qr-top{gap:8px;margin-bottom:4px}
+  body.is-playing .qr-mascot,body.is-playing .qr-top h3{display:none}
+  body.is-playing .qr-top p{font-size:11.5px;margin:0}
+  body.is-playing .qr-current{margin:6px 0;padding:6px 10px;gap:10px}
+  body.is-playing .qr-current-label{font-size:9px}
+  body.is-playing .qr-current-word{font-size:24px}
+  body.is-playing .qt-prompt{font-size:12px;margin:4px 0 6px}
+  body.is-playing .qt-feedback{margin:8px 0;padding:10px 12px}
+  body.is-playing .qt-next-row,body.is-playing #q-next{position:sticky;bottom:0;background:#fffefb;padding-top:6px;z-index:4}
+  body.is-playing .q-question{margin-top:8px;padding:12px;border-radius:14px}
+  body.is-playing #q-mascot-feedback{display:none}
+  body.is-playing .q-question-word{font-size:26px;margin:4px 0;padding:6px;min-height:0}
+  body.is-playing .q-options{grid-template-columns:1fr;gap:6px;margin:8px 0}
+  body.is-playing .q-answer{min-height:46px;padding:8px 10px;font-size:13px}
+}

@@ -15,7 +15,7 @@ root.innerHTML=`<div class="section-heading"><div><span class="overline">PILIH B
 <h2 id="sh-title"></h2>
 <p id="sh-pattern" class="sh-pattern"></p>
 <p id="sh-score" role="status"></p>
-<div class="sh-table-wrap"><table class="sh-table" id="sh-table"></table></div>
+<div class="sh-table-wrap"><table class="sh-table" id="sh-table" dir="rtl"></table></div>
 <div id="sh-question" hidden>
 <div id="sh-mascot-q">${mascot('encourage')}</div>
 <h3 id="sh-prompt"></h3>
@@ -78,17 +78,18 @@ function renderRound(){
     return `<th scope="col"><span class="sh-col-name">${esc(h?.name||id)}</span>${h?.arabic?`<span class="sh-col-ar" lang="ar" dir="rtl">${esc(h.arabic)}</span>`:''}</th>`;
   }).join('');
   const cells=chapter.shighat.map(id=>{
+    const h=headerById(id);
+    const label=esc(h?.name||id);
     const form=m.forms[id]||{};
     const arabic=(form.arabic||'').trim();
-    if(!arabic)return '<td class="sh-empty">–</td>';
+    if(!arabic)return `<td class="sh-empty" data-label="${label}">–</td>`;
     const uncertainAttr=form.uncertain?` title="${esc(form.reason||'Bentuk ini masih perlu verifikasi')}"`:'';
     const uncertainCls=form.uncertain?' sh-uncertain':'';
-    if(id==='madhi')return `<td class="sh-open${uncertainCls}"${uncertainAttr}><span lang="ar" dir="rtl">${esc(arabic)}</span></td>`;
+    if(id==='madhi')return `<td class="sh-open${uncertainCls}" data-label="${label}"${uncertainAttr}><span lang="ar" dir="rtl">${esc(arabic)}</span></td>`;
     if(round.hidden.includes(id)){
-      const h=headerById(id);
-      return `<td class="sh-hidden"><button type="button" class="sh-hidden-cell" data-sh-cell="${esc(id)}" aria-label="Isi ${esc(h?.name||id)}">?</button></td>`;
+      return `<td class="sh-hidden" data-label="${label}"><button type="button" class="sh-hidden-cell" data-sh-cell="${esc(id)}" aria-label="Isi ${label}">?</button></td>`;
     }
-    return `<td class="sh-open${uncertainCls}"${uncertainAttr}><span lang="ar" dir="rtl">${esc(arabic)}</span></td>`;
+    return `<td class="sh-open${uncertainCls}" data-label="${label}"${uncertainAttr}><span lang="ar" dir="rtl">${esc(arabic)}</span></td>`;
   }).join('');
   $('sh-table').innerHTML=`<thead><tr>${head}</tr></thead><tbody><tr>${cells}</tr></tbody>`;
   updateScore();

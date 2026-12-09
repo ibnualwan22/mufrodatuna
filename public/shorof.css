@@ -59,4 +59,23 @@
   .shorof-hero-art{display:none}
   .sh-table td{font-size:22px}
   .sh-hidden-cell{min-width:52px;min-height:48px}
+  body:has(#sh-play:not([hidden])) .sidebar,body:has(#sh-play:not([hidden])) .topbar,body:has(#sh-play:not([hidden])) .shorof-hero{display:none}
+  body:has(#sh-play:not([hidden])) main{padding:8px 12px 14px}
+  body:has(#sh-play:not([hidden])) .shorof{margin-top:0}
+  body:has(#sh-play:not([hidden])) .sh-play-top{margin-bottom:4px;font-size:12px}
+  body:has(#sh-play:not([hidden])) #sh-title{font-size:17px;margin:2px 0}
+  body:has(#sh-play:not([hidden])) .sh-pattern,body:has(#sh-play:not([hidden])) #sh-score{font-size:11.5px;margin:2px 0}
+  body:has(#sh-play:not([hidden])) .sh-table-wrap{overflow-x:visible;border:0;background:transparent;padding:0;margin:8px 0}
+  body:has(#sh-play:not([hidden])) .sh-table{min-width:0;width:100%;display:block}
+  body:has(#sh-play:not([hidden])) .sh-table thead{display:none}
+  body:has(#sh-play:not([hidden])) .sh-table tbody,body:has(#sh-play:not([hidden])) .sh-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+  body:has(#sh-play:not([hidden])) .sh-table td{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:20px;min-height:60px}
+  body:has(#sh-play:not([hidden])) .sh-table td::before{content:attr(data-label);font-family:inherit;font-size:9.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  body:has(#sh-play:not([hidden])) .sh-hidden-cell{min-height:36px;padding:2px 14px;font-size:18px}
+  body:has(#sh-play:not([hidden])) #sh-question{margin-top:8px;padding:12px;border-radius:14px}
+  body:has(#sh-play:not([hidden])) #sh-mascot-q{display:none}
+  body:has(#sh-play:not([hidden])) #sh-prompt{font-size:14px;margin:0 0 8px}
+  body:has(#sh-play:not([hidden])) #sh-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  body:has(#sh-play:not([hidden])) #sh-options .answer-option{grid-column:auto;min-height:48px;padding:6px 8px}
+  body:has(#sh-play:not([hidden])) #sh-next{position:sticky;bottom:8px;width:100%;margin-top:8px;z-index:4}
 }

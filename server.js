@@ -49,6 +49,7 @@ const DEFAULT_SECONDS = parseInt(process.env.SPRINT_SECONDS || "60", 10);
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "mufrodat123";
 app.use('/api/learn', require('./lib/learning')(ADMIN_PASSWORD));
 app.use('/api/qiroah/quran', require('./lib/quran')(ADMIN_PASSWORD));
+app.use('/api/sambung-ayat', require('./lib/sambung-ayat')());
 if (!process.env.ADMIN_PASSWORD) {
   console.log("⚠️  ADMIN_PASSWORD tidak diset — pakai default 'mufrodat123'. Ganti di production!");
 }

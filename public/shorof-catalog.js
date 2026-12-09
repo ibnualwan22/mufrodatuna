@@ -1,7 +1,7 @@
 import {icon} from './learn-shared.js';
 
 export const shorofGames = {
-  tabel: {name:'Lengkapi Tabel', tag:'ISI SHIGHAT YANG HILANG', description:'Satu mauzun, satu baris tabel. Isi shighat yang hilang dari Tasrif Bab I–VI.', bg:'#f3ecf8', ink:'#8a6fa8'},
+  tabel: {name:'Lengkapi Tabel', tag:'ISI SHIGHAT YANG HILANG', description:'Satu mauzun, satu baris tabel. Isi shighat yang hilang dari Tasrif Bab I–VI.', bg:'#fff7df', ink:'#90742c'},
 };
 
 function illustration() {

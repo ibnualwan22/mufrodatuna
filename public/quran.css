@@ -5,3 +5,15 @@
 .skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 
 .qa-mode{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.qa-mode legend{font-size:13px;font-weight:800;margin-bottom:8px}.qa-mode label{position:relative;margin:0;cursor:pointer}.qa-mode input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.qa-mode span{display:block;text-align:center;padding:10px 12px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:10px;background:white}.qa-mode input:checked+span{background:#eef3e5;border-color:#8b9d6b;color:#425735}.qa-mode input:focus-visible+span{outline:3px solid #568e92;outline-offset:3px}.qa-mode input:disabled+span{opacity:.65;cursor:default}#qa-random-panel{padding-top:4px}#qa-random{margin-top:16px}#qa-random-panel .qa-muted{min-height:66px}
+@media(max-width:700px){
+  body:has(#qa-play:not([hidden])) .sidebar,body:has(#qa-play:not([hidden])) .topbar{display:none}
+  body:has(#qa-play:not([hidden])) main{padding:8px 12px 14px}
+  body:has(#qa-play:not([hidden])) .qa-context{padding:12px;border-radius:14px}
+  body:has(#qa-play:not([hidden])) .qa-context .qa-verse{max-height:130px;font-size:clamp(22px,6vw,28px);line-height:1.9}
+  body:has(#qa-play:not([hidden])) .qa-question{margin-top:10px;padding:12px;border-radius:14px}
+  body:has(#qa-play:not([hidden])) .qa-question h2{font-size:17px;margin:4px 0 8px}
+  body:has(#qa-play:not([hidden])) .qa-options{gap:7px}
+  body:has(#qa-play:not([hidden])) .qa-options .answer-option{min-height:48px;padding:8px 12px}
+  body:has(#qa-play:not([hidden])) .qa-feedback{min-height:44px;padding:8px 10px;margin-top:8px}
+  body:has(#qa-play:not([hidden])) .qa-question-actions{position:sticky;bottom:0;background:var(--paper);padding-top:8px;margin-top:8px;z-index:4}
+}

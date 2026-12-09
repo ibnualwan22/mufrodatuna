@@ -41,7 +41,7 @@
 .il-progress,.il-score{color:#716d62;font-size:13px}
 .il-example{margin:20px 0;padding:16px;border-radius:14px;background:#fff;border:1px solid #e2ddd2}
 .il-example-label{font-size:clamp(28px,4vw,38px);line-height:1.9;margin:0}
-.il-example-text{font-size:clamp(22px,3vw,28px);line-height:1.9;margin:6px 0 0}
+.il-example-text{font-family:'Amiri',serif;font-size:clamp(30px,4.5vw,44px);font-weight:700;line-height:1.8;margin:0;color:var(--ink)}
 .il-example-note{margin:8px 0 0}
 .il-sequence{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px;counter-reset:il-step}
 .il-seq-empty{padding:14px;border:1.5px dashed #cfc4a9;border-radius:12px;color:#716d62;text-align:center}
@@ -93,12 +93,34 @@
 .ilal #il-examples input{margin-top:4px}
 
 @media(max-width:600px){
-  .il-cards{grid-template-columns:1fr}
+  .il-cards{grid-template-columns:1fr;gap:8px}
   .ilal-hero{padding-bottom:140px}
   .ilal-hero-art{width:110px;height:132px;right:18px;top:auto;bottom:0}
-  .il-feedback-row #il-mascot{width:52px;height:60px}
+  .il-feedback-row #il-mascot{width:46px;height:54px}
   #il-result-mascot{height:190px}
 }
+@media(max-width:700px){
+  body:has(#il-game:not([hidden])) .sidebar,body:has(#il-game:not([hidden])) .topbar,body:has(#il-game:not([hidden])) .ilal-hero{display:none}
+  body:has(#il-game:not([hidden])) main{padding:8px 12px 14px}
+  body:has(#il-game:not([hidden])) .ilal{margin-top:0}
+  body:has(#il-game:not([hidden])) .il-game-top{margin-bottom:4px;font-size:12px}
+  body:has(#il-game:not([hidden])) #il-rule-title{font-size:17px;margin:2px 0}
+  body:has(#il-game:not([hidden])) .il-process,body:has(#il-game:not([hidden])) .il-progress,body:has(#il-game:not([hidden])) .il-score{font-size:11.5px;margin:2px 0}
+  body:has(#il-game:not([hidden])) .il-example{margin:8px 0;padding:10px 12px}
+  body:has(#il-game:not([hidden])) .il-example-text{font-size:clamp(26px,7vw,34px);line-height:1.7}
+  body:has(#il-game:not([hidden])) #il-game h3{font-size:13px;margin:8px 0 4px}
+  body:has(#il-game:not([hidden])) .il-step-card{padding:10px 12px;min-height:48px}
+  body:has(#il-game:not([hidden])) .il-kaidah-ar{font-size:19px}
+  body:has(#il-game:not([hidden])) .il-feedback-row{margin:8px 0;padding:8px 10px}
+  body:has(#il-game:not([hidden])) #il-next{left:14px;right:14px;bottom:14px;width:auto}
+}
+#il-game:has(#il-next:not([hidden])){padding-bottom:84px}
+#il-next{position:fixed;bottom:24px;right:28px;z-index:40;min-width:190px;box-shadow:0 10px 26px rgba(41,43,39,.18)}
+.il-example-ask{margin:8px 0 0;font-size:14px;font-weight:800;color:#5c4d26}
+.il-example-ask .il-ask-pair{font-family:'Amiri',serif;font-size:22px;padding:0 6px;display:inline-block}
+.il-example-ask small{font-weight:700;color:var(--muted)}
+.il-kaidah-card{text-align:right;justify-content:flex-start}
+.il-kaidah-ar{font-family:'Amiri',serif;font-size:22px;line-height:1.7;display:block;width:100%;text-align:right}
 /* Lebar tablet (641–1000px): maskot mengecil ke pojok bawah agar tidak menutupi judul/paragraf hero. */
 @media(max-width:1000px) and (min-width:641px){
   .ilal-hero-art{width:140px;height:158px;right:18px;top:auto;bottom:10px}

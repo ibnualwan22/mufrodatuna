@@ -22,3 +22,16 @@
 @media (max-width:640px){.n-chapters{grid-template-columns:1fr}.nadzom-hero-art{display:none}}
 /* Lebar tablet (641–1000px): maskot mengecil ke pojok bawah agar tidak menutupi judul/paragraf hero. */
 @media (max-width:1000px) and (min-width:641px){.nadzom-hero-art{width:140px;height:158px;top:auto;bottom:10px;right:18px}.nadzom-hero h1{font-size:30px}.nadzom-hero h1,.nadzom-hero p{max-width:calc(100% - 170px)}}
+@media (max-width:700px){
+  body:has(#n-game:not([hidden])) .sidebar,body:has(#n-game:not([hidden])) .topbar,body:has(#n-game:not([hidden])) .nadzom-hero{display:none}
+  body:has(#n-game:not([hidden])) main{padding:8px 12px 14px}
+  body:has(#n-game:not([hidden])) .n-top{margin:0 0 4px;font-size:12px}
+  body:has(#n-game:not([hidden])) #n-title{font-size:17px;margin:2px 0}
+  body:has(#n-game:not([hidden])) #n-score{font-size:11.5px;margin:2px 0}
+  body:has(#n-game:not([hidden])) .n-prompt{margin:8px 0 4px;font-size:12.5px}
+  body:has(#n-game:not([hidden])) .n-ar{margin:6px 0 10px;padding:10px 12px;font-size:clamp(22px,6vw,28px);line-height:1.85}
+  body:has(#n-game:not([hidden])) #n-options .answer-option{min-height:50px;padding:8px 10px}
+  body:has(#n-game:not([hidden])) .n-feedback{margin:10px 0;padding:12px}
+  body:has(#n-game:not([hidden])) #n-mascot-feedback{display:none}
+  body:has(#n-game:not([hidden])) #n-next{position:sticky;bottom:8px;width:100%;z-index:4}
+}
