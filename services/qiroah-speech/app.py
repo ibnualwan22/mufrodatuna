@@ -42,9 +42,9 @@ VOWEL_TOKENS = {
     "A", "I", "U", "AA", "II", "UU", "E", "EE", "AH",
 }
 SHORT_VOWEL_FAMILIES = {
-    "a": (("a", 1.0), ("A", 1.0), ("aa", 0.5), ("AA", 0.5)),
-    "i": (("i", 1.0), ("I", 1.0), ("ii", 0.5), ("II", 0.5)),
-    "u": (("u", 1.0), ("U", 1.0), ("uu", 0.5), ("UU", 0.5)),
+    "a": (("a", 1.0), ("A", 1.0)),
+    "i": (("i", 1.0), ("I", 1.0)),
+    "u": (("u", 1.0), ("U", 1.0)),
 }
 
 
@@ -108,16 +108,31 @@ def tail_vowel_decision(
         return None, 0.0
 
     last_cons_frame = None
+    last_speech_frame = None
+    greedy_tail_vowel = None
+    greedy_tail_frame = None
     for (_, frame), tok in zip(collapsed, tokens):
-        if tok not in IGNORED_TOKENS and tok not in VOWEL_TOKENS and not tok.startswith(("[", "<")):
-            last_cons_frame = frame
+        if tok not in IGNORED_TOKENS and not tok.startswith(("[", "<")):
+            last_speech_frame = frame
+            if tok not in VOWEL_TOKENS:
+                last_cons_frame = frame
+                greedy_tail_vowel = None
+                greedy_tail_frame = None
+            elif tok.lower() in VOWELS:
+                greedy_tail_vowel = tok.lower()
+                greedy_tail_frame = frame
 
     if last_cons_frame is None:
         return None, 0.0
 
     total_frames = int(probabilities.shape[0])
-    tail_start = min(total_frames - 1, last_cons_frame + 1)
-    tail_end = min(total_frames, tail_start + 22)
+    if greedy_tail_frame is not None:
+        tail_start = max(last_cons_frame + 1, greedy_tail_frame - 1)
+        tail_end = min(total_frames, greedy_tail_frame + 3)
+    else:
+        anchor = last_speech_frame if last_speech_frame is not None else last_cons_frame
+        tail_start = min(total_frames - 1, max(last_cons_frame + 1, anchor - 2))
+        tail_end = min(total_frames, tail_start + 10)
     tail_probs = probabilities[tail_start:tail_end]
     if tail_probs.shape[0] == 0:
         return "none", min(similarity, 0.85)
@@ -143,7 +158,8 @@ def tail_vowel_decision(
         return "none", min(similarity, 0.85)
 
     dominance = masses[best_vowel] / max(total_mass, 1e-6)
-    if best_peak < 0.14 or dominance < 0.56:
+    min_dom = 0.50 if greedy_tail_vowel == best_vowel else 0.58
+    if best_peak < 0.16 or dominance < min_dom:
         return None, min(similarity, dominance * 0.5)
 
     peak_gate = min(1.0, best_peak / 0.25)

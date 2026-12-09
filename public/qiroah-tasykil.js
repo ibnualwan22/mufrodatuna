@@ -1,5 +1,5 @@
 import { esc, mascot, setPose, audio, icon, animate } from './learn-shared.js';
-import { hideVowels } from './qiroah-reading-text.mjs';
+import { hideVowels, splitSentenceQuestions } from './qiroah-reading-text.mjs';
 
 const HARAKAT = [
   { key: 'a', mark: '\u064E', sample: '\u0640\u064E', name: 'Fathah', irob: 'Nashab', shortcut: '1' },
@@ -9,47 +9,66 @@ const HARAKAT = [
 const BY_KEY = Object.fromEntries(HARAKAT.map(h => [h.key, h]));
 
 export function createTasykilArena({ textElement, toolsElement, progressElement, helpElement, call }) {
-  let source = null, targets = [], index = 0, results = [];
-  let score = 0, streak = 0, bestStreak = 0, busy = false, answeredCurrent = false, generation = 0;
+  let replayItems = [];
+  let questions = [];
+  let qIndex = 0;
+  let targetIndex = 0;
+  let results = []; // results across all questions
+  let currentQResults = []; // results inside current sentence question
+  let score = 0;
+  let streak = 0;
+  let bestStreak = 0;
+  let busy = false;
+  let stepState = 'asking'; // 'asking' | 'word_done' | 'sentence_done' | 'summary'
+  let generation = 0;
 
-  const activeTarget = () => targets[index] || null;
+  const activeQuestion = () => questions[qIndex] || null;
+  const activeTarget = () => activeQuestion()?.targets?.[targetIndex] || null;
 
-  function drawText(revealAll = false) {
-    if (!source) return;
+  function drawSentence(revealAll = false) {
+    const q = activeQuestion();
+    if (!q) return;
     if (revealAll) {
-      textElement.textContent = source.teks;
+      textElement.textContent = q.sentenceText;
       textElement.classList.add('qr-with-help');
       return;
     }
     textElement.classList.remove('qr-with-help');
-    const doneMap = new Map(results.map(r => [r.id, r]));
-    let cursor = 0, html = '';
-    for (const target of targets) {
-      html += esc(hideVowels(source.teks.slice(cursor, target.start)));
+    const doneMap = new Map(currentQResults.map(r => [r.id, r]));
+    let cursor = 0;
+    let html = '';
+    for (const target of q.targets) {
+      html += esc(hideVowels(q.sentenceText.slice(cursor, target.relStart)));
       const res = doneMap.get(target.id);
-      const selected = activeTarget()?.id === target.id && !answeredCurrent;
+      const selected = stepState === 'asking' && activeTarget()?.id === target.id;
       const shownMark = res ? BY_KEY[res.expected]?.mark || '' : '';
       const markSpan = res
         ? `<span class="qr-heard-mark ${res.correct ? '' : 'is-wrong'}" role="img" aria-label="Harakat ${BY_KEY[res.expected]?.name || ''}">&#8205;${shownMark}</span>`
         : '';
-      html += `<span class="qr-word ${selected ? 'is-active' : ''} ${res ? 'is-done' : ''} ${res && !res.correct ? 'has-error' : ''}" ${selected ? 'aria-current="step"' : ''}>${esc(hideVowels(source.teks.slice(target.start, target.end)))}${markSpan}</span>`;
-      cursor = target.end;
+      html += `<span class="qr-word ${selected ? 'is-active' : ''} ${res ? 'is-done' : ''} ${res && !res.correct ? 'has-error' : ''}" ${selected ? 'aria-current="step"' : ''}>${esc(hideVowels(q.sentenceText.slice(target.relStart, target.relEnd)))}${markSpan}</span>`;
+      cursor = target.relEnd;
     }
-    html += esc(hideVowels(source.teks.slice(cursor)));
+    html += esc(hideVowels(q.sentenceText.slice(cursor)));
     textElement.innerHTML = html;
   }
 
   function drawProgress() {
-    if (!targets.length) {
+    if (!questions.length) {
       progressElement.textContent = '';
       return;
     }
-    const done = results.length;
-    progressElement.textContent = done >= targets.length
-      ? `Selesai · ${score} poin · beruntun terbaik ${bestStreak}`
-      : `Kata ${index + 1} dari ${targets.length} · ${score} poin · beruntun ${streak}`;
+    const q = activeQuestion();
+    const totalQ = questions.length;
+    if (stepState === 'summary') {
+      progressElement.textContent = `Selesai · ${totalQ} kalimat · ${score} poin · beruntun terbaik ${bestStreak}`;
+    } else {
+      const wordsTotal = q?.targets?.length || 0;
+      const wordPos = Math.min(targetIndex + 1, wordsTotal);
+      progressElement.textContent = `Pertanyaan ${qIndex + 1} dari ${totalQ} · Kata ${wordPos}/${wordsTotal} · ${score} poin · beruntun ${streak}`;
+    }
+    const totalWords = questions.reduce((acc, item) => acc + item.targets.length, 0);
     const bar = toolsElement.querySelector('#qt-progress-bar');
-    if (bar) bar.style.transform = `scaleX(${targets.length ? done / targets.length : 0})`;
+    if (bar) bar.style.transform = `scaleX(${totalWords ? results.length / totalWords : 0})`;
   }
 
   function playWord(word, slow = false) {
@@ -58,22 +77,26 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
   }
 
   function showSummary() {
-    drawText(true);
+    stepState = 'summary';
     drawProgress();
     audio.effect('complete');
     const correctCount = results.filter(r => r.correct).length;
-    const summaryEl = toolsElement.querySelector('#qt-summary');
+    const totalWords = results.length;
+    textElement.textContent = questions.map(q => q.sentenceText).join(' ');
+    textElement.classList.add('qr-with-help');
+
     const activeWrap = toolsElement.querySelector('#qt-active');
     if (activeWrap) activeWrap.hidden = true;
+    const summaryEl = toolsElement.querySelector('#qt-summary');
     summaryEl.hidden = false;
     summaryEl.innerHTML = `
       <div class="qt-summary-head">
         <div>
-          <span class="overline muted">HASIL TASYKIL I‘ROB</span>
-          <h3>${correctCount} dari ${targets.length} kata tepat · ${score} poin</h3>
-          <p class="muted">Kalimat di atas kini tampil lengkap beserta harakatnya. Simak pelafalan utuh atau ulangi latihan.</p>
+          <span class="overline muted">HASIL KUIS TASYKIL I‘ROB</span>
+          <h3>${correctCount} dari ${totalWords} kata tepat (${questions.length} kalimat) · ${score} poin</h3>
+          <p class="muted">Semua kalimat di atas kini tampil lengkap dengan harakatnya. Simak pelafalan atau ulangi latihan.</p>
         </div>
-        <button type="button" class="button subtle qt-audio-btn" id="qt-play-full">${icon('volume')} Dengarkan kalimat lengkap</button>
+        <button type="button" class="button subtle qt-audio-btn" id="qt-play-full">${icon('volume')} Dengarkan semua kalimat</button>
       </div>
       <div class="qt-summary-list">
         ${results.map(r => `
@@ -85,37 +108,43 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
                 <b class="${r.correct ? 'qt-ok-tag' : 'qr-summary-wrong'}">${r.correct ? 'Tepat' : 'Perlu ditinjau'}</b>
               </div>
             </div>
-            <p>Pilihanmu: ${BY_KEY[r.choice]?.name || '—'} · Acuan: ${BY_KEY[r.expected]?.name || '—'} (${BY_KEY[r.expected]?.irob || ''})</p>
+            <p>Kalimat ${r.questionNum} · Pilihanmu: ${BY_KEY[r.choice]?.name || '—'} · Acuan: ${BY_KEY[r.expected]?.name || '—'} (${BY_KEY[r.expected]?.irob || ''})</p>
             ${r.note ? `<small>${esc(r.note)}</small>` : ''}
           </article>
         `).join('')}
       </div>
       <div class="qt-summary-actions">
-        <button type="button" class="button primary" id="qt-again">${icon('refresh')} Main lagi</button>
+        <button type="button" class="button primary" id="qt-again">${icon('refresh')} Ulangi kuis</button>
       </div>
     `;
-    summaryEl.querySelector('#qt-play-full').onclick = () => playWord(source.teks, false);
+    summaryEl.querySelector('#qt-play-full').onclick = () => playWord(questions.map(q => q.sentenceText).join(' '), false);
     summaryEl.querySelectorAll('[data-speak]').forEach(btn => {
       btn.onclick = () => playWord(btn.dataset.speak, false);
     });
-    summaryEl.querySelector('#qt-again').onclick = () => start(source);
+    summaryEl.querySelector('#qt-again').onclick = () => startBatch(replayItems);
     setPose(toolsElement.querySelector('#qt-mascot'), 'correct', true);
   }
 
-  function renderActiveQuestion() {
+  function renderQuestionStep() {
+    const q = activeQuestion();
     const target = activeTarget();
-    if (!target) {
+    if (!q || !target) {
       showSummary();
       return;
     }
-    answeredCurrent = false;
-    drawText(false);
+    stepState = 'asking';
+    drawSentence(false);
     drawProgress();
 
+    const sub = toolsElement.querySelector('#qt-q-subtitle');
+    if (sub) {
+      sub.textContent = `PERTANYAAN ${qIndex + 1} DARI ${questions.length} · ${q.judul}`;
+    }
     const wordEl = toolsElement.querySelector('#qt-current-word');
-    if (wordEl) wordEl.textContent = hideVowels(source.teks.slice(target.start, target.end));
+    if (wordEl) wordEl.textContent = hideVowels(q.sentenceText.slice(target.relStart, target.relEnd));
 
     const optsEl = toolsElement.querySelector('#qt-options');
+    optsEl.hidden = false;
     optsEl.innerHTML = HARAKAT.map(h => `
       <button type="button" class="qt-harakat-btn" data-choice="${h.key}">
         <span class="qt-mark" lang="ar" dir="rtl">${h.sample}</span>
@@ -137,22 +166,23 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
 
     setPose(toolsElement.querySelector('#qt-mascot'), 'encourage');
     const msg = toolsElement.querySelector('#qt-message');
-    if (msg) msg.textContent = 'Pilih harakat akhir kata yang disorot sesuai kedudukannya dalam kalimat.';
+    if (msg) msg.textContent = `Tentukan harakat akhir kata ke-${targetIndex + 1} dari ${q.targets.length} dalam kalimat ini.`;
     animate(optsEl, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 180 });
   }
 
   async function choose(choice, buttonEl) {
+    const q = activeQuestion();
     const target = activeTarget();
-    if (!target || busy || answeredCurrent) return;
+    if (!q || !target || busy || stepState !== 'asking') return;
     busy = true;
     const ticket = generation;
     toolsElement.querySelectorAll('.qt-harakat-btn').forEach(b => { b.disabled = true; });
     try {
-      const response = await call('qiroah:tasykilCheck', { id: source.id, targetId: target.id, choice });
+      const response = await call('qiroah:tasykilCheck', { id: q.textId, targetId: target.id, choice });
       if (ticket !== generation) return;
-      const res = response.result;
-      answeredCurrent = true;
+      const res = { ...response.result, questionNum: qIndex + 1 };
       results.push(res);
+      currentQResults.push(res);
 
       if (res.correct) {
         streak++;
@@ -170,9 +200,11 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
         setPose(toolsElement.querySelector('#qt-mascot'), 'thinking');
       }
 
-      drawText(false);
+      const isLastWordInSentence = targetIndex + 1 >= q.targets.length;
+      stepState = isLastWordInSentence ? 'sentence_done' : 'word_done';
+      drawSentence(isLastWordInSentence);
       drawProgress();
-      playWord(res.word, false);
+      playWord(isLastWordInSentence ? q.sentenceText : res.word, false);
 
       const expectedMeta = BY_KEY[res.expected];
       const fb = toolsElement.querySelector('#qt-feedback');
@@ -185,20 +217,30 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
             <p>${esc(res.note || 'Perhatikan kedudukan kata dalam kalimat.')}</p>
           </div>
           <div class="qt-fb-audio">
-            <button type="button" class="button subtle qt-audio-btn" id="qt-replay">${icon('volume')} Dengarkan</button>
+            <button type="button" class="button subtle qt-audio-btn" id="qt-replay">${icon('volume')} ${isLastWordInSentence ? 'Dengarkan kalimat' : 'Dengarkan kata'}</button>
             <button type="button" class="button subtle qt-audio-btn" id="qt-replay-slow">Lambat</button>
           </div>
         </div>
       `;
-      fb.querySelector('#qt-replay').onclick = () => playWord(res.word, false);
-      fb.querySelector('#qt-replay-slow').onclick = () => playWord(res.word, true);
+      fb.querySelector('#qt-replay').onclick = () => playWord(isLastWordInSentence ? q.sentenceText : res.word, false);
+      fb.querySelector('#qt-replay-slow').onclick = () => playWord(isLastWordInSentence ? q.sentenceText : res.word, true);
 
       const msg = toolsElement.querySelector('#qt-message');
-      if (msg) msg.textContent = res.correct ? 'أَحْسَنْتَ! Dengarkan pelafalannya lalu lanjut ke kata berikutnya.' : 'Perhatikan catatan i‘robnya sebelum melanjutkan.';
+      if (msg) {
+        msg.textContent = isLastWordInSentence
+          ? `Kalimat ke-${qIndex + 1} selesai! Simak harakat lengkapnya di atas lalu lanjut.`
+          : (res.correct ? 'أَحْسَنْتَ! Lanjut ke kata berikutnya di kalimat ini.' : 'Simak koreksi i‘robnya sebelum lanjut.');
+      }
 
       const nextBtn = toolsElement.querySelector('#qt-next');
       nextBtn.hidden = false;
-      nextBtn.textContent = index + 1 >= targets.length ? 'Lihat hasil akhir →' : 'Kata berikutnya →';
+      if (!isLastWordInSentence) {
+        nextBtn.textContent = 'Kata berikutnya →';
+      } else if (qIndex + 1 < questions.length) {
+        nextBtn.textContent = `Pertanyaan berikutnya (${qIndex + 2}/${questions.length}) →`;
+      } else {
+        nextBtn.textContent = 'Lihat hasil akhir →';
+      }
       nextBtn.focus({ preventScroll: true });
     } catch (error) {
       if (ticket !== generation) return;
@@ -211,27 +253,33 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
   }
 
   function advance() {
-    if (!answeredCurrent || busy) return;
+    if (busy || !['word_done', 'sentence_done'].includes(stepState)) return;
     audio.effect('tap');
-    index++;
-    renderActiveQuestion();
+    const q = activeQuestion();
+    if (!q) return;
+    if (stepState === 'word_done') {
+      targetIndex++;
+      renderQuestionStep();
+    } else {
+      qIndex++;
+      targetIndex = 0;
+      currentQResults = [];
+      renderQuestionStep();
+    }
   }
 
   function onKeydown(event) {
-    if (!source || !targets.length) return;
+    if (!questions.length || stepState === 'summary') return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-    if (!answeredCurrent) {
+    if (stepState === 'asking') {
       const hit = HARAKAT.find(h => h.shortcut === event.key);
       if (hit) {
         event.preventDefault();
         choose(hit.key, toolsElement.querySelector(`[data-choice="${hit.key}"]`));
       }
     } else if (event.key === 'Enter' || event.key === ' ') {
-      const summaryEl = toolsElement.querySelector('#qt-summary');
-      if (summaryEl && summaryEl.hidden) {
-        event.preventDefault();
-        advance();
-      }
+      event.preventDefault();
+      advance();
     }
   }
 
@@ -241,9 +289,9 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
         <div class="qr-top">
           <div id="qt-mascot" class="qr-mascot">${mascot('encourage')}</div>
           <div>
-            <span class="overline muted">TASYKIL I‘ROB · HARAKAT AKHIR</span>
-            <h3>Lengkapi harakat akhir</h3>
-            <p>Ketuk harakat yang tepat untuk kata yang disorot. Pelafalan Arab dan kaidah nahwunya langsung muncul.</p>
+            <span class="overline muted" id="qt-q-subtitle">TASYKIL I‘ROB · PER KALIMAT</span>
+            <h3>Lengkapi harakat akhir kalimat</h3>
+            <p>Setiap kalimat menjadi satu pertanyaan. Ketuk harakat akhir kata yang disorot untuk memunculkan suara &amp; penjelasan.</p>
           </div>
         </div>
         <div class="qr-progress-track" aria-hidden="true"><i id="qt-progress-bar"></i></div>
@@ -252,11 +300,11 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
             <span>KATA SASARAN</span>
             <strong id="qt-current-word" lang="ar" dir="rtl">—</strong>
           </div>
-          <p id="qt-message" role="status" aria-live="polite">Menyiapkan soal tasykil…</p>
+          <p id="qt-message" role="status" aria-live="polite">Menyiapkan pertanyaan…</p>
           <div id="qt-options" class="qt-options"></div>
           <div id="qt-feedback" class="qt-feedback" hidden></div>
           <div class="qt-next-row">
-            <button type="button" class="button primary" id="qt-next" hidden>Kata berikutnya →</button>
+            <button type="button" class="button primary" id="qt-next" hidden>Lanjut →</button>
           </div>
         </div>
         <div id="qt-summary" hidden></div>
@@ -265,34 +313,39 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
     toolsElement.querySelector('#qt-next').onclick = advance;
   }
 
-  async function start(text) {
+  async function startBatch(items) {
     stop();
-    source = text;
-    index = 0;
+    replayItems = [...items];
+    questions = [];
+    qIndex = 0;
+    targetIndex = 0;
     results = [];
+    currentQResults = [];
     score = 0;
     streak = 0;
     bestStreak = 0;
-    answeredCurrent = false;
+    stepState = 'asking';
     renderShell();
-    textElement.textContent = hideVowels(text.teks);
     progressElement.textContent = '';
-    helpElement.textContent = 'Kalimat tampil tanpa harakat. Tentukan harakat akhir setiap kata sasaran.';
+    helpElement.textContent = 'Setiap kalimat ditampilkan tanpa harakat sebagai satu pertanyaan. Tentukan harakat akhir tiap kata sasaran.';
 
     const ticket = generation;
     try {
-      const response = await call('qiroah:tasykilGet', { id: text.id });
+      const loaded = await Promise.all(items.map(item => call('qiroah:tasykilGet', { id: item.id })));
       if (ticket !== generation) return;
-      const data = response.tasykil;
-      targets = data?.targets || [];
-      if (!targets.length) {
+      for (const res of loaded) {
+        if (res?.tasykil?.ready) {
+          questions.push(...splitSentenceQuestions(res.tasykil));
+        }
+      }
+      if (!questions.length) {
         toolsElement.querySelector('#qt-active').hidden = true;
         toolsElement.querySelector('#qt-summary').hidden = false;
-        toolsElement.querySelector('#qt-summary').innerHTML = '<p class="muted">Bacaan ini belum memiliki target harakat akhir atau anotasi i‘rob. Pilih bacaan di bab <b>Latihan I‘rab Suara</b> atau tambahkan target melalui Ruang Admin.</p>';
+        toolsElement.querySelector('#qt-summary').innerHTML = '<p class="muted">Bacaan ini belum memiliki target harakat akhir atau anotasi i‘rob. Pilih bacaan di bab <b>Fathul Qarib · Furudhul Wudhu</b> atau <b>Latihan I‘rab Suara</b>.</p>';
         return;
       }
       window.addEventListener('keydown', onKeydown);
-      renderActiveQuestion();
+      renderQuestionStep();
     } catch (error) {
       if (ticket !== generation) return;
       const msg = toolsElement.querySelector('#qt-message');
@@ -300,13 +353,17 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
     }
   }
 
+  async function start(text) {
+    return startBatch([text]);
+  }
+
   function stop() {
     generation++;
     busy = false;
-    answeredCurrent = false;
+    stepState = 'summary';
     window.removeEventListener('keydown', onKeydown);
     audio.stopSpeech();
   }
 
-  return { start, stop };
+  return { start, startBatch, stop };
 }

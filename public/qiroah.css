@@ -117,4 +117,5 @@
 .qt-word-play{min-height:38px;padding:6px 10px;margin:0!important}
 .qt-ok-tag{color:#785a08!important}
 .qt-summary-actions{margin-top:16px}
-@media(max-width:600px){.qt-options{grid-template-columns:1fr}.qt-harakat-btn{min-height:74px;grid-template-columns:auto 1fr auto;justify-items:start;align-items:center;gap:12px;padding:12px 16px}}
+.qt-bab-start{margin:0!important;min-height:40px;font-size:13px;white-space:nowrap}
+@media(max-width:600px){.q-chapter-title{flex-wrap:wrap}.qt-bab-start{width:100%}.qt-options{grid-template-columns:1fr}.qt-harakat-btn{min-height:74px;grid-template-columns:auto 1fr auto;justify-items:start;align-items:center;gap:12px;padding:12px 16px}}

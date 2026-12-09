@@ -157,3 +157,25 @@ test('tasykil memakai target membaca dan fallback anotasi irob, lalu memeriksa p
   const derived=buildTasykilTargets(db.getQiroahText(air.id),{ready:false,targets:[]});
   assert.equal(derived.length,airTasykil.targets.length);
 });
+
+test('splitSentenceQuestions memecah teks multi-kalimat menjadi pertanyaan per kalimat dengan offset relatif tepat',async()=>{
+  const {splitSentenceQuestions}=await import('../public/qiroah-reading-text.mjs');
+  const teks='قَرَأَ الْوَلَدُ.\nفَتَحَ الْمُعَلِّمُ الْبَابَ.';
+  const w1='الْوَلَدُ',w2='الْمُعَلِّمُ',w3='الْبَابَ';
+  const qs=splitSentenceQuestions({
+    textId:99,judul:'Multi',teks,
+    targets:[
+      {id:1,start:teks.indexOf(w1),end:teks.indexOf(w1)+w1.length},
+      {id:2,start:teks.indexOf(w2),end:teks.indexOf(w2)+w2.length},
+      {id:3,start:teks.indexOf(w3),end:teks.indexOf(w3)+w3.length},
+    ],
+  });
+  assert.equal(qs.length,2);
+  assert.equal(qs[0].sentenceText,'قَرَأَ الْوَلَدُ.');
+  assert.equal(qs[0].targets.length,1);
+  assert.equal(qs[0].sentenceText.slice(qs[0].targets[0].relStart,qs[0].targets[0].relEnd),w1);
+  assert.equal(qs[1].sentenceText,'فَتَحَ الْمُعَلِّمُ الْبَابَ.');
+  assert.equal(qs[1].targets.length,2);
+  assert.equal(qs[1].sentenceText.slice(qs[1].targets[0].relStart,qs[1].targets[0].relEnd),w2);
+  assert.equal(qs[1].sentenceText.slice(qs[1].targets[1].relStart,qs[1].targets[1].relEnd),w3);
+});
