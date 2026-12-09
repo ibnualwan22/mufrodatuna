@@ -36,6 +36,16 @@ ARABIC_CONSONANTS = {
     "ه": "h", "و": "w", "ي": "y", "ة": "h",
 }
 VOWELS = {"a", "i", "u"}
+IGNORED_TOKENS = {"sil", "|", "[PAD]", "[UNK]", "$", "$$", "*", "**", "<", "<<", "^", "^^"}
+VOWEL_TOKENS = {
+    "a", "i", "u", "aa", "ii", "uu", "e", "ee", "ah",
+    "A", "I", "U", "AA", "II", "UU", "E", "EE", "AH",
+}
+SHORT_VOWEL_FAMILIES = {
+    "a": (("a", 1.0), ("A", 1.0), ("aa", 0.5), ("AA", 0.5)),
+    "i": (("i", 1.0), ("I", 1.0), ("ii", 0.5), ("II", 0.5)),
+    "u": (("u", 1.0), ("U", 1.0), ("uu", 0.5), ("UU", 0.5)),
+}
 
 
 def expected_consonants(word: str) -> str:
@@ -79,6 +89,66 @@ def short_vowel_score(posterior: dict[str, float], token: str) -> float:
     absolute = posterior[token]
     mass = sum(posterior[v] for v in ("a", "i", "u", "A", "I", "U"))
     return math.sqrt(absolute) * absolute / max(mass, 1e-6)
+
+
+def tail_vowel_decision(
+    probabilities: torch.Tensor,
+    collapsed: list[tuple[int, int]],
+    tokens: list[str],
+    token_to_id: dict[str, int],
+    similarity: float,
+) -> tuple[str | None, float]:
+    """Evaluate final short-vowel evidence over the post-consonant CTC tail window.
+
+    Greedy CTC argmax often collapses short final vowels into [PAD] or hides them
+    behind trailing breath noise. Scoring vowel mass across the frames immediately
+    following the final consonant handles soft endings without reading any key.
+    """
+    if similarity < 0.65 or probabilities.ndim != 2 or probabilities.shape[0] == 0:
+        return None, 0.0
+
+    last_cons_frame = None
+    for (_, frame), tok in zip(collapsed, tokens):
+        if tok not in IGNORED_TOKENS and tok not in VOWEL_TOKENS and not tok.startswith(("[", "<")):
+            last_cons_frame = frame
+
+    if last_cons_frame is None:
+        return None, 0.0
+
+    total_frames = int(probabilities.shape[0])
+    tail_start = min(total_frames - 1, last_cons_frame + 1)
+    tail_end = min(total_frames, tail_start + 22)
+    tail_probs = probabilities[tail_start:tail_end]
+    if tail_probs.shape[0] == 0:
+        return "none", min(similarity, 0.85)
+
+    peaks: dict[str, float] = {}
+    masses: dict[str, float] = {}
+    for vowel, members in SHORT_VOWEL_FAMILIES.items():
+        frame_scores = torch.zeros(tail_probs.shape[0], dtype=tail_probs.dtype)
+        for tok, weight in members:
+            tid = token_to_id.get(tok)
+            if tid is not None and 0 <= tid < tail_probs.shape[1]:
+                frame_scores = frame_scores + weight * tail_probs[:, tid]
+        peaks[vowel] = float(frame_scores.max().item())
+        masses[vowel] = float(frame_scores.sum().item())
+
+    best_vowel = max(masses, key=masses.get)
+    best_peak = peaks[best_vowel]
+    total_mass = sum(masses.values())
+
+    # If all short-vowel posteriors remain near zero after the last consonant,
+    # the speaker stopped on the consonant (waqf).
+    if best_peak < 0.08 or total_mass < 0.12:
+        return "none", min(similarity, 0.85)
+
+    dominance = masses[best_vowel] / max(total_mass, 1e-6)
+    if best_peak < 0.14 or dominance < 0.56:
+        return None, min(similarity, dominance * 0.5)
+
+    peak_gate = min(1.0, best_peak / 0.25)
+    confidence = min(similarity, dominance * peak_gate)
+    return best_vowel, float(max(0.0, min(1.0, confidence)))
 
 
 class AnalyzeRequest(BaseModel):
@@ -126,11 +196,11 @@ def health():
 
 def infer(audio: np.ndarray, word: str) -> dict:
     stamps = get_speech_timestamps(torch.from_numpy(audio), vad, sampling_rate=16000,
-                                  min_speech_duration_ms=120, min_silence_duration_ms=150)
+                                  min_speech_duration_ms=100, min_silence_duration_ms=150)
     if not stamps:
         return {"word_match": False, "confidence": 0.0, "ending": None}
     start = max(0, stamps[0]["start"] - 1600)
-    end = min(len(audio), stamps[-1]["end"] + 1600)
+    end = min(len(audio), stamps[-1]["end"] + 3200)
     voice = audio[start:end]
     inputs = processor(voice, sampling_rate=16000, return_tensors="pt")
     with torch.inference_mode():
@@ -144,22 +214,13 @@ def infer(audio: np.ndarray, word: str) -> dict:
             collapsed.append((token_id, position))
     tokens = processor.tokenizer.convert_ids_to_tokens([token_id for token_id, _ in collapsed])
     similarity = score_word(word, tokens)
-    ending, last_token = final_phone(tokens)
-    if ending is None or similarity < 0.7:
+    if similarity < 0.65:
         return {"word_match": False, "confidence": 0.0, "ending": None}
-    last_index = next((i for i in range(len(tokens) - 1, -1, -1) if tokens[i] == last_token), None)
-    phone_confidence = float(probabilities[collapsed[last_index][1], collapsed[last_index][0]]) if last_index is not None else 0.0
-    # CTC often puts substantial probability on blank at the exact short-vowel
-    # frame. Compare the three *heard* short-vowel candidates as well as their
-    # absolute evidence; do not compare against the admin's expected answer.
-    if ending in VOWELS and last_index is not None:
-        frame=collapsed[last_index][1]
-        posterior={v:float(probabilities[frame, processor.tokenizer.convert_tokens_to_ids(v)])
-                   for v in ("a", "i", "u", "A", "I", "U")}
-        confidence=min(similarity, short_vowel_score(posterior, last_token))
-    else:
-        confidence=min(similarity, phone_confidence)
-    # Still a heuristic score, not a calibrated probability of correctness.
+
+    token_to_id = processor.tokenizer.get_vocab()
+    ending, confidence = tail_vowel_decision(probabilities, collapsed, tokens, token_to_id, similarity)
+    if ending is None:
+        return {"word_match": False, "confidence": 0.0, "ending": None}
     return {"word_match": True, "confidence": confidence, "ending": ending}
 
 

@@ -7,6 +7,7 @@ const {join}=require('node:path');
 process.env.DB_PATH=join(mkdtempSync(join(tmpdir(),'qiroah-reading-')),'reading.db');
 const db=require('../lib/db');
 const {words,finalVowel,validateTargets,classify}=require('../lib/qiroah-reading');
+const {buildTasykilTargets,gradeTasykil}=require('../lib/qiroah-tasykil');
 const {ReadingSessions}=require('../lib/qiroah-sessions');
 
 test('target admin memakai satu kata lengkap, harakat akhir sumber, revisi, dan versi teks',()=>{
@@ -130,4 +131,29 @@ test('hasil lama setelah reset tidak dapat menimpa percobaan baru',async()=>{
     const current=sessions.get('owner',s.id);
     assert.equal(current.index,0);assert.equal(current.bytes,8000);assert.equal(current.results.length,0);
   }finally{sessions.close();}
+});
+
+test('tasykil memakai target membaca dan fallback anotasi irob, lalu memeriksa pilihan harakat',()=>{
+  const sample=db.listQiroahTexts().find(t=>t.judul==='Anak Membaca');
+  const publicTasykil=db.getQiroahTasykil(sample.id,false);
+  assert.equal(publicTasykil.ready,true);
+  assert.equal(publicTasykil.targets.length,2);
+  assert.equal(publicTasykil.targets[0].expected,undefined);
+
+  const privateTasykil=db.getQiroahTasykil(sample.id,true);
+  const first=privateTasykil.targets[0];
+  const ok=gradeTasykil(first,'u');
+  assert.equal(ok.correct,true);
+  assert.equal(ok.expected,'u');
+  const bad=gradeTasykil(first,'a');
+  assert.equal(bad.correct,false);
+  assert.throws(()=>gradeTasykil(first,'x'),/tidak valid/);
+
+  // Fallback dari anotasi i'rob (contoh: Air yang Dapat Dipakai Bersuci)
+  const air=db.listQiroahTexts().find(t=>t.judul==='Air yang Dapat Dipakai Bersuci');
+  const airTasykil=db.getQiroahTasykil(air.id,true);
+  assert.equal(airTasykil.ready,true);
+  assert.ok(airTasykil.targets.length>=3);
+  const derived=buildTasykilTargets(db.getQiroahText(air.id),{ready:false,targets:[]});
+  assert.equal(derived.length,airTasykil.targets.length);
 });

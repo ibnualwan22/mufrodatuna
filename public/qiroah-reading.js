@@ -7,7 +7,7 @@ const NAME={a:'fathah',i:'kasrah',u:'dhammah'};
 export function createReadingArena({textElement,toolsElement,progressElement,helpElement,call}){
   let source=null,config=null,session=null,stream=null,context=null,node=null,gain=null;
   let phase='idle',generation=0,seq=0,heard=false,spokenMs=0,silentMs=0,preRoll=[],sending=Promise.resolve(),assist=false;
-  let resumeToken=null,pauseRequested=false,usedHelp=false;
+  let resumeToken=null,pauseRequested=false,usedHelp=false,pttMode=true,holding=false;
   let firstResult=null,round=0;
   const rcall=(event,data={})=>call(event,data,20000);
   const message=(value)=>{const el=toolsElement.querySelector('#qr-message');if(el)el.textContent=value;};
@@ -33,8 +33,20 @@ export function createReadingArena({textElement,toolsElement,progressElement,hel
     const bar=toolsElement.querySelector('#qr-progress-bar');if(bar)bar.style.transform=`scaleX(${session.total?session.index/session.total:0})`;
     const word=toolsElement.querySelector('#qr-current-word');if(word)word.textContent=active()?hideVowels(active().word):'Selesai';
   }
+  function syncCaptureControls(){
+    const holdBtn=toolsElement.querySelector('#qr-hold');
+    const modeBox=toolsElement.querySelector('#qr-mode-switch');
+    if(!holdBtn||!modeBox)return;
+    const activePhase=['listening','feedback','processing'].includes(phase);
+    modeBox.hidden=!activePhase;
+    holdBtn.hidden=!activePhase||!pttMode;
+    holdBtn.disabled=phase!=='listening';
+    holdBtn.classList.toggle('is-holding',holding);
+    holdBtn.textContent=holding?'Lepaskan setelah selesai membaca…':'Tahan untuk membaca kata';
+    toolsElement.querySelectorAll('[data-capture-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String((btn.dataset.captureMode==='ptt')===pttMode)));
+  }
   function summary(){
-    phase='complete';assist=false;stopMic();drawText();drawProgress();toolsElement.querySelector('#qr-help-note').hidden=true;
+    phase='complete';assist=false;holding=false;stopMic();drawText();drawProgress();syncCaptureControls();toolsElement.querySelector('#qr-help-note').hidden=true;
     const list=toolsElement.querySelector('#qr-summary');list.hidden=false;
     list.innerHTML=`<h3>Hasil bacaanmu</h3><p>Harakat merah adalah bunyi yang terbaca berbeda dari acuan. Lihat catatan i‘rab, lalu coba lagi bila perlu.</p>${session.results.map(r=>`<article class="qr-summary-row"><div><span lang="ar" dir="rtl" class="qr-summary-word">${esc(hideVowels(r.word))}<span class="qr-final-mark ${r.kind==='wrong'?'qr-summary-wrong':''}">&#8205;${MARK[r.heard]||''}</span></span><b>${r.kind==='wrong'?'Perlu ditinjau':'Tepat'}</b></div><p>Bacaanmu: ${NAME[r.heard]||'belum jelas'} · Acuan: ${NAME[r.expected]||'—'}</p>${r.note?`<small>${esc(r.note)}</small>`:''}</article>`).join('')}<button type="button" class="button primary" id="qr-again">Ulangi latihan</button>`;
     round++;
@@ -51,11 +63,12 @@ export function createReadingArena({textElement,toolsElement,progressElement,hel
     setPose(toolsElement.querySelector('#qr-mascot'),'correct',true);
     message('Latihan selesai. Catatan i‘rab ada di bawah.');
   }
-  function resetCapture(){seq=0;heard=false;spokenMs=0;silentMs=0;preRoll=[];sending=Promise.resolve();}
+  function resetCapture(){seq=0;heard=false;spokenMs=0;silentMs=0;preRoll=[];holding=false;sending=Promise.resolve();syncCaptureControls();}
   function setPaused(reason){
-    phase='paused';pauseRequested=false;stream?.getTracks().forEach(track=>track.enabled=false);
+    phase='paused';pauseRequested=false;holding=false;stream?.getTracks().forEach(track=>track.enabled=false);
     const button=toolsElement.querySelector('#qr-pause');if(button){button.textContent='Lanjut';button.disabled=false;}
     const meter=toolsElement.querySelector('#qr-meter-fill');if(meter)meter.style.transform='scaleX(0)';
+    syncCaptureControls();
     message(reason);
   }
   function send(buffer){
@@ -67,7 +80,7 @@ export function createReadingArena({textElement,toolsElement,progressElement,hel
     }).catch(error=>{if(ticket===generation&&session?.attempt===attempt)setPaused(error.message+' Tekan Lanjut untuk mencoba lagi.');});
   }
   async function finishWord(){
-    if(phase!=='listening')return;phase='processing';message('Memeriksa harakat akhir…');
+    if(phase!=='listening')return;phase='processing';holding=false;syncCaptureControls();message('Memeriksa harakat akhir…');
     const ticket=generation,current=session?.attempt;
     try{
       await sending;if(phase==='paused'||ticket!==generation)return;
@@ -82,7 +95,13 @@ export function createReadingArena({textElement,toolsElement,progressElement,hel
       else if(result.kind==='wrong')message('Harakat terdengar berbeda. Kita lanjut; koreksi lengkap muncul di akhir.');
       else message('Tepat. Lanjutkan ke kata berikutnya.');
       setPose(toolsElement.querySelector('#qr-mascot'),result.kind==='correct'?'correct':'thinking');
-      phase='feedback';setTimeout(()=>{if(ticket!==generation||phase!=='feedback')return;resetCapture();phase='listening';message('Baca kata yang disorot sampai bunyi akhir, lalu beri jeda singkat.');setPose(toolsElement.querySelector('#qr-mascot'),'encourage');},result.kind==='correct'||result.kind==='wrong'?900:1300);
+      phase='feedback';syncCaptureControls();
+      setTimeout(()=>{
+        if(ticket!==generation||phase!=='feedback')return;
+        resetCapture();phase='listening';syncCaptureControls();
+        message(pttMode?'Tekan & tahan tombol untuk membaca kata yang disorot.':'Baca kata yang disorot sampai bunyi akhir, lalu beri jeda singkat.');
+        setPose(toolsElement.querySelector('#qr-mascot'),'encourage');
+      },result.kind==='correct'||result.kind==='wrong'?900:1300);
     }catch(error){if(ticket!==generation)return;setPaused(error.message+' Tekan Lanjut untuk mencoba lagi.');}
   }
   function onPcm(buffer){
@@ -91,6 +110,13 @@ export function createReadingArena({textElement,toolsElement,progressElement,hel
     let power=0;for(let i=0;i<pcm.length;i++)power+=(pcm[i]/32768)**2;
     const rms=Math.sqrt(power/pcm.length),voice=rms>0.014;
     const meter=toolsElement.querySelector('#qr-meter-fill');if(meter)meter.style.transform=`scaleX(${Math.min(1,rms*14)})`;
+    if(pttMode){
+      if(!holding){preRoll.push(buffer);if(preRoll.length>2)preRoll.shift();return;}
+      if(!heard){heard=true;for(const chunk of preRoll)send(chunk);preRoll=[];}
+      send(buffer);spokenMs+=ms;
+      if(spokenMs>=6000)finishWord();
+      return;
+    }
     if(!heard){
       if(voice){heard=true;for(const chunk of preRoll)send(chunk);preRoll=[];send(buffer);spokenMs+=ms;message('Suaramu terdengar. Bunyikan akhir kata dengan jelas.');}
       else{preRoll.push(buffer);if(preRoll.length>2)preRoll.shift();}
@@ -132,14 +158,15 @@ export function createReadingArena({textElement,toolsElement,progressElement,hel
       toolsElement.querySelector('#qr-start').hidden=true;
       toolsElement.querySelector('#qr-pause').hidden=false;
       toolsElement.querySelector('#qr-help').hidden=false;
-      drawText();drawProgress();message('Baca kata yang disorot sampai bunyi akhir, lalu beri jeda singkat.');
-    }catch(error){if(ticket!==generation)return;stopMic();phase='ready';toolsElement.querySelector('#qr-help').hidden=false;message(error.name==='NotAllowedError'?'Izin mikrofon ditolak. Kamu masih bisa latihan mandiri.':error.message);}
+      drawText();drawProgress();syncCaptureControls();
+      message(pttMode?'Tekan & tahan tombol untuk membaca kata yang disorot.':'Baca kata yang disorot sampai bunyi akhir, lalu beri jeda singkat.');
+    }catch(error){if(ticket!==generation)return;stopMic();phase='ready';toolsElement.querySelector('#qr-help').hidden=false;syncCaptureControls();message(error.name==='NotAllowedError'?'Izin mikrofon ditolak. Kamu masih bisa latihan mandiri.':error.message);}
   }
   async function pause(){if(phase==='paused'){
       if(assist)return message('Tutup acuan harakat sebelum melanjutkan.');
       phase='starting';message('Menyiapkan kata untuk dibaca ulang…');
       const ticket=generation;
-      try{if(!stream?.getAudioTracks().some(track=>track.readyState==='live')){stopMic();await startMic(ticket);if(ticket!==generation)return;}const response=await rcall('reading:resume',{id:session.id,resumeToken});if(ticket!==generation)return;session=response.session;if(session.complete){summary();return;}resetCapture();phase='listening';stream?.getTracks().forEach(track=>track.enabled=true);drawText();drawProgress();toolsElement.querySelector('#qr-pause').textContent='Jeda';message('Lanjutkan membaca kata yang disorot.');}
+      try{if(!stream?.getAudioTracks().some(track=>track.readyState==='live')){stopMic();await startMic(ticket);if(ticket!==generation)return;}const response=await rcall('reading:resume',{id:session.id,resumeToken});if(ticket!==generation)return;session=response.session;if(session.complete){summary();return;}resetCapture();phase='listening';stream?.getTracks().forEach(track=>track.enabled=true);drawText();drawProgress();syncCaptureControls();toolsElement.querySelector('#qr-pause').textContent='Jeda';message(pttMode?'Tekan & tahan tombol untuk membaca kata yang disorot.':'Lanjutkan membaca kata yang disorot.');}
       catch(error){if(ticket!==generation)return;setPaused(error.message);toolsElement.querySelector('#qr-start').hidden=false;toolsElement.querySelector('#qr-start').textContent='Mulai ulang latihan';toolsElement.querySelector('#qr-start').onclick=()=>start(source);}
       return;
     }
@@ -150,11 +177,50 @@ export function createReadingArena({textElement,toolsElement,progressElement,hel
     toolsElement.querySelector('#qr-help').textContent=assist?'Tutup acuan harakat':'Lihat acuan harakat';
     toolsElement.querySelector('#qr-help-note').hidden=!assist;drawText();
   }
+  function startHold(event){
+    if(phase!=='listening'||!pttMode||holding)return;
+    event.preventDefault();
+    holding=true;heard=false;spokenMs=0;seq=0;sending=Promise.resolve();
+    try{event.currentTarget.setPointerCapture(event.pointerId);}catch{}
+    syncCaptureControls();
+    message('Mendengarkan… bacalah kata yang disorot hingga selesai, lalu lepaskan.');
+  }
+  function endHold(){
+    if(!holding)return;
+    holding=false;
+    syncCaptureControls();
+    if(phase!=='listening')return;
+    if(spokenMs<220){
+      rcall('reading:reset',{id:session.id}).then(r=>{if(r?.session)session=r.session;}).catch(()=>{});
+      resetCapture();
+      message('Terlalu singkat. Tekan dan tahan sambil membaca kata dengan jelas.');
+      return;
+    }
+    finishWord();
+  }
+  function setCaptureMode(nextPtt){
+    if(pttMode===nextPtt)return;
+    pttMode=nextPtt;
+    holding=false;
+    if(phase==='listening'&&session){
+      rcall('reading:reset',{id:session.id}).then(r=>{if(r?.session)session=r.session;}).catch(()=>{});
+      resetCapture();
+      message(pttMode?'Mode Tekan & Tahan aktif. Tahan tombol saat membaca.':'Mode Otomatis aktif. Baca kata lalu beri jeda singkat.');
+    }
+    syncCaptureControls();
+  }
   function render(){
-    toolsElement.innerHTML=`<div class="qr-shell"><div class="qr-top"><div id="qr-mascot" class="qr-mascot">${mascot('encourage')}</div><div><span class="overline muted">LATIHAN I‘RAB SUARA</span><h3>Bunyikan akhir kata</h3><p>Satu kata yang disorot setiap giliran. Baca lalu beri jeda singkat.</p></div></div><div class="qr-current"><span>KATA SEKARANG</span><strong id="qr-current-word" lang="ar" dir="rtl">—</strong><div class="qr-meter" aria-hidden="true"><i id="qr-meter-fill"></i></div></div><div class="qr-progress-track" aria-hidden="true"><i id="qr-progress-bar"></i></div><p id="qr-message" role="status" aria-live="polite"></p><div id="qr-controls" class="qr-controls"><button type="button" class="button primary" id="qr-start" hidden>Mulai dengan mikrofon</button><button type="button" class="button subtle" id="qr-pause" hidden>Jeda</button><button type="button" class="button subtle" id="qr-help" hidden>Lihat acuan harakat</button></div><p class="qr-pilot-note">Pengenalan suara masih tahap uji. Jika hasil terasa keliru, ulangi dan periksa bersama pengajar.</p><p id="qr-help-note" class="qr-help-note" hidden>Ini acuan dari teks admin, bukan hasil deteksi suara. Penilaian dijeda selama acuan terbuka.</p><div id="qr-summary" hidden></div></div>`;
+    toolsElement.innerHTML=`<div class="qr-shell"><div class="qr-top"><div id="qr-mascot" class="qr-mascot">${mascot('encourage')}</div><div><span class="overline muted">LATIHAN I‘RAB SUARA</span><h3>Bunyikan akhir kata</h3><p>Satu kata yang disorot setiap giliran. Gunakan mode Tekan &amp; Tahan agar lebih stabil di ruangan ramai.</p></div></div><div class="qr-current"><span>KATA SEKARANG</span><strong id="qr-current-word" lang="ar" dir="rtl">—</strong><div class="qr-meter" aria-hidden="true"><i id="qr-meter-fill"></i></div></div><div class="qr-progress-track" aria-hidden="true"><i id="qr-progress-bar"></i></div><div id="qr-mode-switch" class="qr-mode-switch" hidden><button type="button" class="qr-mode-pill" data-capture-mode="ptt" aria-pressed="true">Tekan &amp; Tahan</button><button type="button" class="qr-mode-pill" data-capture-mode="auto" aria-pressed="false">Otomatis (Jeda)</button></div><p id="qr-message" role="status" aria-live="polite"></p><div id="qr-controls" class="qr-controls"><button type="button" class="button primary" id="qr-hold" hidden>Tahan untuk membaca kata</button><button type="button" class="button primary" id="qr-start" hidden>Mulai dengan mikrofon</button><button type="button" class="button subtle" id="qr-pause" hidden>Jeda</button><button type="button" class="button subtle" id="qr-help" hidden>Lihat acuan harakat</button></div><p class="qr-pilot-note">Pengenalan suara masih tahap uji. Jika hasil terasa keliru, ulangi atau coba Game Tasykil I‘rob.</p><p id="qr-help-note" class="qr-help-note" hidden>Ini acuan dari teks admin, bukan hasil deteksi suara. Penilaian dijeda selama acuan terbuka.</p><div id="qr-summary" hidden></div></div>`;
     toolsElement.querySelector('#qr-start').onclick=begin;
     toolsElement.querySelector('#qr-pause').onclick=pause;
     toolsElement.querySelector('#qr-help').onclick=help;
+    const holdBtn=toolsElement.querySelector('#qr-hold');
+    holdBtn.addEventListener('pointerdown',startHold);
+    holdBtn.addEventListener('pointerup',endHold);
+    holdBtn.addEventListener('pointercancel',endHold);
+    toolsElement.querySelectorAll('[data-capture-mode]').forEach(btn=>{
+      btn.onclick=()=>setCaptureMode(btn.dataset.captureMode==='ptt');
+    });
   }
   async function start(text,keepFirstResult=false){
     if(!keepFirstResult){firstResult=null;round=0;}
@@ -171,6 +237,6 @@ export function createReadingArena({textElement,toolsElement,progressElement,hel
     }catch(error){if(ticket!==generation)return;phase='manual';toolsElement.querySelector('#qr-start').hidden=true;toolsElement.querySelector('#qr-help').hidden=false;message('Pemeriksaan suara belum tersedia. Kamu tetap dapat membaca mandiri dan melihat acuan harakat.');}
   }
   function disconnect(){if(!session||phase==='complete'||phase==='idle')return;generation++;setPaused('Koneksi terputus. Hasil sebelumnya tersimpan sementara; tekan Lanjut saat terhubung kembali.');}
-  function stop(){generation++;phase='idle';stopMic();if(session?.id)rcall('reading:cancel',{id:session.id,resumeToken}).catch(()=>{});session=null;resumeToken=null;config=null;assist=false;pauseRequested=false;usedHelp=false;}
+  function stop(){generation++;phase='idle';holding=false;stopMic();if(session?.id)rcall('reading:cancel',{id:session.id,resumeToken}).catch(()=>{});session=null;resumeToken=null;config=null;assist=false;pauseRequested=false;usedHelp=false;}
   return {start,stop,disconnect};
 }

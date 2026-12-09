@@ -13,6 +13,7 @@ const { Server } = require("socket.io");
 const { isCorrect } = require("./lib/normalize");
 const db = require("./lib/db");
 const qiroah = require('./lib/qiroah');
+const { gradeTasykil } = require('./lib/qiroah-tasykil');
 const { ReadingSessions } = require('./lib/qiroah-sessions');
 
 const app = express();
@@ -432,6 +433,12 @@ io.on("connection", (socket) => {
   publicQiroah('qiroah:list', () => ({ texts: db.listQiroahTexts() }));
   publicQiroah('qiroah:get', ({ id }) => ({ text: db.getQiroahText(id) }));
   publicQiroah('qiroah:readingGet', ({ id }) => ({ reading: db.getQiroahReading(id) }));
+  publicQiroah('qiroah:tasykilGet', ({ id }) => ({ tasykil: db.getQiroahTasykil(id, false) }));
+  publicQiroah('qiroah:tasykilCheck', ({ id, targetId, choice }) => {
+    const tasykil = db.getQiroahTasykil(id, true);
+    const target = tasykil.targets.find((item) => item.id === targetId);
+    return { result: gradeTasykil(target, choice) };
+  });
 
   /* ---------- materi baru: Nadzom, Shorof, Ilal (publik: baca saja) ---------- */
   const publicMateri = (event, fn) => socket.on(event, (args, cb) => {
