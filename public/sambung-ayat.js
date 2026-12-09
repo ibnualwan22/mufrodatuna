@@ -1,4 +1,4 @@
-import { $, esc, memory } from './learn-shared.js';
+import { $, esc, memory, BASE } from './learn-shared.js';
 
 const PROGRESS_KEY = 'mufrodat.sambung.ayahProgress';
 const CHUNK_SIZE = 10;
@@ -168,7 +168,7 @@ async function maybePrefetchMore() {
   const nextStart = passage.endAyah + 1;
   const nextEnd = Math.min(passage.surah.count, nextStart + CHUNK_SIZE - 1);
   try {
-    const more = await fetchJson(`/api/sambung-ayat/passage?surah=${currentSurah}&start=${nextStart}&end=${nextEnd}&cont=1`);
+    const more = await fetchJson(`${BASE}/api/sambung-ayat/passage?surah=${currentSurah}&start=${nextStart}&end=${nextEnd}&cont=1`);
     if (!passage || passage.surah.id !== currentSurah || passage.endAyah >= nextEnd) return;
     for (const v of more.verses) passage.verses.push(v);
     passage.endAyah = more.endAyah;
@@ -185,7 +185,7 @@ async function maybePrefetchMore() {
 async function startSurahPassage(surahId, start, end) {
   root.innerHTML = '<p class="muted" style="padding:20px">Menyiapkan ayat…</p>';
   try {
-    const data = await fetchJson(`/api/sambung-ayat/passage?surah=${surahId}&start=${start}&end=${end}`);
+    const data = await fetchJson(`${BASE}/api/sambung-ayat/passage?surah=${surahId}&start=${start}&end=${end}`);
     initSession(data);
   } catch (e) {
     root.innerHTML = `<div class="state-panel"><p>${esc(e.message)}</p><button class="button subtle" id="sa-err-back">Kembali</button></div>`;
@@ -197,7 +197,7 @@ async function startRandomPassage() {
   root.innerHTML = '<p class="muted" style="padding:20px">Mengacak ayat…</p>';
   try {
     const q = new URLSearchParams({ scope: randomScope, exclude: lastRandomRef });
-    const data = await fetchJson(`/api/sambung-ayat/random?${q}`);
+    const data = await fetchJson(`${BASE}/api/sambung-ayat/random?${q}`);
     lastRandomRef = `${data.surah.id}:${data.startAyah}`;
     initSession(data);
   } catch (e) {
@@ -360,7 +360,7 @@ function renderArena() {
 async function boot() {
   root.innerHTML = '<p class="muted" style="padding:20px">Memuat daftar surah…</p>';
   try {
-    const data = await fetchJson('/api/sambung-ayat/catalog');
+    const data = await fetchJson(`${BASE}/api/sambung-ayat/catalog`);
     surahs = data.surahs || [];
     renderPicker();
   } catch (e) {
