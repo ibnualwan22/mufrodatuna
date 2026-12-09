@@ -5,6 +5,10 @@ const HARAKAT = [
   { key: 'a', mark: '\u064E', sample: '\u0640\u064E', name: 'Fathah', irob: 'Nashab', shortcut: '1' },
   { key: 'i', mark: '\u0650', sample: '\u0640\u0650', name: 'Kasrah', irob: 'Jar', shortcut: '2' },
   { key: 'u', mark: '\u064F', sample: '\u0640\u064F', name: 'Dhammah', irob: 'Rafa\u2018', shortcut: '3' },
+  { key: '0', mark: '\u0652', sample: '\u0640\u0652', name: 'Sukun', irob: 'Jazm / Mati', shortcut: '4' },
+  { key: 'an', mark: '\u064B', sample: '\u0640\u064B', name: 'Fathatain', irob: 'Tanwin', shortcut: '5' },
+  { key: 'in', mark: '\u064D', sample: '\u0640\u064D', name: 'Kasratain', irob: 'Tanwin', shortcut: '6' },
+  { key: 'un', mark: '\u064C', sample: '\u0640\u064C', name: 'Dhammatain', irob: 'Tanwin', shortcut: '7' },
 ];
 const BY_KEY = Object.fromEntries(HARAKAT.map(h => [h.key, h]));
 
@@ -13,8 +17,8 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
   let questions = [];
   let qIndex = 0;
   let targetIndex = 0;
-  let results = []; // results across all questions
-  let currentQResults = []; // results inside current sentence question
+  let results = [];
+  let currentQResults = [];
   let score = 0;
   let streak = 0;
   let bestStreak = 0;
@@ -41,11 +45,8 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
       html += esc(hideVowels(q.sentenceText.slice(cursor, target.relStart)));
       const res = doneMap.get(target.id);
       const selected = stepState === 'asking' && activeTarget()?.id === target.id;
-      const shownMark = res ? BY_KEY[res.expected]?.mark || '' : '';
-      const markSpan = res
-        ? `<span class="qr-heard-mark ${res.correct ? '' : 'is-wrong'}" role="img" aria-label="Harakat ${BY_KEY[res.expected]?.name || ''}">&#8205;${shownMark}</span>`
-        : '';
-      html += `<span class="qr-word ${selected ? 'is-active' : ''} ${res ? 'is-done' : ''} ${res && !res.correct ? 'has-error' : ''}" ${selected ? 'aria-current="step"' : ''}>${esc(hideVowels(q.sentenceText.slice(target.relStart, target.relEnd)))}${markSpan}</span>`;
+      const wordDisplay = res ? res.word : hideVowels(q.sentenceText.slice(target.relStart, target.relEnd));
+      html += `<span class="qr-word ${selected ? 'is-active' : ''} ${res ? 'is-done' : ''} ${res && !res.correct ? 'has-error' : ''}" ${selected ? 'aria-current="step"' : ''}>${esc(wordDisplay)}</span>`;
       cursor = target.relEnd;
     }
     html += esc(hideVowels(q.sentenceText.slice(cursor)));
@@ -291,7 +292,7 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
           <div>
             <span class="overline muted" id="qt-q-subtitle">TASYKIL I‘ROB · PER KALIMAT</span>
             <h3>Lengkapi harakat akhir kalimat</h3>
-            <p>Setiap kalimat menjadi satu pertanyaan. Ketuk harakat akhir kata yang disorot untuk memunculkan suara &amp; penjelasan.</p>
+            <p>Semua kata berharakat dalam kalimat menjadi soal. Ketuk harakat akhir kata yang disorot untuk memunculkan suara &amp; penjelasan.</p>
           </div>
         </div>
         <div class="qr-progress-track" aria-hidden="true"><i id="qt-progress-bar"></i></div>
@@ -327,7 +328,7 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
     stepState = 'asking';
     renderShell();
     progressElement.textContent = '';
-    helpElement.textContent = 'Setiap kalimat ditampilkan tanpa harakat sebagai satu pertanyaan. Tentukan harakat akhir tiap kata sasaran.';
+    helpElement.textContent = 'Setiap kalimat ditampilkan tanpa harakat sebagai satu pertanyaan. Tentukan harakat akhir tiap kata.';
 
     const ticket = generation;
     try {
@@ -341,7 +342,7 @@ export function createTasykilArena({ textElement, toolsElement, progressElement,
       if (!questions.length) {
         toolsElement.querySelector('#qt-active').hidden = true;
         toolsElement.querySelector('#qt-summary').hidden = false;
-        toolsElement.querySelector('#qt-summary').innerHTML = '<p class="muted">Bacaan ini belum memiliki target harakat akhir atau anotasi i‘rob. Pilih bacaan di bab <b>Fathul Qarib · Furudhul Wudhu</b> atau <b>Latihan I‘rab Suara</b>.</p>';
+        toolsElement.querySelector('#qt-summary').innerHTML = '<p class="muted">Bacaan ini belum memiliki kata berharakat akhir untuk dilatih.</p>';
         return;
       }
       window.addEventListener('keydown', onKeydown);

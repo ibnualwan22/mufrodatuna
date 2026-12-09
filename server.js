@@ -17,7 +17,13 @@ const { gradeTasykil } = require('./lib/qiroah-tasykil');
 const { ReadingSessions } = require('./lib/qiroah-sessions');
 
 const app = express();
-app.use(express.static("public"));
+app.use(express.static("public", {
+  setHeaders: (res, filePath) => {
+    if (/\.(html|js|mjs|css)$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "no-cache");
+    }
+  },
+}));
 
 /* Endpoint bantu pelafalan Arab (fallback jika browser tidak punya voice ar-SA lokal) */
 app.get("/api/tts", (req, res) => {

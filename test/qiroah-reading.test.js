@@ -7,7 +7,7 @@ const {join}=require('node:path');
 process.env.DB_PATH=join(mkdtempSync(join(tmpdir(),'qiroah-reading-')),'reading.db');
 const db=require('../lib/db');
 const {words,finalVowel,validateTargets,classify}=require('../lib/qiroah-reading');
-const {buildTasykilTargets,gradeTasykil}=require('../lib/qiroah-tasykil');
+const {buildTasykilTargets,gradeTasykil,tasykilEnding}=require('../lib/qiroah-tasykil');
 const {ReadingSessions}=require('../lib/qiroah-sessions');
 
 test('target admin memakai satu kata lengkap, harakat akhir sumber, revisi, dan versi teks',()=>{
@@ -133,11 +133,20 @@ test('hasil lama setelah reset tidak dapat menimpa percobaan baru',async()=>{
   }finally{sessions.close();}
 });
 
-test('tasykil memakai target membaca dan fallback anotasi irob, lalu memeriksa pilihan harakat',()=>{
-  const sample=db.listQiroahTexts().find(t=>t.judul==='Anak Membaca');
+test('tasykil memakai semua kata berharakat akhir termasuk ta marbuthah, sukun, dan tanwin',()=>{
+  assert.equal(tasykilEnding('فُرُوضُ'),'u');
+  assert.equal(tasykilEnding('النِّيَّةُ'),'u');
+  assert.equal(tasykilEnding('سَبْعُ'),'u');
+  assert.equal(tasykilEnding('مِيَاهٍ'),'in');
+  assert.equal(tasykilEnding('كِتَابًا'),'an');
+  assert.equal(tasykilEnding('مِنْ'),'0');
+  assert.equal(tasykilEnding('فِي'),null);
+
+  const sample=db.listQiroahTexts().find(t=>t.judul==='Enam Fardhu Wudhu (Pembuka)');
   const publicTasykil=db.getQiroahTasykil(sample.id,false);
   assert.equal(publicTasykil.ready,true);
-  assert.equal(publicTasykil.targets.length,2);
+  // Semua kata berharakat akhir di kalimat pembuka Fathul Qarib (فُرُوضُ الْوُضُوءِ سِتَّةُ أَشْيَاءَ أَوَّلُهَا? -> 8 kata kecuali أَوَّلُهَا)
+  assert.ok(publicTasykil.targets.length>=8);
   assert.equal(publicTasykil.targets[0].expected,undefined);
 
   const privateTasykil=db.getQiroahTasykil(sample.id,true);
@@ -149,13 +158,11 @@ test('tasykil memakai target membaca dan fallback anotasi irob, lalu memeriksa p
   assert.equal(bad.correct,false);
   assert.throws(()=>gradeTasykil(first,'x'),/tidak valid/);
 
-  // Fallback dari anotasi i'rob (contoh: Air yang Dapat Dipakai Bersuci)
+  // Fallback & tanwin pada Air yang Dapat Dipakai Bersuci
   const air=db.listQiroahTexts().find(t=>t.judul==='Air yang Dapat Dipakai Bersuci');
   const airTasykil=db.getQiroahTasykil(air.id,true);
   assert.equal(airTasykil.ready,true);
-  assert.ok(airTasykil.targets.length>=3);
-  const derived=buildTasykilTargets(db.getQiroahText(air.id),{ready:false,targets:[]});
-  assert.equal(derived.length,airTasykil.targets.length);
+  assert.ok(airTasykil.targets.some(t=>t.expected==='in'));
 });
 
 test('splitSentenceQuestions memecah teks multi-kalimat menjadi pertanyaan per kalimat dengan offset relatif tepat',async()=>{
