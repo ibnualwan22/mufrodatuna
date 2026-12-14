@@ -2,27 +2,139 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffcd39">
 <title>Mufrodatuna — Main, belajar, bisa.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="learn.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="learn.css?v=3">
 </head><body>
 <a class="skip-link" href="#main">Langsung ke isi</a>
+
+<!-- ==================== LANDING PAGE (BELUM LOGIN) ==================== -->
+<div id="landing-view" class="landing-view" hidden>
+  <header class="landing-header">
+    <a href="./" class="brand"><span class="brand-mark" aria-hidden="true">م</span><span>mufrodatuna<span class="brand-dot">.</span><small>MAIN, BELAJAR, BISA.</small></span></a>
+    <div class="landing-header-actions">
+      <a id="landing-siakad-link" class="button subtle landing-btn-sm" href="/santri/login">Portal SIAKAD</a>
+      <button id="landing-open-login" class="button dark landing-btn-sm">Masuk Santri <span data-icon="arrow"></span></button>
+    </div>
+  </header>
+
+  <section class="landing-hero">
+    <div class="landing-hero-copy">
+      <span class="overline"><i class="tiny-dot"></i> RUANG BELAJAR INTERAKTIF MARKAZ ARABIYAH</span>
+      <h1>Belajar Bahasa Arab.<br><span>Jadi Petualangan Seru.</span></h1>
+      <p>Latihan mufrodat, ta’birot, pola kalimat, analisis qiroah, sambung ayat, hingga nadzom &amp; shorof — otomatis disesuaikan dengan program belajarmu di SIAKAD.</p>
+      <div class="landing-cta-row">
+        <button id="landing-hero-login" class="button dark">Masuk dengan NIS <span data-icon="arrow"></span></button>
+        <a id="landing-hero-siakad" class="button subtle" href="/santri/login">Masuk lewat SIAKAD</a>
+      </div>
+      <div class="landing-trust-pills">
+        <span><i class="tiny-dot"></i> Otomatis sesuai program SIAKAD</span>
+        <span><i class="tiny-dot"></i> Terhubung bank materi Roblox</span>
+        <span><i class="tiny-dot"></i> Sambung Ayat 114 Surah</span>
+      </div>
+    </div>
+    <div class="landing-hero-art">
+      <span class="hero-greeting" lang="ar" dir="rtl">أَهْلًا وَسَهْلًا!</span>
+      <div id="landing-mascot-hero" class="landing-mascot-main"></div>
+      <span class="hero-spark one" data-icon="spark"></span>
+      <span class="hero-spark two" data-icon="spark"></span>
+      <span class="hero-orbit"></span>
+    </div>
+  </section>
+
+  <section class="landing-cast">
+    <div class="landing-section-head">
+      <span class="overline muted">TEMAN BELAJARMU SETIAP HARI</span>
+      <h2>Kenapa seru belajar di Mufrodatuna?</h2>
+    </div>
+    <div class="landing-feature-grid">
+      <article class="landing-feature-card" style="--card-tint:#fff6db">
+        <div class="landing-pose" id="landing-pose-encourage"></div>
+        <span class="overline muted">MUFRODAT &amp; TA’BIROT</span>
+        <h3>Hafal lebih cepat, tanpa bosan</h3>
+        <p>Pilih makna, pasangkan kartu, dengarkan pelafalan, susun kata, dan sambung percakapan harian sesuai bab programmu.</p>
+      </article>
+      <article class="landing-feature-card" style="--card-tint:#eef4e8">
+        <div class="landing-pose" id="landing-pose-thinking"></div>
+        <span class="overline muted">QIROAH, SHOROF &amp; I‘LAL</span>
+        <h3>Pahami struktur &amp; bacaan kitab</h3>
+        <p>Tebak harakat akhir, bedah kedudukan kata, jadi detektif analisis i‘rob, sampai lengkapi tabel tasrif dan langkah i‘lal.</p>
+      </article>
+      <article class="landing-feature-card" style="--card-tint:#edf3f8">
+        <div class="landing-pose" id="landing-pose-correct"></div>
+        <span class="overline muted">TAHFIDZ GLOBAL</span>
+        <h3>Sambung Ayat Al-Qur’an</h3>
+        <p>Tersedia untuk seluruh santri dari semua program: pilih surah pilihanmu atau tantang hafalan dengan mode ayat acak.</p>
+      </article>
+      <article class="landing-feature-card" style="--card-tint:#f3edf8">
+        <div class="landing-pose" id="landing-pose-complete"></div>
+        <span class="overline muted">TERHUBUNG SIAKAD</span>
+        <h3>Materi pas dengan kelasmu</h3>
+        <p>Begitu masuk dengan NIS atau dari Portal SIAKAD, materi dan daftar permainan otomatis menyesuaikan periode aktifmu.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="landing-login-band" id="landing-login-section">
+    <div class="landing-login-card">
+      <div class="landing-login-copy">
+        <span class="overline"><i class="tiny-dot"></i> KHUSUS SANTRI MARKAZ ARABIYAH</span>
+        <h2>Siap mulai latihan hari ini?</h2>
+        <p>Masukkan <strong>NIS santri</strong> kamu untuk langsung membuka materi sesuai program aktifmu, atau masuk otomatis melalui Portal SIAKAD.</p>
+      </div>
+      <form id="landing-login-form" class="landing-login-form">
+        <label for="landing-nis-input">Nomor Induk Santri (NIS)</label>
+        <div class="landing-input-row">
+          <input id="landing-nis-input" name="nis" type="text" inputmode="numeric" autocomplete="username" placeholder="Contoh: 20260123" required>
+          <button type="submit" class="button primary" id="landing-login-submit">Masuk <span data-icon="arrow"></span></button>
+        </div>
+        <p id="landing-login-error" class="inline-error" role="alert" hidden></p>
+        <small class="muted">Sudah login di Portal SIAKAD? Muat ulang halaman ini atau buka lewat menu Mufrodatuna di SIAKAD untuk masuk otomatis.</small>
+      </form>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <span data-icon="heart"></span>
+    <span>Markaz Arabiyah · Tempat kecil untuk tumbuh, satu kata setiap hari.</span>
+    <span lang="ar" dir="rtl">مُفْرَدَاتُنَا</span>
+  </footer>
+</div>
+
+<!-- ==================== LOADING GATE ==================== -->
+<div id="boot-screen" class="boot-screen">
+  <div class="boot-card">
+    <span class="brand-mark" aria-hidden="true">م</span>
+    <p>Menyiapkan ruang belajarmu…</p>
+  </div>
+</div>
+
+<!-- ==================== RUANG BELAJAR SANTRI (SUDAH LOGIN) ==================== -->
+<div id="app-shell" hidden>
 <aside class="sidebar"><a href="./" class="brand"><span class="brand-mark" aria-hidden="true">م</span><span>mufrodatuna<span class="brand-dot">.</span><small>MAIN, BELAJAR, BISA.</small></span></a>
 <nav aria-label="Navigasi utama"><button class="nav-button active" data-nav="home" aria-label="Ayo belajar"><span data-icon="compass"></span><span>Ayo belajar</span><i class="nav-dot"></i></button><button class="nav-button" data-nav="progress" aria-label="Perjalananku"><span data-icon="flag"></span><span>Perjalananku</span></button><button class="nav-button" id="settings-button" aria-label="Pengaturan"><span data-icon="settings"></span><span>Pengaturan</span></button></nav>
-<div class="sidebar-note"><span data-icon="spark"></span><p>Satu kata hari ini.<br>Bekal untuk esok hari.</p><span lang="ar" dir="rtl">خُطْوَةً بِخُطْوَةٍ</span></div><a class="admin-link" href="admin.html"><span data-icon="sliders"></span> Ruang admin <span>↗</span></a></aside>
-<main id="main" tabindex="-1"><header class="topbar"><span class="breadcrumb">Ruang belajar <span>/</span> <b id="page-label">Permainan</b></span><div class="top-actions"><span class="xp-pill"><span data-icon="spark"></span><b id="total-xp">0</b> XP</span><button class="icon-button" id="quick-sound" aria-label="Matikan efek suara" aria-pressed="false"><span data-icon="volume"></span></button><span class="profile-dot" aria-label="Profil lokal">م</span></div></header>
+<div class="sidebar-note"><span data-icon="spark"></span><p>Satu kata hari ini.<br>Bekal untuk esok hari.</p><span lang="ar" dir="rtl">خُطْوَةً بِخُطْوَةٍ</span></div>
+<div class="sidebar-account">
+  <a id="portal-siakad-link" class="admin-link" href="/santri/dashboard"><span data-icon="home"></span> Portal SIAKAD <span>↗</span></a>
+  <button id="logout-button" class="admin-link logout-btn" type="button"><span data-icon="close"></span> Keluar <span></span></button>
+</div>
+</aside>
+<main id="main" tabindex="-1"><header class="topbar"><span class="breadcrumb">Ruang belajar <span>/</span> <b id="page-label">Permainan</b></span><div class="top-actions"><span id="program-badge" class="program-pill" hidden></span><span class="xp-pill"><span data-icon="spark"></span><b id="total-xp">0</b> XP</span><button class="icon-button" id="quick-sound" aria-label="Matikan efek suara" aria-pressed="false"><span data-icon="volume"></span></button><span class="profile-dot" id="profile-dot" aria-label="Profil santri">م</span></div></header>
 <section id="home-view" class="screen">
-<div class="welcome-banner"><div class="welcome-copy"><span class="overline"><i class="tiny-dot"></i> BAHASA ARAB, LEBIH DEKAT</span><h1>Sedikit belajar.<br><span>Banyak bisa.</span></h1><p>Kata baru, percakapan baru.<br>Mulai petualangan kecilmu hari ini.</p><button class="button dark" id="recommended">Mulai petualangan <span data-icon="arrow"></span></button></div><div class="hero-art"><span class="hero-greeting" lang="ar" dir="rtl">أَهْلًا وَسَهْلًا!</span><div id="welcome-mascot"></div><span class="hero-spark one" data-icon="spark"></span><span class="hero-spark two" data-icon="spark"></span><span class="hero-orbit"></span></div></div>
+<div class="welcome-banner"><div class="welcome-copy"><span class="overline" id="welcome-overline"><i class="tiny-dot"></i> BAHASA ARAB, LEBIH DEKAT</span><h1 id="welcome-heading">Sedikit belajar.<br><span>Banyak bisa.</span></h1><p id="welcome-subtitle">Kata baru, percakapan baru.<br>Mulai petualangan kecilmu hari ini.</p><button class="button dark" id="recommended">Mulai petualangan <span data-icon="arrow"></span></button></div><div class="hero-art"><span class="hero-greeting" lang="ar" dir="rtl">أَهْلًا وَسَهْلًا!</span><div id="welcome-mascot"></div><span class="hero-spark one" data-icon="spark"></span><span class="hero-spark two" data-icon="spark"></span><span class="hero-orbit"></span></div></div>
 <button id="resume" class="resume-bar" hidden><span data-icon="play"></span><span><b>Lanjutkan latihanmu</b><small id="resume-name">Petualanganmu menunggu.</small></span><span data-icon="arrow"></span></button>
-<div class="section-heading"><div><span class="overline muted">BELAJAR DENGAN CARA SERU</span><h2>Mau main apa hari ini?</h2></div><span class="section-note">Sedikit demi sedikit, jadi bisa.</span></div>
-<div class="category-tabs" role="group" aria-label="Kategori materi"><button data-category="mufrodat" aria-pressed="true" class="active"><span data-icon="book"></span>Mufrodat <small>Kosakata</small></button><button data-category="tabirot" aria-pressed="false"><span data-icon="chat"></span>Ta’birot <small>Ungkapan</small></button><button data-category="uslub" aria-pressed="false"><span data-icon="blocks"></span>Uslub <small>Pola kalimat</small></button><button data-category="qiroah" aria-pressed="false"><span data-icon="book"></span>Qiroah <small>Analisis bacaan</small></button><button data-category="tahfidz" aria-pressed="false"><span data-icon="book"></span>Tahfidz <small>Sambung ayat</small></button><button data-category="nadzom" aria-pressed="false"><span data-icon="book"></span>Nadzom <small>Imrithi</small></button><button data-category="shorof" aria-pressed="false"><span data-icon="blocks"></span>Shorof <small>Tasrif</small></button><button data-category="ilal" aria-pressed="false"><span data-icon="spark"></span>Ilal <small>Langkah i‘lal</small></button></div>
+<div class="section-heading"><div><span class="overline muted">BELAJAR DENGAN CARA SERU</span><h2>Mau main apa hari ini?</h2></div><span class="section-note" id="program-note">Materi disesuaikan dengan program aktifmu.</span></div>
+<div class="category-tabs" id="category-tabs" role="group" aria-label="Kategori materi"><button data-category="mufrodat" aria-pressed="true" class="active"><span data-icon="book"></span>Mufrodat <small>Kosakata</small></button><button data-category="tabirot" aria-pressed="false"><span data-icon="chat"></span>Ta’birot <small>Ungkapan</small></button><button data-category="uslub" aria-pressed="false"><span data-icon="blocks"></span>Uslub <small>Pola kalimat</small></button><button data-category="qiroah" aria-pressed="false"><span data-icon="book"></span>Qiroah <small>Analisis bacaan</small></button><button data-category="tahfidz" aria-pressed="false"><span data-icon="book"></span>Tahfidz <small>Sambung ayat</small></button><button data-category="nadzom" aria-pressed="false"><span data-icon="book"></span>Nadzom <small>Imrithi</small></button><button data-category="shorof" aria-pressed="false"><span data-icon="blocks"></span>Shorof <small>Tasrif</small></button><button data-category="ilal" aria-pressed="false"><span data-icon="spark"></span>Ilal <small>Langkah i‘lal</small></button></div>
 <div id="catalog-status" class="state-panel" role="status">Menyiapkan permainanmu…</div><div id="games" class="game-grid"></div>
-<div class="section-heading theme-heading"><div><span class="overline muted">MULAI DARI YANG DEKAT</span><h2>Jelajahi tema</h2></div><span class="tiny-label" id="theme-count"></span></div><div id="themes" class="theme-grid"></div>
-<footer class="home-footer"><span data-icon="heart"></span> Tempat kecil untuk tumbuh, satu kata setiap hari.<span>مُفْرَدَاتُنَا</span><a href="admin.html">Admin</a></footer></section>
+<div class="section-heading theme-heading"><div><span class="overline muted">MULAI DARI YANG DEKAT</span><h2>Jelajahi tema</h2></div><div class="theme-controls"><div id="akbarnas-filter" class="akbarnas-filter" hidden></div><span class="tiny-label" id="theme-count"></span></div></div><div id="themes" class="theme-grid"></div>
+<footer class="home-footer"><span data-icon="heart"></span> Tempat kecil untuk tumbuh, satu kata setiap hari.<span>مُفْرَدَاتُنَا</span></footer></section>
 <section id="progress-view" class="screen" hidden><div class="section-heading"><div><span class="overline muted">SETIAP LANGKAH BERARTI</span><h1>Perjalananmu</h1><p class="muted">Kemajuan tersimpan di browser pada perangkat ini.</p></div></div><div id="history"></div></section>
 <section id="lesson-view" class="screen lesson" hidden><div class="lesson-header"><button class="icon-button" id="exit-lesson" aria-label="Keluar dari latihan"><span data-icon="close"></span></button><div class="lesson-progress" role="progressbar" aria-label="Progres latihan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="lesson-fill"></div></div><span id="lesson-count" class="lesson-count"></span></div><div class="lesson-heading"><span class="overline" id="lesson-mode"></span><h1 id="lesson-title" tabindex="-1"></h1></div><div class="guide-row"><div id="lesson-mascot"></div><p class="speech-bubble" id="guide-copy">Kita coba bersama, ya.</p></div><div id="question-area"></div><p id="lesson-error" class="inline-error" role="alert" hidden></p><div class="lesson-footer"><div id="feedback" class="feedback-panel" role="status" aria-live="polite"><span class="feedback-symbol"></span><div><b id="feedback-title">Tidak perlu terburu-buru.</b><p id="feedback-copy">Setiap percobaan adalah bagian dari belajar.</p></div></div><button class="button primary" id="check-answer" disabled>Periksa jawaban <span data-icon="check"></span></button></div></section>
 <section id="result-view" class="screen" hidden><div class="result-layout"><div id="result-mascot"></div><span class="overline">SATU LANGKAH LEBIH MAJU</span><h1>Latihan selesai!</h1><p id="result-description"></p><div id="result-stats" class="result-stats"></div><div id="review-list"></div><div class="result-actions"><button id="review-button" class="button primary" hidden>Latih kembali yang sulit <span data-icon="refresh"></span></button><button id="again-button" class="button primary">Main sekali lagi <span data-icon="refresh"></span></button><button id="back-home" class="button subtle">Pilih permainan lain <span data-icon="arrow"></span></button></div><small class="muted">Kemajuan disimpan di perangkat ini.</small></div></section>
 </main>
+</div>
+
+<dialog id="login-dialog"><div class="dialog-heading"><div><span class="overline muted">MASUK SANTRI</span><h2>Masuk dengan NIS</h2></div><button class="icon-button" data-close="login-dialog" aria-label="Tutup"><span data-icon="close"></span></button></div><p class="muted">Masukkan NIS kamu yang terdaftar di SIAKAD Markaz Arabiyah.</p><form id="modal-login-form" class="modal-login-form"><label for="modal-nis-input">Nomor Induk Santri (NIS)</label><input id="modal-nis-input" name="nis" type="text" inputmode="numeric" autocomplete="username" placeholder="Contoh: 20260123" required><p id="modal-login-error" class="inline-error" role="alert" hidden></p><button type="submit" class="button primary" id="modal-login-submit">Masuk ke ruang belajar <span data-icon="arrow"></span></button></form></dialog>
 <dialog id="theme-dialog"><div class="dialog-heading"><div><span class="overline muted">LANGKAH PERTAMA</span><h2 id="theme-dialog-title">Pilih tema latihan</h2></div><button class="icon-button" data-close="theme-dialog" aria-label="Tutup"><span data-icon="close"></span></button></div><p class="muted" id="theme-dialog-copy"></p><div id="theme-options" class="theme-options"></div><p id="start-error" class="inline-error" role="alert" hidden></p></dialog>
 <dialog id="settings-dialog"><div class="dialog-heading"><h2>Buat dirimu nyaman</h2><button class="icon-button" data-close="settings-dialog" aria-label="Tutup"><span data-icon="close"></span></button></div><label class="setting-row"><span><b>Efek suara</b><small>Bunyi tombol dan perayaan kecil.</small></span><input type="checkbox" id="setting-sfx" role="switch"></label><label class="setting-row"><span><b>Pelafalan Arab</b><small>Aktifkan tombol dengarkan pada soal.</small></span><input type="checkbox" id="setting-speech" role="switch"></label><label class="setting-row"><span><b>Kurangi gerakan</b><small>Transisi lebih tenang. Pengaturan perangkat juga dihormati.</small></span><input type="checkbox" id="setting-motion" role="switch"></label><p class="setting-note">Pengaturan dan kemajuan disimpan di browser ini.</p></dialog>
 <dialog id="exit-dialog"><div class="exit-art" data-icon="flag"></div><h2>Istirahat sebentar?</h2><p>Latihan ini dapat dilanjutkan dari beranda selama sesi masih tersedia.</p><div class="dialog-actions"><button id="stay-lesson" class="button primary">Lanjut belajar</button><button id="confirm-exit" class="button subtle">Kembali ke beranda</button></div></dialog>
-<div id="celebration" aria-hidden="true"></div><link rel="stylesheet" href="qiroah.css"><link rel="stylesheet" href="quran.css"><script type="module" src="learn-app.js?v=2"></script>
+<div id="celebration" aria-hidden="true"></div><link rel="stylesheet" href="qiroah.css"><link rel="stylesheet" href="quran.css"><script type="module" src="learn-app.js?v=3"></script>
 </body></html>

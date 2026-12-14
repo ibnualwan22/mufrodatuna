@@ -9,7 +9,6 @@ export const qiroahGames = {
   reading: {name:'Latihan Membaca (Suara)', tag:'BUNYIKAN AKHIR KATA', description:'Baca kata yang disorot lewat mikrofon. Lihat bunyi akhir yang terdengar dan pelajari i‘rabnya.', bg:'#edf3f8', ink:'#789cb6'},
 };
 
-// Illustrations use the same paper tiles, soft colors and outline weight as the other games.
 function illustration(mode) {
   if (mode==='quran') return '<div class="q-card-book">'+icon('book')+'</div><span class="q-card-badge">'+icon('compass')+'</span>';
   if (mode==='tasykil') return '<div class="q-card-word" lang="ar" dir="rtl">الْكِتَابُ</div><span class="q-card-label">ـَ · ـِ · ـُ</span><span class="q-card-badge">'+icon('volume')+'</span>';
@@ -19,6 +18,9 @@ function illustration(mode) {
   return '<div class="q-card-book">'+icon('book')+'</div><span class="q-card-voice">'+icon('volume')+'</span>';
 }
 
-export function qiroahCards() {
-  return Object.entries(qiroahGames).map(([mode,g])=>`<a class="game-card qiroah-game-card" href="${mode==='quran'?'qiroah-quran.html':`qiroah.html?mode=${mode}`}" data-qiroah-game="${mode}" style="--art-bg:${g.bg};--art-ink:${g.ink}"><div class="game-art q-card-art q-card-art-${mode}" aria-hidden="true">${illustration(mode)}</div><small>${g.tag}</small><h3>${g.name}</h3><p>${g.description}</p><div class="game-bottom"><span>${icon('book')} ${mode==='quran'?'Pilih ayat':'Pilih bacaan'}</span><span class="go">${icon('arrow')}</span></div></a>`).join('');
+export function qiroahCards(allowedModes = null) {
+  const allowed = Array.isArray(allowedModes) && allowedModes.length ? new Set(allowedModes) : null;
+  return Object.entries(qiroahGames)
+    .filter(([mode]) => !allowed || allowed.has(mode))
+    .map(([mode,g])=>`<a class="game-card qiroah-game-card" href="${mode==='quran'?'qiroah-quran.html':`qiroah.html?mode=${mode}`}" data-qiroah-game="${mode}" style="--art-bg:${g.bg};--art-ink:${g.ink}"><div class="game-art q-card-art q-card-art-${mode}" aria-hidden="true">${illustration(mode)}</div><small>${g.tag}</small><h3>${g.name}</h3><p>${g.description}</p><div class="game-bottom"><span>${icon('book')} ${mode==='quran'?'Pilih ayat':'Pilih bacaan'}</span><span class="go">${icon('arrow')}</span></div></a>`).join('');
 }

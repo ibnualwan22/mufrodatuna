@@ -1,7 +1,7 @@
 {
-  "name": "sprint-mufrodat",
-  "version": "0.1.0",
-  "description": "Game Sprint 60 Detik — lomba mufrodat bahasa Arab multipemain (prototipe)",
+  "name": "mufrodatuna",
+  "version": "1.0.0",
+  "description": "Mufrodatuna — Web Game Pembelajaran Bahasa Arab Markaz Arabiyah (terintegrasi SIAKAD & CMS)",
   "main": "server.js",
   "private": true,
   "scripts": {
@@ -9,8 +9,7 @@
     "dev": "node --watch server.js",
     "speech:setup": "bash scripts/setup-qiroah-speech.sh",
     "speech": "bash scripts/start-qiroah-speech.sh",
-    "test": "node --test --test-concurrency=1 test/learning.test.js test/qiroah.test.js test/qiroah-reading.test.js test/quran.test.js test/materi.test.js",
-    "test:legacy": "node test/simulate.js"
+    "test": "node --test --test-concurrency=1 test/integration.test.js"
   },
   "dependencies": {
     "express": "^4.19.2",
