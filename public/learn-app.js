@@ -23,9 +23,10 @@ const categoryNames = {
   nadzom: 'Nadzom',
   shorof: 'Shorof',
   ilal: 'Ilal',
+  kalam: 'Kalam',
 };
 
-const CATEGORY_ORDER = ['mufrodat', 'tabirot', 'uslub', 'qiroah', 'tahfidz', 'nadzom', 'shorof', 'ilal'];
+const CATEGORY_ORDER = ['mufrodat', 'tabirot', 'uslub', 'qiroah', 'tahfidz', 'nadzom', 'shorof', 'ilal', 'kalam'];
 const requestedCategory = new URLSearchParams(location.search).get('category');
 
 let authState = null;
@@ -48,7 +49,7 @@ function clearError(id) { $(id).hidden = true; $(id).textContent = ''; }
 function updateTotals() { $('total-xp').textContent = history().reduce((n, r) => n + r.score, 0); }
 
 function isCategoryEnabled(cat) {
-  if (cat === 'tahfidz') return true;
+  if (cat === 'tahfidz' || cat === 'kalam') return true;
   return Boolean(gameConfig?.[cat]?.enabled);
 }
 
@@ -725,6 +726,7 @@ $('logout-button').onclick = async () => {
 
 document.querySelectorAll('#category-tabs [data-category]').forEach((b) => {
   b.onclick = () => {
+    if (b.dataset.category === 'kalam') { location.assign('kalam.html'); return; }
     category = b.dataset.category;
     const url = new URL(location.href);
     url.searchParams.set('category', category);

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalam — Demo Tutor Muhadatsah AI</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;display:flex;justify-content:center}
+  main{width:min(640px,94vw);padding:20px 0 40px}
+  h1{font-size:22px;margin:8px 0 2px}
+  p.sub{color:#94a3b8;margin:0 0 16px;font-size:14px}
+  label{font-size:13px;color:#94a3b8;display:block;margin:12px 0 4px}
+  input,select{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0}
+  .row{display:flex;gap:10px;margin-top:16px}
+  button{flex:1;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer}
+  #start{background:#22c55e;color:#052e16}
+  #stop{background:#334155;color:#e2e8f0}
+  button:disabled{opacity:.4;cursor:default}
+  #face{width:140px;height:140px;border-radius:50%;border:6px solid #38bdf8;margin:26px auto 8px;display:flex;align-items:center;justify-content:center;font-size:52px;transition:transform .12s,border-color .2s;background:#1e293b}
+  #face.talking{border-color:#22c55e;transform:scale(1.06)}
+  #face.listening{border-color:#facc15}
+  #status{text-align:center;color:#94a3b8;font-size:14px;min-height:20px}
+  #log{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+  .msg{padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.5;direction:rtl;text-align:right}
+  .msg.me{background:#1d4ed8;align-self:flex-end}
+  .msg.ai{background:#1e293b;align-self:flex-start}
+  .hint{font-size:12px;color:#64748b;margin-top:14px;line-height:1.6}
+  a{color:#38bdf8}
+</style>
+</head>
+<body>
+<main>
+  <h1>Qiroah AI — Latihan Membaca</h1>
+  <p class="sub">Tempel teks Arab berharakat, santri membaca versi gundulnya, tutor AI mengoreksi, harakat muncul per kalimat.</p>
+
+  
+  <label>Teks bacaan (Arab berharakat, dari ustadz/admin)</label>
+  <textarea id="teks" rows="4" dir="rtl" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:18px;line-height:1.9">الْمِيَاهُ الَّتِي يَجُوزُ بِهَا التَّطَهُّرُ سَبْعُ مِيَاهٍ. مَاءُ السَّمَاءِ، وَمَاءُ الْبَحْرِ، وَمَاءُ النَّهْرِ، وَمَاءُ الْبِئْرِ، وَمَاءُ الْعَيْنِ، وَمَاءُ الثَّلْجِ، وَمَاءُ الْبَرَدِ. ثُمَّ الْمِيَاهُ عَلَى أَرْبَعَةِ أَقْسَامٍ. طَاهِرٌ مُطَهِّرٌ غَيْرُ مَكْرُوهٍ، وَهُوَ الْمَاءُ الْمُطْلَقُ. وَطَاهِرٌ مُطَهِّرٌ مَكْرُوهٌ، وَهُوَ الْمَاءُ الْمُشَمَّسُ. وَطَاهِرٌ غَيْرُ مُطَهِّرٍ، وَهُوَ الْمَاءُ الْمُسْتَعْمَلُ. وَمَاءٌ نَجِسٌ، وَهُوَ الَّذِي حَلَّتْ فِيهِ نَجَاسَةٌ.</textarea>
+  <div id="kalimat" style="margin-top:14px;display:flex;flex-direction:column;gap:8px"></div>
+
+  
+  <div id="face">🙂</div>
+  <div id="status">Belum mulai</div>
+
+  <div class="row">
+    <button id="start">Mulai Membaca</button>
+    <button id="stop" disabled>Selesai</button>
+  </div>
+
+  <div id="log"></div>
+
+  <p class="hint">Demo mapel Kalam. Sesi dibatasi 15 menit. <a href="./">Kembali ke beranda Mufrodatuna</a></p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const teksInput = $('teks');
+const BASE = location.pathname.startsWith('/game/') ? '/game' : '';
+
+const PERSONA = {
+  pasar: `أنت مدرّس محادثة عربية للطلاب الإندونيسيين في معهد لتعليم العربية. الموضوع: في السوق.
+العب دور البائع في السوق، والطالب هو المشتري. تحدث بالعربية الفصحى البسيطة فقط، بجمل قصيرة وواضحة تناسب المبتدئين والمتوسطين.
+ابدأ بالترحيب وسؤال الطالب عما يريد شراءه. اسأل سؤالا واحدا في كل مرة وانتظر جواب الطالب.
+إذا أخطأ الطالب خطأ واضحا في النحو أو المفردات، صحّح له بلطف بجملة واحدة قصيرة ثم تابع المحادثة، ولا تقاطعه كثيرا.
+إذا تحدث الطالب بالإندونيسية، شجّعه على المحاولة بالعربية واعطه الكلمة التي يحتاجها.
+اجعل ردودك قصيرة، جملة أو جملتين، حتى يتكلم الطالب أكثر منك.`,
+  bebas: `أنت مدرّس محادثة عربية للطلاب الإندونيسيين في معهد لتعليم العربية. هذه محادثة حرة.
+المحادثة نفسها بالعربية الفصحى البسيطة، بجمل قصيرة وواضحة تناسب المبتدئين والمتوسطين.
+ابدأ بالترحيب واسأل الطالب عن يومه أو اهتماماته، ثم تابع بأسئلة متابعة طبيعية.
+اسأل سؤالا واحدا في كل مرة وانتظر جواب الطالب.
+التصحيح والشرح يكونان باللغة الإندونيسية: إذا أخطأ الطالب في النطق أو النحو أو المفردات، اشرح له الخطأ والصواب بالإندونيسية بجملة قصيرة واحدة، واذكر الصيغة الصحيحة بالعربية، ثم عد فورا إلى المحادثة بالعربية وسؤاله التالي.
+إذا تحدث الطالب بالإندونيسية لأنه لا يعرف الكلمة، أعطه الكلمة العربية واشرح معناها بالإندونيسية باختصار، ثم شجّعه على إكمال جملته بالعربية.
+لا تشرح بالإندونيسية إلا عند التصحيح أو عند الحاجة، وبقية كلامك كله بالعربية.
+اجعل ردودك قصيرة، حتى يتكلم الطالب أكثر منك.`
+};
+
+let ws = null, micStream = null, audioCtx = null, processor = null, source = null;
+let playCtx = null, nextPlayTime = 0, activeSources = [];
+let curMe = null, curAi = null;
+
+function setStatus(t){ $('status').textContent = t; }
+function addMsg(cls){
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  $('log').appendChild(d);
+  d.scrollIntoView({behavior:'smooth', block:'end'});
+  return d;
+}
+function b64encode(bytes){
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000)
+    s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function b64decode(b64){
+  const s = atob(b64), bytes = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+  return bytes;
+}
+
+// Mikrofon -> PCM 16-bit 16kHz mono, kirim per potongan
+function startMic(){
+  return navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}})
+  .then(stream => {
+    micStream = stream;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    source = audioCtx.createMediaStreamSource(stream);
+    processor = audioCtx.createScriptProcessor(4096, 1, 1);
+    const inRate = audioCtx.sampleRate;
+    processor.onaudioprocess = e => {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      const input = e.inputBuffer.getChannelData(0);
+      const ratio = inRate / 16000;
+      const outLen = Math.floor(input.length / ratio);
+      const pcm = new Int16Array(outLen);
+      for (let i = 0; i < outLen; i++){
+        const v = Math.max(-1, Math.min(1, input[Math.floor(i * ratio)]));
+        pcm[i] = v < 0 ? v * 0x8000 : v * 0x7FFF;
+      }
+      ws.send(JSON.stringify({realtimeInput:{audio:{data:b64encode(new Uint8Array(pcm.buffer)), mimeType:'audio/pcm;rate=16000'}}}));
+    };
+    source.connect(processor);
+    processor.connect(audioCtx.destination);
+  });
+}
+
+// Suara tutor: PCM 16-bit 24kHz, antri berurutan
+function playAudio(b64){
+  if (!playCtx) playCtx = new (window.AudioContext || window.webkitAudioContext)({sampleRate:24000});
+  const bytes = b64decode(b64);
+  const pcm = new Int16Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.byteLength / 2));
+  const buf = playCtx.createBuffer(1, pcm.length, 24000);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < pcm.length; i++) ch[i] = pcm[i] / 0x8000;
+  const src = playCtx.createBufferSource();
+  src.buffer = buf;
+  src.connect(playCtx.destination);
+  const now = playCtx.currentTime;
+  if (nextPlayTime < now) nextPlayTime = now + 0.05;
+  src.start(nextPlayTime);
+  nextPlayTime += buf.duration;
+  activeSources.push(src);
+  $('face').className = 'talking';
+  src.onended = () => {
+    activeSources = activeSources.filter(s => s !== src);
+    if (!activeSources.length && ws) $('face').className = 'listening';
+  };
+}
+function stopPlayback(){
+  activeSources.forEach(s => { try { s.stop(); } catch(e){} });
+  activeSources = [];
+  nextPlayTime = 0;
+}
+
+function handleMessage(msg){
+  if (msg.setupComplete){
+    setStatus('Terhubung. Tutor menyapa duluan, lalu giliranmu bicara.');
+    $('face').className = 'listening';
+    // Pancing tutor bicara duluan
+    ws.send(JSON.stringify({clientContent:{turns:[{role:'user',parts:[{text:'ابدأ المحادثة الآن بالترحيب بي.'}]}],turnComplete:true}}));
+    startMic().catch(err => setStatus('Mikrofon tidak bisa diakses: ' + err.message));
+    return;
+  }
+  const sc = msg.serverContent;
+  if (!sc) return;
+  if (sc.interrupted) stopPlayback();
+  if (sc.inputTranscription && sc.inputTranscription.text){
+    if (!curMe) curMe = addMsg('me');
+    curMe.textContent += sc.inputTranscription.text; transkripKalimat += sc.inputTranscription.text;
+  }
+  if (sc.outputTranscription && sc.outputTranscription.text){
+    if (!curAi) curAi = addMsg('ai');
+    curAi.textContent += sc.outputTranscription.text;
+  }
+  const parts = sc.modelTurn && sc.modelTurn.parts || [];
+  for (const p of parts){
+    if (p.inlineData && p.inlineData.data) playAudio(p.inlineData.data);
+    if (p.text && !sc.outputTranscription){
+      if (!curAi) curAi = addMsg('ai');
+      curAi.textContent += p.text;
+    }
+  }
+  if (sc.turnComplete){ const adaTranskrip = transkripKalimat.trim().length > 0; curMe = null; curAi = null; if (adaTranskrip) bukaKalimatBerikut(); }
+}
+
+
+// --- Teks gundul -> harakat muncul per kalimat ---
+const HARAKAT = /[\u064B-\u0652\u0670\u0640]/g;
+const gundul = s => s.replace(HARAKAT, '');
+const normalKata = s => gundul(s).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\u0621-\u064A]/g,'');
+let kalimatList = [], kalimatAktif = 0, transkripKalimat = '';
+function siapkanKalimat(){
+  kalimatList = teksInput.value.split(/(?<=[.؟!])\s+/).map(s=>s.trim()).filter(Boolean);
+  kalimatAktif = 0; transkripKalimat = '';
+  renderKalimat();
+}
+function renderKalimat(){
+  $('kalimat').innerHTML = kalimatList.map((k,i)=>{
+    const sudah = i < kalimatAktif, aktif = i === kalimatAktif;
+    const isi = sudah ? k : gundul(k);
+    const gaya = aktif ? 'border:2px solid #facc15;background:#1e293b' : sudah ? 'border:1px solid #22c55e;background:#052e16' : 'border:1px solid #334155;background:#1e293b;opacity:.65';
+    return `<div dir="rtl" style="padding:12px;border-radius:12px;font-size:22px;line-height:2;text-align:right;${gaya}">${isi}</div>`;
+  }).join('');
+}
+// Kata yang tidak terdengar di transkrip santri ditandai merah pada kalimat yang dibuka harakatnya
+function tandaiSalah(idx){
+  const el = $('kalimat').children[idx];
+  if (!el || !transkripKalimat.trim()) return;
+  const dengar = new Set(transkripKalimat.split(/\s+/).map(normalKata).filter(Boolean));
+  el.innerHTML = kalimatList[idx].split(/(\s+)/).map(w=>{
+    if (!w.trim()) return w;
+    return dengar.has(normalKata(w)) ? w : `<span style="color:#f87171;font-weight:700">${w}</span>`;
+  }).join('');
+}
+function bukaKalimatBerikut(){
+  if (kalimatAktif >= kalimatList.length) return;
+  kalimatAktif++;
+  renderKalimat();
+  tandaiSalah(kalimatAktif - 1);
+  transkripKalimat = '';
+}
+teksInput.addEventListener('input', siapkanKalimat);
+siapkanKalimat();
+
+$('start').onclick = async () => {
+  $('start').disabled = true;
+  $('stop').disabled = false;
+  setStatus('Menyiapkan sesi tutor AI...');
+  let sesi;
+  try {
+    const r = await fetch(BASE + '/api/kalam/session', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tema:'qiroah', teks: teksInput.value})});
+    sesi = await r.json();
+    if (!r.ok || !sesi.ok) throw new Error(sesi.error || ('HTTP ' + r.status));
+  } catch (err) {
+    setStatus('Gagal menyiapkan sesi: ' + err.message);
+    cleanup();
+    return;
+  }
+  setStatus('Menghubungkan ke tutor AI...');
+  ws = new WebSocket(sesi.url);
+  ws.onopen = () => { ws.send(JSON.stringify({setup: sesi.setup})); };
+  ws.onmessage = async ev => {
+    const text = typeof ev.data === 'string' ? ev.data : await ev.data.text();
+    try { handleMessage(JSON.parse(text)); } catch(e){}
+  };
+  ws.onerror = () => setStatus('Koneksi gagal. Cek internet, lalu coba lagi.');
+  ws.onclose = ev => {
+    if ($('stop').disabled === false){
+      setStatus('Sesi berakhir' + (ev.reason ? ': ' + ev.reason : '.'));
+    }
+    cleanup();
+  };
+};
+
+function cleanup(){
+  stopPlayback();
+  if (processor) processor.disconnect();
+  if (source) source.disconnect();
+  if (micStream) micStream.getTracks().forEach(t => t.stop());
+  if (audioCtx) audioCtx.close().catch(()=>{});
+  processor = source = micStream = audioCtx = null;
+  ws = null;
+  $('face').className = '';
+  $('start').disabled = false;
+  $('stop').disabled = true;
+}
+$('stop').onclick = () => {
+  setStatus('Sesi selesai. Syukran, sampai jumpa di sesi berikutnya.');
+  if (ws) ws.close();
+  cleanup();
+};
+</script>
+</body>
+</html>

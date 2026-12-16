@@ -18,6 +18,7 @@ const { ReadingSessions } = require('./lib/qiroah-sessions');
 const { createSiakadAuth } = require('./lib/siakad-auth');
 const { createCmsClient } = require('./lib/cms-client');
 const cmsMateri = require('./lib/cms-materi-adapter');
+const { registerKalam } = require('./lib/kalam');
 
 function createApp(deps = {}) {
   const siakadAuth = deps.siakadAuth || createSiakadAuth();
@@ -37,6 +38,7 @@ function createApp(deps = {}) {
 
   const app = express();
   app.use(express.json({ limit: '64kb' }));
+  registerKalam(app);
 
   // Pensiunkan panel admin lokal -> arahkan ke CMS Pusat Materi
   app.get(['/admin.html', '/legacy-admin.html'], (_req, res) => {
