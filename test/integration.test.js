@@ -72,10 +72,11 @@ const MOCK_CMS_BUNDLE = {
         mufrodat: { enabled: true, modes: ['choice', 'arrange'] },
         tabirot: { enabled: false, modes: [] },
         uslub: { enabled: false, modes: [] },
-        qiroah: { enabled: true, modes: ['explore', 'tasykil'] },
+        qiroah: { enabled: true, modes: ['explore', 'tasykil', 'reading'] },
         nadzom: { enabled: false, modes: [] },
         shorof: { enabled: false, modes: [] },
         ilal: { enabled: false, modes: [] },
+        kalam: { enabled: false, modes: [] },
       },
     },
     {
@@ -96,6 +97,7 @@ const MOCK_CMS_BUNDLE = {
         nadzom: { enabled: true, modes: ['lanjutkan'] },
         shorof: { enabled: false, modes: [] },
         ilal: { enabled: false, modes: [] },
+        kalam: { enabled: true, modes: ['tema', 'bebas', 'koreksi'] },
       },
     },
     {
@@ -116,6 +118,7 @@ const MOCK_CMS_BUNDLE = {
         nadzom: { enabled: false, modes: [] },
         shorof: { enabled: true, modes: ['tabel'] },
         ilal: { enabled: false, modes: [] },
+        kalam: { enabled: true, modes: ['tema', 'bebas', 'koreksi'] },
       },
     },
   ],
@@ -140,7 +143,7 @@ const MOCK_CMS_BUNDLE = {
       id: 501,
       program_id: 10,
       judul: 'Bacaan Idad',
-      teks: 'كَتَبَ الطَّالِبُ الدَّرْسَ.',
+      teks: 'كَتَبَ الطَّالِبُ الدَّرْسَ. قَرَأَ الْمُدَرِّسُ الْكِتَابَ.',
       bab: 'Bab 1',
       urutan: 1,
       versi: 1,
@@ -175,6 +178,34 @@ const MOCK_CMS_BUNDLE = {
     },
   ],
   ilal: { groups: [], rules: [] },
+  kalam: [
+    {
+      id: 701,
+      program_id: 21,
+      title: 'Di Pasar (B1)',
+      title_arab: 'فِي السُّوقِ',
+      description: 'Belanja buah di pasar',
+      role_ai: 'البائع في السوق',
+      role_santri: 'المشتري',
+      level: 'pemula',
+      target_vocab: 'بِكَمْ هَذَا، أُرِيدُ',
+      custom_instruction: '',
+      sort_order: 1,
+    },
+    {
+      id: 702,
+      program_id: 22,
+      title: 'Di Klinik (B2)',
+      title_arab: 'فِي الْعِيَادَةِ',
+      description: 'Berobat di klinik',
+      role_ai: 'الطبيب',
+      role_santri: 'المريض',
+      level: 'menengah',
+      target_vocab: 'أَشْعُرُ بِأَلَمٍ، صُدَاعٌ',
+      custom_instruction: '',
+      sort_order: 1,
+    },
+  ],
 };
 
 describe('Mufrodatuna — Integrasi SIAKAD, CMS & Penjagaan Akbarnas B1/B2', () => {
@@ -182,6 +213,7 @@ describe('Mufrodatuna — Integrasi SIAKAD, CMS & Penjagaan Akbarnas B1/B2', () 
   let baseUrl;
   let cmsFailMode = false;
   let cmsFetchCount = 0;
+  let lastMintedSetup = null;
   const snapshotPath = path.join(os.tmpdir(), `mufrodatuna-test-cache-${Date.now()}.json`);
 
   before(async () => {
@@ -241,6 +273,10 @@ describe('Mufrodatuna — Integrasi SIAKAD, CMS & Penjagaan Akbarnas B1/B2', () 
       cmsClient,
       cmsPublicUrl: 'https://cms.markazarabiyah.site',
       siakadPublicUrl: 'https://siakad.markazarabiyah.site',
+      kalamTokenMinter: async (setup) => {
+        lastMintedSetup = setup;
+        return 'auth_tokens/mock-ephemeral-token';
+      },
     });
     server = instance.server;
 
@@ -438,5 +474,169 @@ describe('Mufrodatuna — Integrasi SIAKAD, CMS & Penjagaan Akbarnas B1/B2', () 
     const data = await res.json();
     assert.equal(data.chapters.length, 1);
     cmsFailMode = false;
+  });
+
+  it('Kalam & Qiroah AI menolak pengunjung belum login dengan 401', async () => {
+    const r1 = await fetch(`${baseUrl}/api/kalam/themes`);
+    assert.equal(r1.status, 401);
+    const r2 = await fetch(`${baseUrl}/api/kalam/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'bebas' }),
+    });
+    assert.equal(r2.status, 401);
+    const r3 = await fetch(`${baseUrl}/api/kalam/qiroah-reveal`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ qiroahTextId: 501, sentenceIndex: 0 }),
+    });
+    assert.equal(r3.status, 401);
+  });
+
+  it('Kalam memfilter tema per program, menjaga Akbarnas B1/B2, dan mendukung Mode Koreksi', async () => {
+    // 1. Idad (Kalam dimatikan) -> enabled=false & 403 saat mulai sesi
+    const idad = await loginAs('1001');
+    const idadThemes = await fetch(`${baseUrl}/api/kalam/themes`, {
+      headers: { Cookie: idad.cookie },
+    }).then((r) => r.json());
+    assert.equal(idadThemes.enabled, false);
+    const idadBlocked = await fetch(`${baseUrl}/api/kalam/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: idad.cookie },
+      body: JSON.stringify({ mode: 'bebas' }),
+    });
+    assert.equal(idadBlocked.status, 403);
+
+    // 2. Akbarnas B1 hanya melihat tema B1 (701), diblokir mengakses tema B2 (702)
+    const b1 = await loginAs('2001');
+    const b1Themes = await fetch(`${baseUrl}/api/kalam/themes`, {
+      headers: { Cookie: b1.cookie },
+    }).then((r) => r.json());
+    assert.equal(b1Themes.enabled, true);
+    assert.deepEqual(b1Themes.themes.map((t) => t.id), [701]);
+
+    const b1BlockedB2 = await fetch(`${baseUrl}/api/kalam/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: b1.cookie },
+      body: JSON.stringify({ mode: 'tema', themeId: 702 }),
+    });
+    assert.equal(b1BlockedB2.status, 403);
+
+    const b1OkTema = await fetch(`${baseUrl}/api/kalam/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: b1.cookie },
+      body: JSON.stringify({ mode: 'tema', themeId: 701 }),
+    });
+    assert.equal(b1OkTema.status, 200);
+    const b1TemaData = await b1OkTema.json();
+    assert.equal(b1TemaData.ok, true);
+    assert.equal(b1TemaData.setup.systemInstruction, undefined); // tidak bocor ke browser
+    assert.ok(lastMintedSetup.systemInstruction.parts[0].text.includes('Di Pasar (B1)'));
+
+    // 3. Mode Koreksi (Terjemah Lisan & Dialog Berkoreksi)
+    const kor1 = await fetch(`${baseUrl}/api/kalam/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: b1.cookie },
+      body: JSON.stringify({ mode: 'koreksi_terjemah', level: 'menengah' }),
+    });
+    assert.equal(kor1.status, 200);
+    assert.ok(lastMintedSetup.systemInstruction.parts[0].text.includes('TANTANGAN TERJEMAH LISAN'));
+    assert.ok(lastMintedSetup.systemInstruction.parts[0].text.includes('MENENGAH'));
+
+    const kor2 = await fetch(`${baseUrl}/api/kalam/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: b1.cookie },
+      body: JSON.stringify({ mode: 'koreksi_dialog', level: 'pemula' }),
+    });
+    assert.equal(kor2.status, 200);
+    assert.ok(lastMintedSetup.systemInstruction.parts[0].text.includes('DIALOG BERKOREKSI AKTIF'));
+
+    // 4. Akbarnas B2 melihat tema B1 DAN B2 sekaligus
+    const b2 = await loginAs('2002');
+    const b2Themes = await fetch(`${baseUrl}/api/kalam/themes`, {
+      headers: { Cookie: b2.cookie },
+    }).then((r) => r.json());
+    assert.deepEqual(b2Themes.themes.map((t) => t.id), [701, 702]);
+    const b2OkTema = await fetch(`${baseUrl}/api/kalam/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: b2.cookie },
+      body: JSON.stringify({ mode: 'tema', themeId: 702 }),
+    });
+    assert.equal(b2OkTema.status, 200);
+  });
+
+  it('Qiroah AI hanya mengirim teks gundul, mengunci tool calling di server, dan reveal Opsi B aman per program', async () => {
+    const idad = await loginAs('1001');
+    const b1 = await loginAs('2001');
+
+    // Mulai sesi Qiroah AI untuk bacaan milik Idad (501)
+    const sesiRes = await fetch(`${baseUrl}/api/kalam/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: idad.cookie },
+      body: JSON.stringify({ mode: 'qiroah', qiroahTextId: 501 }),
+    });
+    assert.equal(sesiRes.status, 200);
+    const sesi = await sesiRes.json();
+    assert.equal(sesi.qiroah.total, 2);
+    // Pastikan TIDAK ADA harakat bocor pada kalimatGundul maupun setup browser
+    for (const k of sesi.qiroah.kalimatGundul) {
+      assert.equal(/[\u064B-\u065F\u0670]/.test(k), false, `Harakat tidak boleh bocor: ${k}`);
+    }
+    assert.equal(sesi.setup.systemInstruction, undefined);
+    assert.equal(sesi.setup.tools, undefined);
+    // Pastikan tools Gemini Live terkunci di server saat mint token
+    const fnNames = (lastMintedSetup.tools?.[0]?.functionDeclarations || []).map((f) => f.name);
+    assert.deepEqual(fnNames, ['minta_ulangi_kalimat', 'lanjut_kalimat_berikutnya']);
+
+    // Reveal Opsi B per kalimat & rangkuman lengkap untuk pemilik program
+    const rev0 = await fetch(`${baseUrl}/api/kalam/qiroah-reveal`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: idad.cookie },
+      body: JSON.stringify({ qiroahTextId: 501, sentenceIndex: 0 }),
+    }).then((r) => r.json());
+    assert.equal(rev0.ok, true);
+    assert.equal(rev0.vocalized, 'كَتَبَ الطَّالِبُ الدَّرْسَ.');
+
+    const revAll = await fetch(`${baseUrl}/api/kalam/qiroah-reveal`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: idad.cookie },
+      body: JSON.stringify({ qiroahTextId: 501, all: true }),
+    }).then((r) => r.json());
+    assert.equal(revAll.ok, true);
+    assert.equal(revAll.sentences.length, 2);
+
+    // Santri program lain (Akbarnas B1) ditolak 403 baik pada session maupun reveal
+    const b1Sesi = await fetch(`${baseUrl}/api/kalam/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: b1.cookie },
+      body: JSON.stringify({ mode: 'qiroah', qiroahTextId: 501 }),
+    });
+    assert.equal(b1Sesi.status, 403);
+
+    const b1Rev = await fetch(`${baseUrl}/api/kalam/qiroah-reveal`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: b1.cookie },
+      body: JSON.stringify({ qiroahTextId: 501, sentenceIndex: 0 }),
+    });
+    assert.equal(b1Rev.status, 403);
+  });
+
+  it('harakat-diff menandai kesalahan harakat merah pada bacaan santri & reveal Opsi B', async () => {
+    const diff = await import('../public/harakat-diff.js');
+    assert.equal(diff.hasHarakatDiff('الْمِيَاهُ', 'الْمِيَاهِ'), true);
+    assert.equal(diff.hasHarakatDiff('الْمِيَاهُ', 'الْمِيَاهُ'), false);
+
+    const mistakes = [{ kata_benar: 'الْمِيَاهُ', dibaca_santri: 'الْمِيَاهِ', alasan: 'Mubtada dibaca dhommah' }];
+    const gundulClue = diff.renderGundulWithClue('المياه سبع مياه.', mistakes);
+    assert.ok(gundulClue.includes('qai-clue-word'));
+    assert.equal(/[\u064B-\u065F\u0670]/.test(gundulClue), false);
+
+    const studentHtml = diff.renderStudentReadingHtml('الْمِيَاهِ سَبْعُ مِيَاهٍ', mistakes);
+    assert.ok(studentHtml.includes('<span class="qai-err-word"'));
+    assert.ok(studentHtml.includes('الْمِيَاهِ'));
+
+    const revealHtml = diff.renderVocalizedRevealHtml('الْمِيَاهُ سَبْعُ مِيَاهٍ.', mistakes);
+    assert.ok(revealHtml.includes('<span class="qai-reveal-err"'));
+    assert.ok(revealHtml.includes('الْمِيَاهُ'));
   });
 });

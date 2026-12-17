@@ -4,6 +4,7 @@ import { nadzomCards } from './nadzom-catalog.js';
 import { shorofCards } from './shorof-catalog.js';
 import { ilalCards } from './ilal-catalog.js';
 import { tahfidzCards } from './sambung-catalog.js';
+import { kalamCards } from './kalam-catalog.js';
 
 const games = {
   choice: { name: 'Pilih Makna', tag: 'KENALI KATA', description: 'Satu kata, satu makna. Seberapa banyak yang kamu tahu?', bg: '#fff6db', ink: '#a18736', art: 'choice' },
@@ -49,7 +50,7 @@ function clearError(id) { $(id).hidden = true; $(id).textContent = ''; }
 function updateTotals() { $('total-xp').textContent = history().reduce((n, r) => n + r.score, 0); }
 
 function isCategoryEnabled(cat) {
-  if (cat === 'tahfidz' || cat === 'kalam') return true;
+  if (cat === 'tahfidz') return true;
   return Boolean(gameConfig?.[cat]?.enabled);
 }
 
@@ -151,13 +152,18 @@ function renderAkbarnasFilter(allChaptersForCategory) {
 function renderCatalog() {
   renderCategoryTabs();
   const isQiroah = category === 'qiroah';
-  const isMateri = category === 'nadzom' || category === 'shorof' || category === 'ilal' || category === 'tahfidz';
+  const isMateri = category === 'nadzom' || category === 'shorof' || category === 'ilal' || category === 'tahfidz' || category === 'kalam';
   document.querySelector('.theme-heading').hidden = isQiroah || isMateri;
   $('themes').hidden = isQiroah || isMateri;
   $('akbarnas-filter').hidden = true;
 
   if (isQiroah) {
     $('games').innerHTML = qiroahCards(gameConfig?.qiroah?.modes || null);
+    $('catalog-status').hidden = true;
+    return;
+  }
+  if (category === 'kalam') {
+    $('games').innerHTML = kalamCards(gameConfig?.kalam?.modes || null);
     $('catalog-status').hidden = true;
     return;
   }
@@ -233,7 +239,7 @@ async function loadCatalog() {
       showLanding(authState?.siakadLoginUrl);
       return;
     }
-    if (['qiroah', 'tahfidz', 'nadzom', 'shorof', 'ilal'].includes(category)) return;
+    if (['qiroah', 'tahfidz', 'nadzom', 'shorof', 'ilal', 'kalam'].includes(category)) return;
     $('catalog-status').hidden = false;
     $('catalog-status').innerHTML = `<p>${esc(e.message)}</p><button id="retry-catalog" class="button subtle">Coba lagi</button>`;
     $('retry-catalog').onclick = loadCatalog;
@@ -726,14 +732,13 @@ $('logout-button').onclick = async () => {
 
 document.querySelectorAll('#category-tabs [data-category]').forEach((b) => {
   b.onclick = () => {
-    if (b.dataset.category === 'kalam') { location.assign('kalam.html'); return; }
     category = b.dataset.category;
     const url = new URL(location.href);
     url.searchParams.set('category', category);
     window.history.replaceState(null, '', url);
     audio.effect('tap');
     renderCatalog();
-    if (!catalog && !['qiroah', 'tahfidz', 'nadzom', 'shorof', 'ilal'].includes(category)) {
+    if (!catalog && !['qiroah', 'tahfidz', 'nadzom', 'shorof', 'ilal', 'kalam'].includes(category)) {
       loadCatalog();
     }
   };
@@ -769,6 +774,7 @@ $('recommended').onclick = () => {
     nadzom: 'nadzom.html?mode=lanjutkan',
     shorof: 'shorof.html?mode=tabel',
     ilal: 'ilal.html?mode=langkah',
+    kalam: 'kalam.html',
   }[category];
   if (go) location.assign(go);
   else {

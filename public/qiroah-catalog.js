@@ -6,7 +6,7 @@ export const qiroahGames = {
   explore: {name:'Eksplorasi Kata', tag:'KENALI BAGIAN KALIMAT', description:'Ketuk satu kata. Temukan bentuk dan kedudukannya dalam kalimat.', bg:'#fff6db', ink:'#a18736'},
   bedah: {name:'Bedah Kalimat', tag:'PAHAMI LANGKAH DEMI LANGKAH', description:'Telusuri bacaan, satu bagian setiap kali. Pahami alasan di baliknya.', bg:'#eef4e8', ink:'#829b68'},
   detective: {name:'Detektif Analisis', tag:'TEMUKAN KEKELIRUANNYA', description:'Ada analisis yang kurang tepat. Cari petunjuk dan pelajari koreksinya.', bg:'#f3edf8', ink:'#a08bb6'},
-  reading: {name:'Latihan Membaca (Suara)', tag:'BUNYIKAN AKHIR KATA', description:'Baca kata yang disorot lewat mikrofon. Lihat bunyi akhir yang terdengar dan pelajari i‘rabnya.', bg:'#edf3f8', ink:'#789cb6'},
+  reading: {name:'Qiroah AI (Membaca Suara)', tag:'BACA TEKS GUNDUL · KOREKSI AI', description:'Baca teks Arab gundul satu kalimat setiap kali. Tutor AI menyimak dan mengoreksi harakatmu secara langsung.', bg:'#edf3f8', ink:'#789cb6'},
 };
 
 function illustration(mode) {
@@ -22,5 +22,5 @@ export function qiroahCards(allowedModes = null) {
   const allowed = Array.isArray(allowedModes) && allowedModes.length ? new Set(allowedModes) : null;
   return Object.entries(qiroahGames)
     .filter(([mode]) => !allowed || allowed.has(mode))
-    .map(([mode,g])=>`<a class="game-card qiroah-game-card" href="${mode==='quran'?'qiroah-quran.html':`qiroah.html?mode=${mode}`}" data-qiroah-game="${mode}" style="--art-bg:${g.bg};--art-ink:${g.ink}"><div class="game-art q-card-art q-card-art-${mode}" aria-hidden="true">${illustration(mode)}</div><small>${g.tag}</small><h3>${g.name}</h3><p>${g.description}</p><div class="game-bottom"><span>${icon('book')} ${mode==='quran'?'Pilih ayat':'Pilih bacaan'}</span><span class="go">${icon('arrow')}</span></div></a>`).join('');
+    .map(([mode,g])=>`<a class="game-card qiroah-game-card" href="${mode==='quran'?'qiroah-quran.html':mode==='reading'?'qiroah-ai.html':`qiroah.html?mode=${mode}`}" data-qiroah-game="${mode}" style="--art-bg:${g.bg};--art-ink:${g.ink}"><div class="game-art q-card-art q-card-art-${mode}" aria-hidden="true">${illustration(mode)}</div><small>${g.tag}</small><h3>${g.name}</h3><p>${g.description}</p><div class="game-bottom"><span>${icon('book')} ${mode==='quran'?'Pilih ayat':'Pilih bacaan'}</span><span class="go">${icon('arrow')}</span></div></a>`).join('');
 }

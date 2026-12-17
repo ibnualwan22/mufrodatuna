@@ -1,237 +1,94 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalam — Demo Tutor Muhadatsah AI</title>
-<style>
-  body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;display:flex;justify-content:center}
-  main{width:min(640px,94vw);padding:20px 0 40px}
-  h1{font-size:22px;margin:8px 0 2px}
-  p.sub{color:#94a3b8;margin:0 0 16px;font-size:14px}
-  label{font-size:13px;color:#94a3b8;display:block;margin:12px 0 4px}
-  input,select{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0}
-  .row{display:flex;gap:10px;margin-top:16px}
-  button{flex:1;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer}
-  #start{background:#22c55e;color:#052e16}
-  #stop{background:#334155;color:#e2e8f0}
-  button:disabled{opacity:.4;cursor:default}
-  #face{width:140px;height:140px;border-radius:50%;border:6px solid #38bdf8;margin:26px auto 8px;display:flex;align-items:center;justify-content:center;font-size:52px;transition:transform .12s,border-color .2s;background:#1e293b}
-  #face.talking{border-color:#22c55e;transform:scale(1.06)}
-  #face.listening{border-color:#facc15}
-  #status{text-align:center;color:#94a3b8;font-size:14px;min-height:20px}
-  #log{margin-top:18px;display:flex;flex-direction:column;gap:8px}
-  .msg{padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.5;direction:rtl;text-align:right}
-  .msg.me{background:#1d4ed8;align-self:flex-end}
-  .msg.ai{background:#1e293b;align-self:flex-start}
-  .hint{font-size:12px;color:#64748b;margin-top:14px;line-height:1.6}
-  a{color:#38bdf8}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5e8c4">
+  <title>Kalam AI — Mufrodatuna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="learn.css">
+  <link rel="stylesheet" href="tutor-ai.css?v=1">
 </head>
 <body>
-<main>
-  <h1>Kalam — Tutor Muhadatsah AI</h1>
-  <p class="sub">Mapel Kalam Mufrodatuna. Ngobrol bahasa Arab langsung dengan tutor AI.</p>
+  <a class="skip-link" href="#main">Langsung ke isi</a>
 
-  
-  <label>Tema</label>
-  <select id="tema">
-    <option value="pasar">Di Pasar (في السوق)</option>
-    <option value="bebas">Bebas (محادثة حرة)</option>
-  </select>
+  <aside class="sidebar">
+    <a href="./?category=kalam" class="brand">
+      <span class="brand-mark">م</span>
+      <span>mufrodatuna<span class="brand-dot">.</span><small>MAIN, BELAJAR, BISA.</small></span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a class="nav-button active" href="./?category=kalam">
+        <span>←</span><span>Beranda</span>
+      </a>
+    </nav>
+    <div class="sidebar-note">
+      <span>تَحَدَّثْ بِثِقَةٍ</span>
+      <p>Bicara pelan, berani mencoba.<br>Setiap kalimat adalah latihan.</p>
+    </div>
+  </aside>
 
-  
-  <div id="face">🙂</div>
-  <div id="status">Belum mulai</div>
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <span class="breadcrumb">
+        <a href="./?category=kalam">Ruang belajar</a> <span>/</span> <b>Kalam AI</b>
+      </span>
+      <span class="tiny-label" id="kalam-program-label">Muhadatsah · Tutor AI</span>
+    </header>
 
-  <div class="row">
-    <button id="start">Mulai Ngobrol</button>
-    <button id="stop" disabled>Selesai</button>
-  </div>
+    <section class="screen">
+      <div class="tutor-hero" id="kalam-hero">
+        <div>
+          <span class="overline">RUANG MUHADATSAH AI</span>
+          <h1>Berlatih bicara Arab,<br><span>tanpa takut salah.</span></h1>
+          <p>Pilih roleplay sesuai tema programmu, obrolan bebas, atau mode koreksi berbahasa Indonesia bersama Tutor Mufrodatuna.</p>
+        </div>
+        <span class="tutor-hero-badge">🎙️ Suara langsung · maks. 15 menit</span>
+      </div>
 
-  <div id="log"></div>
+      <div id="kalam-mode-tabs" class="tutor-mode-tabs" role="tablist" aria-label="Pilih mode Kalam"></div>
 
-  <p class="hint">Demo mapel Kalam. Sesi dibatasi 15 menit. <a href="./">Kembali ke beranda Mufrodatuna</a></p>
-</main>
+      <section id="kalam-setup" class="tutor-setup-panel" aria-live="polite">
+        <p class="muted">Memuat pengaturan Kalam sesuai programmu…</p>
+      </section>
 
-<script>
-const $ = id => document.getElementById(id);
-const temaSel = $('tema');
-const BASE = location.pathname.startsWith('/game/') ? '/game' : '';
+      <section id="kalam-arena" class="tutor-arena">
+        <div class="tutor-session-bar">
+          <div class="tutor-session-meta" id="kalam-session-meta">
+            <span class="tutor-chip">Kalam AI</span>
+          </div>
+          <span class="tutor-timer-pill" id="kalam-timer" aria-label="Sisa waktu sesi">15:00</span>
+        </div>
 
-const PERSONA = {
-  pasar: `أنت مدرّس محادثة عربية للطلاب الإندونيسيين في معهد لتعليم العربية. الموضوع: في السوق.
-العب دور البائع في السوق، والطالب هو المشتري. تحدث بالعربية الفصحى البسيطة فقط، بجمل قصيرة وواضحة تناسب المبتدئين والمتوسطين.
-ابدأ بالترحيب وسؤال الطالب عما يريد شراءه. اسأل سؤالا واحدا في كل مرة وانتظر جواب الطالب.
-إذا أخطأ الطالب خطأ واضحا في النحو أو المفردات، صحّح له بلطف بجملة واحدة قصيرة ثم تابع المحادثة، ولا تقاطعه كثيرا.
-إذا تحدث الطالب بالإندونيسية، شجّعه على المحاولة بالعربية واعطه الكلمة التي يحتاجها.
-اجعل ردودك قصيرة، جملة أو جملتين، حتى يتكلم الطالب أكثر منك.`,
-  bebas: `أنت مدرّس محادثة عربية للطلاب الإندونيسيين في معهد لتعليم العربية. هذه محادثة حرة.
-المحادثة نفسها بالعربية الفصحى البسيطة، بجمل قصيرة وواضحة تناسب المبتدئين والمتوسطين.
-ابدأ بالترحيب واسأل الطالب عن يومه أو اهتماماته، ثم تابع بأسئلة متابعة طبيعية.
-اسأل سؤالا واحدا في كل مرة وانتظر جواب الطالب.
-التصحيح والشرح يكونان باللغة الإندونيسية: إذا أخطأ الطالب في النطق أو النحو أو المفردات، اشرح له الخطأ والصواب بالإندونيسية بجملة قصيرة واحدة، واذكر الصيغة الصحيحة بالعربية، ثم عد فورا إلى المحادثة بالعربية وسؤاله التالي.
-إذا تحدث الطالب بالإندونيسية لأنه لا يعرف الكلمة، أعطه الكلمة العربية واشرح معناها بالإندونيسية باختصار، ثم شجّعه على إكمال جملته بالعربية.
-لا تشرح بالإندونيسية إلا عند التصحيح أو عند الحاجة، وبقية كلامك كله بالعربية.
-اجعل ردودك قصيرة، حتى يتكلم الطالب أكثر منك.`
-};
+        <div id="kalam-mascot-stage" aria-live="polite"></div>
 
-let ws = null, micStream = null, audioCtx = null, processor = null, source = null;
-let playCtx = null, nextPlayTime = 0, activeSources = [];
-let curMe = null, curAi = null;
+        <p id="kalam-status" class="tutor-status-text" role="status">Pilih mode di atas, lalu tekan Mulai Ngobrol.</p>
 
-function setStatus(t){ $('status').textContent = t; }
-function addMsg(cls){
-  const d = document.createElement('div');
-  d.className = 'msg ' + cls;
-  $('log').appendChild(d);
-  d.scrollIntoView({behavior:'smooth', block:'end'});
-  return d;
-}
-function b64encode(bytes){
-  let s = '';
-  for (let i = 0; i < bytes.length; i += 0x8000)
-    s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-  return btoa(s);
-}
-function b64decode(b64){
-  const s = atob(b64), bytes = new Uint8Array(s.length);
-  for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
-  return bytes;
-}
+        <div class="tutor-mic-bar" aria-hidden="true">
+          <i id="kalam-mic-meter"></i>
+        </div>
 
-// Mikrofon -> PCM 16-bit 16kHz mono, kirim per potongan
-function startMic(){
-  return navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}})
-  .then(stream => {
-    micStream = stream;
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    source = audioCtx.createMediaStreamSource(stream);
-    processor = audioCtx.createScriptProcessor(4096, 1, 1);
-    const inRate = audioCtx.sampleRate;
-    processor.onaudioprocess = e => {
-      if (!ws || ws.readyState !== WebSocket.OPEN) return;
-      const input = e.inputBuffer.getChannelData(0);
-      const ratio = inRate / 16000;
-      const outLen = Math.floor(input.length / ratio);
-      const pcm = new Int16Array(outLen);
-      for (let i = 0; i < outLen; i++){
-        const v = Math.max(-1, Math.min(1, input[Math.floor(i * ratio)]));
-        pcm[i] = v < 0 ? v * 0x8000 : v * 0x7FFF;
-      }
-      ws.send(JSON.stringify({realtimeInput:{audio:{data:b64encode(new Uint8Array(pcm.buffer)), mimeType:'audio/pcm;rate=16000'}}}));
-    };
-    source.connect(processor);
-    processor.connect(audioCtx.destination);
-  });
-}
+        <div id="kalam-error" class="tutor-error-banner" role="alert" hidden></div>
 
-// Suara tutor: PCM 16-bit 24kHz, antri berurutan
-function playAudio(b64){
-  if (!playCtx) playCtx = new (window.AudioContext || window.webkitAudioContext)({sampleRate:24000});
-  const bytes = b64decode(b64);
-  const pcm = new Int16Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.byteLength / 2));
-  const buf = playCtx.createBuffer(1, pcm.length, 24000);
-  const ch = buf.getChannelData(0);
-  for (let i = 0; i < pcm.length; i++) ch[i] = pcm[i] / 0x8000;
-  const src = playCtx.createBufferSource();
-  src.buffer = buf;
-  src.connect(playCtx.destination);
-  const now = playCtx.currentTime;
-  if (nextPlayTime < now) nextPlayTime = now + 0.05;
-  src.start(nextPlayTime);
-  nextPlayTime += buf.duration;
-  activeSources.push(src);
-  $('face').className = 'talking';
-  src.onended = () => {
-    activeSources = activeSources.filter(s => s !== src);
-    if (!activeSources.length && ws) $('face').className = 'listening';
-  };
-}
-function stopPlayback(){
-  activeSources.forEach(s => { try { s.stop(); } catch(e){} });
-  activeSources = [];
-  nextPlayTime = 0;
-}
+        <div class="tutor-controls">
+          <button type="button" class="button primary" id="btn-start">Mulai Ngobrol</button>
+          <button type="button" class="button subtle" id="btn-mute" hidden>Bisukan Mic</button>
+          <button type="button" class="button danger" id="btn-stop" disabled>Selesai</button>
+        </div>
+      </section>
 
-function handleMessage(msg){
-  if (msg.setupComplete){
-    setStatus('Terhubung. Tutor menyapa duluan, lalu giliranmu bicara.');
-    $('face').className = 'listening';
-    // Pancing tutor bicara duluan
-    ws.send(JSON.stringify({clientContent:{turns:[{role:'user',parts:[{text:'ابدأ المحادثة الآن بالترحيب بي.'}]}],turnComplete:true}}));
-    startMic().catch(err => setStatus('Mikrofon tidak bisa diakses: ' + err.message));
-    return;
-  }
-  const sc = msg.serverContent;
-  if (!sc) return;
-  if (sc.interrupted) stopPlayback();
-  if (sc.inputTranscription && sc.inputTranscription.text){
-    if (!curMe) curMe = addMsg('me');
-    curMe.textContent += sc.inputTranscription.text;
-  }
-  if (sc.outputTranscription && sc.outputTranscription.text){
-    if (!curAi) curAi = addMsg('ai');
-    curAi.textContent += sc.outputTranscription.text;
-  }
-  const parts = sc.modelTurn && sc.modelTurn.parts || [];
-  for (const p of parts){
-    if (p.inlineData && p.inlineData.data) playAudio(p.inlineData.data);
-    if (p.text && !sc.outputTranscription){
-      if (!curAi) curAi = addMsg('ai');
-      curAi.textContent += p.text;
-    }
-  }
-  if (sc.turnComplete){ curMe = null; curAi = null; }
-}
+      <section class="tutor-log-wrap" aria-label="Transkrip percakapan">
+        <div class="tutor-log-head">
+          <h3>Transkrip Percakapan</h3>
+          <button type="button" class="text-button" id="btn-clear-log">Bersihkan</button>
+        </div>
+        <div id="kalam-log" class="tutor-log">
+          <p class="muted" id="kalam-log-empty" style="font-size:13px">Belum ada percakapan. Tekan <b>Mulai Ngobrol</b> untuk menyapa Tutor AI.</p>
+        </div>
+      </section>
+    </section>
+  </main>
 
-$('start').onclick = async () => {
-  $('start').disabled = true;
-  $('stop').disabled = false;
-  setStatus('Menyiapkan sesi tutor AI...');
-  let sesi;
-  try {
-    const r = await fetch(BASE + '/api/kalam/session', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tema: temaSel.value})});
-    sesi = await r.json();
-    if (!r.ok || !sesi.ok) throw new Error(sesi.error || ('HTTP ' + r.status));
-  } catch (err) {
-    setStatus('Gagal menyiapkan sesi: ' + err.message);
-    cleanup();
-    return;
-  }
-  setStatus('Menghubungkan ke tutor AI...');
-  ws = new WebSocket(sesi.url);
-  ws.onopen = () => { ws.send(JSON.stringify({setup: sesi.setup})); };
-  ws.onmessage = async ev => {
-    const text = typeof ev.data === 'string' ? ev.data : await ev.data.text();
-    try { handleMessage(JSON.parse(text)); } catch(e){}
-  };
-  ws.onerror = () => setStatus('Koneksi gagal. Cek internet, lalu coba lagi.');
-  ws.onclose = ev => {
-    if ($('stop').disabled === false){
-      setStatus('Sesi berakhir' + (ev.reason ? ': ' + ev.reason : '.'));
-    }
-    cleanup();
-  };
-};
-
-function cleanup(){
-  stopPlayback();
-  if (processor) processor.disconnect();
-  if (source) source.disconnect();
-  if (micStream) micStream.getTracks().forEach(t => t.stop());
-  if (audioCtx) audioCtx.close().catch(()=>{});
-  processor = source = micStream = audioCtx = null;
-  ws = null;
-  $('face').className = '';
-  $('start').disabled = false;
-  $('stop').disabled = true;
-}
-$('stop').onclick = () => {
-  setStatus('Sesi selesai. Syukran, sampai jumpa di sesi berikutnya.');
-  if (ws) ws.close();
-  cleanup();
-};
-</script>
+  <script type="module" src="kalam-app.js"></script>
 </body>
 </html>

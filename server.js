@@ -38,7 +38,6 @@ function createApp(deps = {}) {
 
   const app = express();
   app.use(express.json({ limit: '64kb' }));
-  registerKalam(app);
 
   // Pensiunkan panel admin lokal -> arahkan ke CMS Pusat Materi
   app.get(['/admin.html', '/legacy-admin.html'], (_req, res) => {
@@ -155,6 +154,7 @@ function createApp(deps = {}) {
 
   /* ---------------- Game APIs (Dilindungi Sesi Santri) ---------------- */
   const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'mufrodat123';
+  registerKalam(app, { cmsClient, requireSantri: siakadAuth.requireSantri, tokenMinter: deps.kalamTokenMinter });
   app.use('/api/learn', require('./lib/learning')({ cmsClient, requireSantri: siakadAuth.requireSantri }));
   app.use('/api/sambung-ayat', siakadAuth.requireSantri, require('./lib/sambung-ayat')());
   app.use('/api/qiroah/quran', siakadAuth.requireSantri, require('./lib/quran')(ADMIN_PASSWORD));
