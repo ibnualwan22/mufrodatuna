@@ -1,7 +1,7 @@
 import { $, esc, fillIcons, audio, BASE } from './learn-shared.js';
 import { ensureSubpageAccess } from './auth-guard.js';
 import { MascotTutor } from './mascot-tutor.js';
-import { LiveAudioBridge, isArabicDominant, formatTimer } from './live-audio.js';
+import { LiveAudioBridge, isArabicDominant, formatTimer } from './live-audio.js?v=2';
 
 const SESSION_MAX_SECONDS = 15 * 60;
 
@@ -38,6 +38,7 @@ let selectedLevel = 'pemula';
 
 let ws = null;
 let sessionActive = false;
+let micStreamingReady = false;
 let userStopped = false;
 let curMeBubble = null;
 let curAiBubble = null;
@@ -55,6 +56,9 @@ const liveAudio = new LiveAudioBridge({
     } else {
       tutor.setState('listening', liveAudio.muted ? 'Mic dibisukan' : 'Giliranmu bicara');
     }
+  },
+  onAiAnalyserReady: (analyser) => {
+    tutor.attachAiAnalyser(analyser);
   },
 });
 
@@ -309,6 +313,7 @@ function setUiActive(active) {
 
 function handleServerMessage(msg, startPrompt) {
   if (msg.setupComplete) {
+    micStreamingReady = true;
     setStatus('Terhubung! Tutor menyapa duluan, lalu giliranmu berbicara.');
     tutor.setState('listening', 'Tutor menyapa…');
     ws.send(
@@ -319,23 +324,6 @@ function handleServerMessage(msg, startPrompt) {
         },
       }),
     );
-    liveAudio
-      .startMic((pcmB64) => {
-        if (!ws || ws.readyState !== WebSocket.OPEN) return;
-        ws.send(
-          JSON.stringify({
-            realtimeInput: {
-              audio: { data: pcmB64, mimeType: 'audio/pcm;rate=16000' },
-            },
-          }),
-        );
-      })
-      .then((micAnalyser) => {
-        tutor.attachMicAnalyser(micAnalyser);
-      })
-      .catch((err) => {
-        showError(`Mikrofon tidak dapat diakses: ${err.message}. Pastikan izin mikrofon aktif.`);
-      });
     startCountdown();
     return;
   }
@@ -376,6 +364,7 @@ function handleServerMessage(msg, startPrompt) {
 
 function endSession(silent = false) {
   userStopped = true;
+  micStreamingReady = false;
   stopCountdown();
   if (ws) {
     try {
@@ -399,12 +388,33 @@ async function startSession() {
   if (sessionActive) return;
   clearError();
   userStopped = false;
-  audio.unlock();
-  audio.effect('tap');
-  const aiAnalyser = liveAudio.preparePlayback();
-  tutor.attachAiAnalyser(aiAnalyser);
+  micStreamingReady = false;
 
   setUiActive(true);
+  tutor.setState('connecting', 'Menyiapkan mikrofon…');
+  setStatus('Meminta izin mikrofon terlebih dahulu…');
+
+  // 1. Buka mikrofon DULUAN di dalam klik user agar rute audio Android stabil sebelum playCtx dibuat
+  try {
+    const micAnalyser = await liveAudio.startMic((pcmB64) => {
+      if (!micStreamingReady || !ws || ws.readyState !== WebSocket.OPEN) return;
+      ws.send(
+        JSON.stringify({
+          realtimeInput: {
+            audio: { data: pcmB64, mimeType: 'audio/pcm;rate=16000' },
+          },
+        }),
+      );
+    });
+    tutor.attachMicAnalyser(micAnalyser);
+    liveAudio.ensurePlayback();
+  } catch (err) {
+    showError(`Mikrofon tidak dapat diakses: ${err.message}. Pastikan izin mikrofon aktif.`);
+    endSession(true);
+    setStatus('Izin mikrofon diperlukan untuk berbicara dengan Tutor AI.');
+    return;
+  }
+
   tutor.setState('connecting', 'Menghubungkan…');
   setStatus('Menyiapkan sesi Tutor AI…');
 

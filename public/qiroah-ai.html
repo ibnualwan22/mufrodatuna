@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="learn.css">
   <link rel="stylesheet" href="qiroah.css">
-  <link rel="stylesheet" href="tutor-ai.css?v=1">
+  <link rel="stylesheet" href="tutor-ai.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Langsung ke isi</a>
@@ -44,7 +44,7 @@
         <div>
           <span class="overline">QIROAH AI · MEMBACA SUARA</span>
           <h1>Baca teks gundul,<br><span>satu kalimat setiap kali.</span></h1>
-          <p>Pilih bacaan dari programmu. Teks tampil tanpa harakat; Tutor AI akan menyimak harakatmu, meminta mengulang jika ada yang keliru, lalu membuka harakatnya saat bacaanmu tepat.</p>
+          <p>Pilih bacaan dari programmu. Teks tampil tanpa harakat; Tutor AI menyimak harakatmu dengan teliti, meminta mengulang jika keliru, lalu membuka harakatnya saat bacaanmu tepat.</p>
         </div>
         <span class="tutor-hero-badge">🎙️ Deteksi harakat · Opsi B</span>
       </div>
@@ -109,6 +109,15 @@
           </div>
         </div>
 
+        <!-- Kalimat yang sudah lulus tetap tampil berharakat di sini agar tidak hilang -->
+        <section id="qai-completed-wrap" class="qai-completed-wrap" hidden aria-live="polite">
+          <div class="qai-completed-head">
+            <span>✓ KALIMAT LULUS · HARAKAT TERBUKA</span>
+            <small class="muted">Kata merah = sempat keliru saat percobaan</small>
+          </div>
+          <div id="qai-completed-list" class="qai-completed-list"></div>
+        </section>
+
         <section id="qai-summary-wrap" hidden style="margin-top:18px"></section>
 
         <details class="tutor-log-details" id="qai-log-details">
@@ -124,6 +133,6 @@
     </section>
   </main>
 
-  <script type="module" src="qiroah-ai-app.js"></script>
+  <script type="module" src="qiroah-ai-app.js?v=2"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 /**
- * Jembatan Audio WebAudio untuk Gemini Live API (16kHz PCM mic + 24kHz PCM playback)
- * dengan AnalyserNode terpisah untuk menggerakkan animasi lip-sync dan aura mikrofon.
+ * Jembatan Audio WebAudio untuk Gemini Live API (16kHz PCM mic + 24kHz PCM playback).
+ * - Mikrofon dibuka lebih dulu agar rute audio Android (MODE_IN_COMMUNICATION) stabil.
+ * - Playback terhubung LANGSUNG `src -> playCtx.destination` (identik versi stabil),
+ *   sedangkan AnalyserNode lip-sync disadap secara paralel agar tidak pernah membisukan speaker.
  */
 
 export function b64encode(bytes) {
@@ -33,8 +35,9 @@ export function formatTimer(totalSeconds) {
 }
 
 export class LiveAudioBridge {
-  constructor({ onTalkingChange } = {}) {
+  constructor({ onTalkingChange, onAiAnalyserReady } = {}) {
     this.onTalkingChange = onTalkingChange || (() => {});
+    this.onAiAnalyserReady = onAiAnalyserReady || (() => {});
     this.micStream = null;
     this.micCtx = null;
     this.micSource = null;
@@ -44,6 +47,7 @@ export class LiveAudioBridge {
 
     this.playCtx = null;
     this.aiAnalyser = null;
+    this.aiZeroGain = null;
     this.nextPlayTime = 0;
     this.activeSources = [];
     this.talking = false;
@@ -51,8 +55,11 @@ export class LiveAudioBridge {
     this.muted = false;
   }
 
-  /** Panggil di dalam click handler agar browser (terutama Safari/iOS) mengizinkan playback. */
-  preparePlayback() {
+  /**
+   * Membuat/mengaktifkan AudioContext playback SETELAH getUserMedia agar tidak
+   * dibisukan oleh perpindahan audio routing Android Chrome.
+   */
+  ensurePlayback() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     if (!this.playCtx || this.playCtx.state === 'closed') {
@@ -64,10 +71,17 @@ export class LiveAudioBridge {
       this.aiAnalyser = this.playCtx.createAnalyser();
       this.aiAnalyser.fftSize = 256;
       this.aiAnalyser.smoothingTimeConstant = 0.52;
-      this.aiAnalyser.connect(this.playCtx.destination);
+      // Cabang paralel senyap hanya untuk menjaga pull-graph AnalyserNode tetap aktif
+      this.aiZeroGain = this.playCtx.createGain();
+      this.aiZeroGain.gain.value = 0;
+      this.aiAnalyser.connect(this.aiZeroGain);
+      this.aiZeroGain.connect(this.playCtx.destination);
       this.nextPlayTime = 0;
+      this.onAiAnalyserReady(this.aiAnalyser);
     }
-    this.playCtx.resume().catch(() => {});
+    if (this.playCtx.state === 'suspended') {
+      this.playCtx.resume().catch(() => {});
+    }
     return this.aiAnalyser;
   }
 
@@ -80,12 +94,14 @@ export class LiveAudioBridge {
         channelCount: 1,
         echoCancellation: true,
         noiseSuppression: true,
-        autoGainControl: true,
       },
     });
     this.micStream = stream;
     const AC = window.AudioContext || window.webkitAudioContext;
     this.micCtx = new AC();
+    if (this.micCtx.state === 'suspended') {
+      await this.micCtx.resume().catch(() => {});
+    }
     this.micSource = this.micCtx.createMediaStreamSource(stream);
 
     this.micAnalyser = this.micCtx.createAnalyser();
@@ -104,17 +120,13 @@ export class LiveAudioBridge {
       if (outLen <= 0) return;
       const pcm = new Int16Array(outLen);
       for (let i = 0; i < outLen; i++) {
-        const start = Math.floor(i * ratio);
-        const end = Math.min(input.length, Math.max(start + 1, Math.floor((i + 1) * ratio)));
-        let sum = 0;
-        for (let j = start; j < end; j++) sum += input[j];
-        const avg = Math.max(-1, Math.min(1, sum / (end - start)));
-        pcm[i] = avg < 0 ? avg * 0x8000 : avg * 0x7fff;
+        const v = Math.max(-1, Math.min(1, input[Math.floor(i * ratio)]));
+        pcm[i] = v < 0 ? v * 0x8000 : v * 0x7fff;
       }
       onPcmChunk(b64encode(new Uint8Array(pcm.buffer)));
     };
 
-    // Sink 0-gain agar onaudioprocess tetap berjalan tanpa menggemakan suara mic ke speaker
+    // Sink 0-gain agar onaudioprocess selalu jalan tanpa feedback gema ke speaker
     this.micSink = this.micCtx.createGain();
     this.micSink.gain.value = 0;
     this.micSource.connect(this.micProcessor);
@@ -134,8 +146,8 @@ export class LiveAudioBridge {
 
   playPcm24k(b64) {
     if (!b64) return;
-    this.preparePlayback();
-    if (!this.playCtx || !this.aiAnalyser) return;
+    this.ensurePlayback();
+    if (!this.playCtx) return;
 
     const bytes = b64decode(b64);
     const pcm = new Int16Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.byteLength / 2));
@@ -147,10 +159,14 @@ export class LiveAudioBridge {
 
     const src = this.playCtx.createBufferSource();
     src.buffer = buf;
-    src.connect(this.aiAnalyser);
+    // Hubungkan LANGSUNG ke speaker (persis versi stabil) + side-tap paralel ke AnalyserNode maskot
+    src.connect(this.playCtx.destination);
+    if (this.aiAnalyser) {
+      src.connect(this.aiAnalyser);
+    }
 
     const now = this.playCtx.currentTime;
-    if (this.nextPlayTime < now) this.nextPlayTime = now + 0.045;
+    if (this.nextPlayTime < now) this.nextPlayTime = now + 0.05;
     src.start(this.nextPlayTime);
     this.nextPlayTime += buf.duration;
 
@@ -193,6 +209,22 @@ export class LiveAudioBridge {
     }
   }
 
+  closePlayback() {
+    this.stopPlayback();
+    try {
+      this.aiAnalyser?.disconnect();
+    } catch {}
+    try {
+      this.aiZeroGain?.disconnect();
+    } catch {}
+    if (this.playCtx && this.playCtx.state !== 'closed') {
+      this.playCtx.close().catch(() => {});
+    }
+    this.playCtx = null;
+    this.aiAnalyser = null;
+    this.aiZeroGain = null;
+  }
+
   stopMic() {
     try {
       this.micProcessor?.disconnect();
@@ -219,7 +251,7 @@ export class LiveAudioBridge {
   }
 
   stopAll() {
-    this.stopPlayback();
+    this.closePlayback();
     this.stopMic();
   }
 }

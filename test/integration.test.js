@@ -277,6 +277,28 @@ describe('Mufrodatuna — Integrasi SIAKAD, CMS & Penjagaan Akbarnas B1/B2', () 
         lastMintedSetup = setup;
         return 'auth_tokens/mock-ephemeral-token';
       },
+      qiroahEvaluator: async ({ refSentence, tutorReply }) => {
+        if (/ulangi|bukan/i.test(tutorReply)) {
+          return {
+            lulus: false,
+            bacaan_santri_berharakat: 'كَتَبَ الطَّالِبِ الدَّرْسَ.',
+            kesalahan: [
+              {
+                kata_benar: 'الطَّالِبُ',
+                dibaca_santri: 'الطَّالِبِ',
+                alasan: "Fa'il dibaca dhommah.",
+              },
+            ],
+            pujian: 'Ulangi kalimat ini.',
+          };
+        }
+        return {
+          lulus: true,
+          bacaan_santri_berharakat: refSentence,
+          kesalahan: [],
+          pujian: 'Bacaanmu tepat sekali!',
+        };
+      },
     });
     server = instance.server;
 
@@ -584,9 +606,40 @@ describe('Mufrodatuna — Integrasi SIAKAD, CMS & Penjagaan Akbarnas B1/B2', () 
     }
     assert.equal(sesi.setup.systemInstruction, undefined);
     assert.equal(sesi.setup.tools, undefined);
-    // Pastikan tools Gemini Live terkunci di server saat mint token
-    const fnNames = (lastMintedSetup.tools?.[0]?.functionDeclarations || []).map((f) => f.name);
-    assert.deepEqual(fnNames, ['minta_ulangi_kalimat', 'lanjut_kalimat_berikutnya']);
+    // Pastikan Live session murni akustik (tanpa tools yang menurunkan akurasi harakat)
+    assert.equal(lastMintedSetup.tools, undefined);
+
+    // Evaluasi turn salah -> lulus=false, kartu tidak lanjut, TIDAK membocorkan vocalized penuh
+    const evalFail = await fetch(`${baseUrl}/api/kalam/qiroah-eval`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: idad.cookie },
+      body: JSON.stringify({
+        qiroahTextId: 501,
+        sentenceIndex: 0,
+        tutorReply: 'Koreksi: yang benar At-thalibu bukan At-thalibi. Silakan ulangi.',
+        studentTranscript: 'kataba at-talibi ad-darsa',
+      }),
+    }).then((r) => r.json());
+    assert.equal(evalFail.ok, true);
+    assert.equal(evalFail.lulus, false);
+    assert.equal(evalFail.vocalized, undefined);
+    assert.equal(evalFail.kesalahan.length, 1);
+    assert.equal(evalFail.kesalahan[0].dibaca_santri, 'الطَّالِبِ');
+
+    // Evaluasi turn lulus -> lulus=true & langsung membuka harakat Opsi B
+    const evalPass = await fetch(`${baseUrl}/api/kalam/qiroah-eval`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: idad.cookie },
+      body: JSON.stringify({
+        qiroahTextId: 501,
+        sentenceIndex: 0,
+        tutorReply: 'Bagus sekali! Lanjut kalimat kedua.',
+        studentTranscript: 'kataba at-talibu ad-darsa',
+      }),
+    }).then((r) => r.json());
+    assert.equal(evalPass.ok, true);
+    assert.equal(evalPass.lulus, true);
+    assert.equal(evalPass.vocalized, 'كَتَبَ الطَّالِبُ الدَّرْسَ.');
 
     // Reveal Opsi B per kalimat & rangkuman lengkap untuk pemilik program
     const rev0 = await fetch(`${baseUrl}/api/kalam/qiroah-reveal`, {
@@ -619,6 +672,13 @@ describe('Mufrodatuna — Integrasi SIAKAD, CMS & Penjagaan Akbarnas B1/B2', () 
       body: JSON.stringify({ qiroahTextId: 501, sentenceIndex: 0 }),
     });
     assert.equal(b1Rev.status, 403);
+
+    const b1Eval = await fetch(`${baseUrl}/api/kalam/qiroah-eval`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: b1.cookie },
+      body: JSON.stringify({ qiroahTextId: 501, sentenceIndex: 0, tutorReply: 'Bagus!' }),
+    });
+    assert.equal(b1Eval.status, 403);
   });
 
   it('harakat-diff menandai kesalahan harakat merah pada bacaan santri & reveal Opsi B', async () => {

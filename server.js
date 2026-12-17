@@ -154,7 +154,12 @@ function createApp(deps = {}) {
 
   /* ---------------- Game APIs (Dilindungi Sesi Santri) ---------------- */
   const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'mufrodat123';
-  registerKalam(app, { cmsClient, requireSantri: siakadAuth.requireSantri, tokenMinter: deps.kalamTokenMinter });
+  registerKalam(app, {
+    cmsClient,
+    requireSantri: siakadAuth.requireSantri,
+    tokenMinter: deps.kalamTokenMinter,
+    qiroahEvaluator: deps.qiroahEvaluator,
+  });
   app.use('/api/learn', require('./lib/learning')({ cmsClient, requireSantri: siakadAuth.requireSantri }));
   app.use('/api/sambung-ayat', siakadAuth.requireSantri, require('./lib/sambung-ayat')());
   app.use('/api/qiroah/quran', siakadAuth.requireSantri, require('./lib/quran')(ADMIN_PASSWORD));

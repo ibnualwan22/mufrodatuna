@@ -504,6 +504,49 @@
 .qai-summary-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .qai-summary-actions .button{flex:1;min-width:160px}
 
+/* Panel riwayat kalimat lulus berharakat (tetap terlihat selama sesi) */
+.qai-completed-wrap{
+  margin-top:16px;
+  background:#f4faf0;
+  border:1.5px solid #c5ddb8;
+  border-radius:18px;
+  padding:14px 16px;
+}
+.qai-completed-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:10px;
+}
+.qai-completed-head>span{
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.7px;
+  color:#34612d;
+}
+.qai-completed-list{display:flex;flex-direction:column;gap:8px}
+.qai-completed-item{
+  background:white;
+  border:1px solid #d7e7ce;
+  border-radius:12px;
+  padding:10px 14px;
+}
+.qai-completed-item>small{
+  display:block;
+  font-size:10px;
+  font-weight:900;
+  color:#6c8564;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+}
+.qai-completed-item .qai-arabic-text{
+  font-size:clamp(22px,4vw,28px);
+  line-height:1.95;
+  text-align:right;
+}
+
 @keyframes qai-shake{
   0%,100%{transform:translateX(0)}
   25%{transform:translateX(-6px)}

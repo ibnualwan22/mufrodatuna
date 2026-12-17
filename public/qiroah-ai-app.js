@@ -1,8 +1,8 @@
-import { $, esc, fillIcons, audio, BASE } from './learn-shared.js';
+import { $, esc, fillIcons, BASE } from './learn-shared.js';
 import { io } from './socket.io/socket.io.esm.min.js';
 import { ensureSubpageAccess } from './auth-guard.js';
 import { MascotTutor } from './mascot-tutor.js';
-import { LiveAudioBridge, isArabicDominant, formatTimer } from './live-audio.js';
+import { LiveAudioBridge, isArabicDominant, formatTimer } from './live-audio.js?v=2';
 import {
   stripHarakat,
   renderGundulWithClue,
@@ -11,7 +11,7 @@ import {
 } from './harakat-diff.js';
 
 const SESSION_MAX_SECONDS = 15 * 60;
-const AUTO_ADVANCE_MS = 3800;
+const AUTO_ADVANCE_MS = 4500;
 
 const socket = io({ path: `${BASE}/socket.io`, autoConnect: false });
 const callSocket = (event, data = {}, timeout = 10000) =>
@@ -31,14 +31,18 @@ let activeIdx = 0;
 let mistakesBySentence = new Map();
 let revealedBySentence = new Map();
 let awaitingAdvance = false;
-let revealShownAt = 0;
 let advanceTimer = null;
+let evalSettleTimer = null;
+let evalInFlight = false;
 let sessionActive = false;
+let micStreamingReady = false;
 let sessionDone = false;
 let userStopped = false;
 let ws = null;
 let curMeBubble = null;
 let curAiBubble = null;
+let turnStudentText = '';
+let turnTutorText = '';
 let countdownTimer = null;
 let remainingSeconds = SESSION_MAX_SECONDS;
 
@@ -49,10 +53,13 @@ const liveAudio = new LiveAudioBridge({
   onTalkingChange: (talking) => {
     if (!sessionActive) return;
     if (talking) {
-      tutor.setState('talking', 'Tutor menyimak & memberi arahan');
+      tutor.setState('talking', 'Tutor berbicara');
     } else if (!sessionDone) {
       tutor.setState('listening', liveAudio.muted ? 'Mic dibisukan' : 'Giliranmu membaca');
     }
+  },
+  onAiAnalyserReady: (analyser) => {
+    tutor.attachAiAnalyser(analyser);
   },
 });
 
@@ -145,7 +152,6 @@ function renderCatalog() {
       const id = Number(btn.dataset.readingId);
       const found = texts.find((x) => x.id === id);
       if (!found) return;
-      audio.effect('tap');
       openReadingArena(found);
     };
   });
@@ -166,6 +172,27 @@ async function loadReadings() {
 }
 
 /* ==================== LANGKAH 2: ARENA SATU KALIMAT ==================== */
+function renderCompletedList() {
+  const entries = [...revealedBySentence.entries()].sort((a, b) => a[0] - b[0]);
+  const wrap = $('qai-completed-wrap');
+  const list = $('qai-completed-list');
+  if (!entries.length) {
+    wrap.hidden = true;
+    list.innerHTML = '';
+    return;
+  }
+  wrap.hidden = false;
+  list.innerHTML = entries
+    .map(([idx, vocalized]) => {
+      const errs = mistakesBySentence.get(idx) || [];
+      return `<div class="qai-completed-item">
+        <small>Kalimat ${idx + 1}</small>
+        <p class="qai-arabic-text" lang="ar" dir="rtl">${renderVocalizedRevealHtml(vocalized, errs)}</p>
+      </div>`;
+    })
+    .join('');
+}
+
 function openReadingArena(textItem) {
   selectedText = textItem;
   sentencesGundul = [];
@@ -180,6 +207,8 @@ function openReadingArena(textItem) {
   $('qai-arena-view').hidden = false;
   $('qai-summary-wrap').hidden = true;
   $('qai-summary-wrap').innerHTML = '';
+  $('qai-completed-wrap').hidden = true;
+  $('qai-completed-list').innerHTML = '';
   $('qai-progress-row').hidden = true;
   $('qai-feedback-box').hidden = true;
   $('qai-manual-row').hidden = true;
@@ -238,15 +267,15 @@ function mergeMistakes(idx, incoming = []) {
   return combined;
 }
 
-function showRepeatFeedback(args = {}) {
-  const bacaan = String(args.bacaan_santri_berharakat || '').trim();
-  const kesalahan = Array.isArray(args.kesalahan) ? args.kesalahan : [];
+function showRepeatFeedback(evalRes) {
+  const bacaan = String(evalRes.bacaan_santri_berharakat || '').trim();
+  const kesalahan = Array.isArray(evalRes.kesalahan) ? evalRes.kesalahan : [];
   mergeMistakes(activeIdx, kesalahan);
 
-  // Kartu soal TETAP DI KALIMAT YANG SAMA & TETAP GUNDUL (hanya garis bawah merah tipis sbg petunjuk)
+  // Kartu soal TETAP DI KALIMAT YANG SAMA & TETAP GUNDUL (hanya petunjuk garis bawah merah)
   const card = $('qai-sentence-card');
   card.classList.remove('is-repeat', 'is-revealed');
-  void card.offsetWidth; // trigger ulang animasi shake ringan
+  void card.offsetWidth;
   card.classList.add('is-repeat');
   $('qai-card-tag').textContent = `ULANGI KALIMAT ${activeIdx + 1}`;
   $('qai-sentence-text').innerHTML = renderGundulWithClue(sentencesGundul[activeIdx] || '', kesalahan);
@@ -255,9 +284,10 @@ function showRepeatFeedback(args = {}) {
   box.className = 'qai-feedback-box';
   box.hidden = false;
 
-  const heardHtml = bacaan
-    ? `<div class="qai-heard-line" lang="ar" dir="rtl">${renderStudentReadingHtml(bacaan, kesalahan)}</div>`
-    : '';
+  const heardHtml =
+    bacaan && kesalahan.length
+      ? `<div class="qai-heard-line" lang="ar" dir="rtl">${renderStudentReadingHtml(bacaan, kesalahan)}</div>`
+      : '';
 
   const rowsHtml = kesalahan.length
     ? `<div class="qai-mistake-list">${kesalahan
@@ -268,7 +298,7 @@ function showRepeatFeedback(args = {}) {
           </div>`,
         )
         .join('')}</div>`
-    : '';
+    : `<p style="font-size:13px;color:#7a3824;margin:0">${esc(evalRes.pujian || 'Perhatikan koreksi tutor dan ulangi kalimat ini.')}</p>`;
 
   box.innerHTML = `
     <span class="qai-feedback-title">Perlu diulang — perhatikan harakat berwarna merah</span>
@@ -276,22 +306,10 @@ function showRepeatFeedback(args = {}) {
     ${rowsHtml}
   `;
 
-  audio.effect('wrong');
-  tutor.setState('thinking', 'Coba ulangi pelan');
-  setStatus(`Ulangi Kalimat ${activeIdx + 1} dengan memperhatikan koreksi Tutor.`);
-}
-
-async function fetchVocalizedReveal(sentenceIndex) {
-  const res = await fetch(`${BASE}/api/kalam/qiroah-reveal`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ qiroahTextId: selectedText.id, sentenceIndex }),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.ok) {
-    throw new Error(data.error || 'Gagal membuka harakat kalimat.');
+  if (!liveAudio.talking) {
+    tutor.setState('thinking', 'Coba ulangi pelan');
   }
-  return data.vocalized || '';
+  setStatus(`Ulangi Kalimat ${activeIdx + 1} dengan memperhatikan koreksi Tutor.`);
 }
 
 async function fetchAllVocalized() {
@@ -323,50 +341,44 @@ function advanceNow() {
   setStatus(`Silakan baca Kalimat ${activeIdx + 1} dari ${sentencesGundul.length}.`);
 }
 
-async function handleSentencePassed(passedIdx, pujian) {
+function handleSentencePassed(passedIdx, vocalized, pujian) {
   const isLast = passedIdx + 1 >= sentencesGundul.length;
   const shortPraise = pujian && pujian.length <= 32 ? pujian : 'Tepat sekali!';
-  audio.effect('correct');
   tutor.flashHappy(2100, shortPraise);
   updateProgress(passedIdx + 1);
 
-  let vocalized = sentencesGundul[passedIdx] || '';
-  try {
-    vocalized = await fetchVocalizedReveal(passedIdx);
-    revealedBySentence.set(passedIdx, vocalized);
-  } catch {
-    // fallback ke teks yang ada jika jaringan sempat putus
-  }
+  const finalVocalized = vocalized || sentencesGundul[passedIdx] || '';
+  revealedBySentence.set(passedIdx, finalVocalized);
+  renderCompletedList();
 
-  // Opsi B: Buka harakat kalimat yang baru saja lulus & tandai merah kata yang sempat salah sebelumnya!
+  // Opsi B: Buka harakat kalimat yang baru lulus + sorot merah kata yang sempat keliru sebelumnya
   const priorMistakes = mistakesBySentence.get(passedIdx) || [];
   const card = $('qai-sentence-card');
   card.className = 'qai-sentence-card is-revealed';
   $('qai-card-tag').textContent = `KALIMAT ${passedIdx + 1} LULUS · HARAKAT TERBUKA`;
-  $('qai-sentence-text').innerHTML = renderVocalizedRevealHtml(vocalized, priorMistakes);
+  $('qai-sentence-text').innerHTML = renderVocalizedRevealHtml(finalVocalized, priorMistakes);
 
   const box = $('qai-feedback-box');
   box.className = 'qai-feedback-box ok';
   box.hidden = false;
   const note = priorMistakes.length
-    ? 'Bagian berwarna merah adalah kata yang sempat keliru pada percobaan sebelumnya — ingat harakat benarnya ya!'
+    ? 'Kata berwarna merah adalah bagian yang sempat keliru sebelumnya — perhatikan harakat benarnya.'
     : 'MasyaAllah, bacaanmu tepat tanpa kesalahan harakat.';
   box.innerHTML = `
     <span class="qai-feedback-title">✨ ${esc(pujian || 'Tepat sekali!')}</span>
     <p style="font-size:13px;color:#3f5b39;margin:0">${note}</p>
     <div class="qai-next-row">
-      <span class="muted" style="font-size:11.5px">${isLast ? 'Menyiapkan rangkuman bacaan…' : 'Otomatis lanjut sebentar lagi…'}</span>
+      <span class="muted" style="font-size:11.5px">${isLast ? 'Menyiapkan rangkuman akhir…' : 'Kalimat berharakat tersimpan di bawah.'}</span>
       <button type="button" class="button primary" id="btn-advance-now" style="padding:8px 16px;font-size:13px">
         ${isLast ? 'Lihat Rangkuman →' : `Lanjut ke Kalimat ${passedIdx + 2} →`}
       </button>
     </div>
   `;
   $('btn-advance-now').onclick = () => {
-    audio.effect('tap');
     advanceNow();
   };
 
-  revealShownAt = Date.now();
+  awaitingAdvance = true;
   clearTimeout(advanceTimer);
   advanceTimer = setTimeout(() => {
     advanceNow();
@@ -378,14 +390,14 @@ async function finishReadingWithSummary() {
   sessionDone = true;
   awaitingAdvance = false;
   clearTimeout(advanceTimer);
+  clearTimeout(evalSettleTimer);
   $('qai-manual-row').hidden = true;
+  $('qai-completed-wrap').hidden = true;
   updateProgress(sentencesGundul.length);
 
-  // Hentikan mikrofon segera agar tidak memicu input baru, biarkan pujian terakhir tutor selesai diputar
   liveAudio.stopMic();
   $('btn-mute').hidden = true;
   setStatus('MasyaAllah! Semua kalimat telah selesai dibaca.');
-  audio.effect('complete');
   tutor.flashHappy(2800, 'Alhamdulillah, selesai!');
 
   let allVocalized = [];
@@ -450,17 +462,14 @@ async function finishReadingWithSummary() {
   `;
 
   $('btn-retry-reading').onclick = () => {
-    audio.effect('tap');
     endSession(true);
     openReadingArena(selectedText);
     startSession();
   };
   $('btn-pick-another').onclick = () => {
-    audio.effect('tap');
     goBackToPicker();
   };
 
-  // Tutup koneksi WS beberapa detik setelah pujian penutup selesai
   setTimeout(() => {
     if (sessionDone && ws) {
       try {
@@ -475,63 +484,59 @@ async function finishReadingWithSummary() {
   }, 5500);
 }
 
-/* ==================== GEMINI LIVE WEBSOCKET + TOOL CALLING ==================== */
-function handleToolCall(toolCall) {
-  const calls = toolCall?.functionCalls || [];
-  if (!calls.length || !ws || ws.readyState !== WebSocket.OPEN) return;
-
-  const responses = [];
-  for (const fc of calls) {
-    if (fc.name === 'minta_ulangi_kalimat') {
-      if (!awaitingAdvance && !sessionDone) {
-        showRepeatFeedback(fc.args || {});
-      }
-      responses.push({
-        id: fc.id,
-        name: fc.name,
-        response: {
-          ok: true,
-          status: 'tetap_di_kalimat_sama',
-          kalimat_aktif: activeIdx + 1,
-        },
-      });
-    } else if (fc.name === 'lanjut_kalimat_berikutnya') {
-      if (awaitingAdvance || sessionDone) {
-        responses.push({
-          id: fc.id,
-          name: fc.name,
-          response: { ok: true, already_advanced: true },
-        });
-      } else {
-        awaitingAdvance = true;
-        const passedIdx = activeIdx;
-        const isLast = passedIdx + 1 >= sentencesGundul.length;
-        responses.push({
-          id: fc.id,
-          name: fc.name,
-          response: {
-            ok: true,
-            kalimat_lulus: passedIdx + 1,
-            kalimat_berikutnya: isLast ? null : passedIdx + 2,
-            selesai: isLast,
-          },
-        });
-        handleSentencePassed(passedIdx, String(fc.args?.pujian || 'Tepat sekali!'));
-      }
-    } else {
-      responses.push({
-        id: fc.id,
-        name: fc.name,
-        response: { ok: true },
-      });
+/* ==================== EVALUASI HYBRID (LIVE MURNI + PARSER HARAKAT SERVER) ==================== */
+async function evaluateCompletedTurn(sentenceIndex, tutorReply, studentTranscript) {
+  if (!sessionActive || sessionDone || evalInFlight || awaitingAdvance) return;
+  if (sentenceIndex !== activeIdx) return;
+  evalInFlight = true;
+  try {
+    const res = await fetch(`${BASE}/api/kalam/qiroah-eval`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        qiroahTextId: selectedText.id,
+        sentenceIndex,
+        tutorReply,
+        studentTranscript,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok || !sessionActive || sessionDone || sentenceIndex !== activeIdx) {
+      return;
     }
+    if (data.lulus) {
+      handleSentencePassed(sentenceIndex, data.vocalized, data.pujian);
+    } else {
+      showRepeatFeedback(data);
+    }
+  } catch {
+    // Jika evaluasi jaringan gagal, kartu tetap aman di kalimat saat ini (tidak melompat)
+  } finally {
+    evalInFlight = false;
   }
+}
 
-  ws.send(JSON.stringify({ toolResponse: { functionResponses: responses } }));
+function scheduleTurnEvaluation() {
+  clearTimeout(evalSettleTimer);
+  evalSettleTimer = setTimeout(() => {
+    const stu = turnStudentText.trim();
+    const tut = turnTutorText.trim();
+    turnStudentText = '';
+    turnTutorText = '';
+    curMeBubble = null;
+    curAiBubble = null;
+    if (!stu || !tut || !sessionActive || sessionDone) return;
+    if (awaitingAdvance) {
+      // Jika santri sudah langsung membaca kalimat berikutnya saat reveal masih tampil
+      advanceNow();
+    }
+    evaluateCompletedTurn(activeIdx, tut, stu);
+  }, 300);
 }
 
 function handleServerMessage(msg, startPrompt) {
   if (msg.setupComplete) {
+    micStreamingReady = true;
     setStatus(`Terhubung! Tutor menyapa singkat, lalu silakan baca Kalimat 1 dari ${sentencesGundul.length}.`);
     tutor.setState('listening', 'Tutor menyapa…');
     ws.send(
@@ -542,29 +547,8 @@ function handleServerMessage(msg, startPrompt) {
         },
       }),
     );
-    liveAudio
-      .startMic((pcmB64) => {
-        if (!ws || ws.readyState !== WebSocket.OPEN || sessionDone) return;
-        ws.send(
-          JSON.stringify({
-            realtimeInput: {
-              audio: { data: pcmB64, mimeType: 'audio/pcm;rate=16000' },
-            },
-          }),
-        );
-      })
-      .then((micAnalyser) => {
-        tutor.attachMicAnalyser(micAnalyser);
-      })
-      .catch((err) => {
-        showError(`Mikrofon tidak dapat diakses: ${err.message}. Pastikan izin mikrofon aktif.`);
-      });
     startCountdown();
     return;
-  }
-
-  if (msg.toolCall) {
-    handleToolCall(msg.toolCall);
   }
 
   const sc = msg.serverContent;
@@ -575,17 +559,16 @@ function handleServerMessage(msg, startPrompt) {
   }
 
   if (sc.inputTranscription?.text) {
-    // Jika santri mulai membaca kalimat berikutnya saat kartu reveal sedang tampil (>1.2 dtk), langsung maju!
-    if (awaitingAdvance && activeIdx + 1 < sentencesGundul.length && Date.now() - revealShownAt > 1200) {
-      advanceNow();
-    }
     if (!curMeBubble) curMeBubble = addBubble('me');
     appendBubbleText(curMeBubble, sc.inputTranscription.text);
+    turnStudentText += sc.inputTranscription.text;
   }
 
   if (sc.outputTranscription?.text) {
     if (!curAiBubble) curAiBubble = addBubble('ai');
     appendBubbleText(curAiBubble, sc.outputTranscription.text);
+    turnTutorText += sc.outputTranscription.text;
+    if (evalSettleTimer) scheduleTurnEvaluation();
   }
 
   const parts = sc.modelTurn?.parts || [];
@@ -596,12 +579,12 @@ function handleServerMessage(msg, startPrompt) {
     if (p.text && !sc.outputTranscription) {
       if (!curAiBubble) curAiBubble = addBubble('ai');
       appendBubbleText(curAiBubble, p.text);
+      turnTutorText += p.text;
     }
   }
 
   if (sc.turnComplete) {
-    curMeBubble = null;
-    curAiBubble = null;
+    scheduleTurnEvaluation();
   }
 }
 
@@ -629,9 +612,13 @@ function stopCountdown() {
 
 function endSession(silent = false) {
   userStopped = true;
+  micStreamingReady = false;
   clearTimeout(advanceTimer);
+  clearTimeout(evalSettleTimer);
   advanceTimer = null;
+  evalSettleTimer = null;
   awaitingAdvance = false;
+  evalInFlight = false;
   stopCountdown();
   if (ws) {
     try {
@@ -644,6 +631,8 @@ function endSession(silent = false) {
   sessionActive = false;
   curMeBubble = null;
   curAiBubble = null;
+  turnStudentText = '';
+  turnTutorText = '';
   document.body.classList.remove('is-playing');
   $('btn-start').disabled = false;
   $('btn-stop').disabled = true;
@@ -670,24 +659,49 @@ async function startSession() {
   if (!selectedText || sessionActive) return;
   clearError();
   userStopped = false;
+  micStreamingReady = false;
   sessionDone = false;
   awaitingAdvance = false;
+  evalInFlight = false;
   mistakesBySentence = new Map();
   revealedBySentence = new Map();
+  turnStudentText = '';
+  turnTutorText = '';
   activeIdx = 0;
   $('qai-summary-wrap').hidden = true;
   $('qai-summary-wrap').innerHTML = '';
-
-  audio.unlock();
-  audio.effect('tap');
-  const aiAnalyser = liveAudio.preparePlayback();
-  tutor.attachAiAnalyser(aiAnalyser);
+  $('qai-completed-wrap').hidden = true;
+  $('qai-completed-list').innerHTML = '';
 
   sessionActive = true;
   document.body.classList.add('is-playing');
   $('btn-start').disabled = true;
   $('btn-stop').disabled = false;
   $('btn-mute').hidden = false;
+  tutor.setState('connecting', 'Menyiapkan mikrofon…');
+  setStatus('Meminta izin mikrofon terlebih dahulu…');
+
+  // 1. Buka mikrofon DULUAN di dalam klik user agar rute audio Android stabil sebelum playCtx dibuat
+  try {
+    const micAnalyser = await liveAudio.startMic((pcmB64) => {
+      if (!micStreamingReady || !ws || ws.readyState !== WebSocket.OPEN || sessionDone) return;
+      ws.send(
+        JSON.stringify({
+          realtimeInput: {
+            audio: { data: pcmB64, mimeType: 'audio/pcm;rate=16000' },
+          },
+        }),
+      );
+    });
+    tutor.attachMicAnalyser(micAnalyser);
+    liveAudio.ensurePlayback();
+  } catch (err) {
+    showError(`Mikrofon tidak dapat diakses: ${err.message}. Pastikan izin mikrofon aktif.`);
+    endSession(true);
+    setStatus('Izin mikrofon diperlukan untuk mulai membaca.');
+    return;
+  }
+
   tutor.setState('connecting', 'Menghubungkan…');
   setStatus('Menyiapkan bacaan gundul & Tutor AI…');
 
@@ -745,12 +759,26 @@ async function startSession() {
 
 async function handleManualNext() {
   if (!sessionActive || sessionDone) return;
-  audio.effect('tap');
   if (awaitingAdvance) {
     advanceNow();
     return;
   }
   const skippedIdx = activeIdx;
+  // Buka juga harakat kalimat yang dilewati ke riwayat agar santri bisa mempelajarinya
+  try {
+    const res = await fetch(`${BASE}/api/kalam/qiroah-reveal`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ qiroahTextId: selectedText.id, sentenceIndex: skippedIdx }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok && data.vocalized) {
+      revealedBySentence.set(skippedIdx, data.vocalized);
+      renderCompletedList();
+    }
+  } catch {
+    // ignore
+  }
   if (skippedIdx + 1 >= sentencesGundul.length) {
     finishReadingWithSummary();
     return;
@@ -767,7 +795,7 @@ async function handleManualNext() {
               role: 'user',
               parts: [
                 {
-                  text: `[Sistem] Santri memilih lanjut ke Kalimat ${activeIdx + 1}. Persilakan santri membaca Kalimat ${activeIdx + 1} secara singkat tanpa membacakan teksnya.`,
+                  text: `[Sistem] Santri berpindah ke Kalimat ${activeIdx + 1}. Persilakan santri membaca Kalimat ${activeIdx + 1} secara singkat tanpa membacakan teksnya.`,
                 },
               ],
             },
@@ -804,23 +832,13 @@ async function init() {
   await loadReadings();
 }
 
-$('qai-refresh').onclick = () => {
-  audio.effect('tap');
-  loadReadings();
-};
-$('btn-back-picker').onclick = () => {
-  audio.effect('tap');
-  goBackToPicker();
-};
+$('qai-refresh').onclick = () => loadReadings();
+$('btn-back-picker').onclick = () => goBackToPicker();
 $('btn-start').onclick = startSession;
-$('btn-stop').onclick = () => {
-  audio.effect('tap');
-  endSession(false);
-};
+$('btn-stop').onclick = () => endSession(false);
 $('btn-mute').onclick = () => {
   const nextMuted = !liveAudio.muted;
   liveAudio.setMuted(nextMuted);
-  audio.effect('tap');
   $('btn-mute').classList.toggle('muted-on', nextMuted);
   $('btn-mute').textContent = nextMuted ? 'Aktifkan Mic' : 'Bisukan Mic';
   if (sessionActive && !liveAudio.talking) {
